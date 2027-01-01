@@ -1,0 +1,27 @@
+{
+ "about": "What each arm may carry by its maker, kg per arm: the highest figure the maker gives for lasting use, whatever the reach, so over it is over it in every pose. hand_kg: what the hand weighs, where the maker says it counts and its weight is known; otherwise 0, and the limit is then rather too high than too low. small: arms whose makers give no figure; kg an estimate says the arm can just hold at half its reach, from the weaker motor's stall torque (a moment's maximum) and the arm's own weight. Collected 30 December 2026; no arm was measured. less: the maker gives a lower figure further out, or says it depends on the pose; under the highest figure nothing is said.",
+ "arms": {
+  "allegro": {"maker": "Universal Robots", "arm_kg": 5.0, "hand_kg": 0, "source": "https://www.universal-robots.com/manuals/EN/PDF/SW5_26/user-manual-UR5e-PDF_online/710-965-00_UR5e_User_Manual_en_Global.pdf", "page": "18, 96–97", "less": true},
+  "aloha": {"maker": "Trossen", "arm_kg": 0.75, "hand_kg": 0, "source": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/avx300s.html", "page": "Overview, note", "of": "the ViperX-300, the arm this model is built on", "less": true},
+  "dg5f": {"maker": "Universal Robots", "arm_kg": 5.0, "hand_kg": 1.763, "source": "https://www.universal-robots.com/manuals/EN/PDF/SW5_26/user-manual-UR5e-PDF_online/710-965-00_UR5e_User_Manual_en_Global.pdf", "page": "18, 96–97", "less": true},
+  "duo": {"maker": "Franka", "arm_kg": 3.0, "hand_kg": 0.73, "source": "https://franka.de/hubfs/FR3Duo_TwoPager_digital.pdf?hsLang=en", "page": "PDF 2, FR3 Duo prototype"},
+  "g1": {"maker": "Unitree", "arm_kg": 3.0, "hand_kg": 0, "source": "https://www.unitree.com/g1/", "page": "G1 EDU column, note [2]", "less": true},
+  "gen3": {"maker": "Kinova", "arm_kg": 4.0, "hand_kg": 0.925, "source": "https://www.kinovarobotics.com/uploads/User-Guide-Gen3-R07.pdf", "page": "11, 64 table 25, 69", "less": true},
+  "gen3_franka": {"maker": "Kinova", "arm_kg": 4.0, "hand_kg": 0.73, "source": "https://www.kinovarobotics.com/uploads/User-Guide-Gen3-R07.pdf", "page": "11, 64 table 25, 69", "less": true},
+  "iiwa": {"maker": "KUKA", "arm_kg": 14.0, "hand_kg": 0, "source": "https://www.kuka.com/-/media/kuka-downloads/files/87f2706ce77c4318877932fb36f6002d/kuka_lbr_iiwa_brochure_en.pdf", "page": "PDF 2, 14 R820 column"},
+  "iiwa_franka": {"maker": "KUKA", "arm_kg": 14.0, "hand_kg": 0, "source": "https://www.kuka.com/-/media/kuka-downloads/files/87f2706ce77c4318877932fb36f6002d/kuka_lbr_iiwa_brochure_en.pdf", "page": "PDF 2, 14 R820 column"},
+  "leap": {"maker": "KUKA", "arm_kg": 14.0, "hand_kg": 0, "source": "https://www.kuka.com/-/media/kuka-downloads/files/87f2706ce77c4318877932fb36f6002d/kuka_lbr_iiwa_brochure_en.pdf", "page": "PDF 2, 14 R820 column"},
+  "panda": {"maker": "Franka", "arm_kg": 3.0, "hand_kg": 0.73, "source": "https://download.franka.de/documents/100010_Product%20Manual%20Franka%20Emika%20Robot_10.21_EN.pdf", "page": "34, 171"},
+  "piper": {"maker": "AgileX", "arm_kg": 1.5, "hand_kg": 0, "source": "https://new.agilex.ai/raw/upload/20241017/%EF%BC%88%E5%B7%B2%E5%8E%8B%E7%BC%A9%EF%BC%89%E6%AD%A3-PiPER%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C_%E4%B8%AD%E6%96%87%E7%89%880925_52071.pdf", "page": "Quick manual PDF 10"},
+  "rby1": {"maker": "Rainbow Robotics", "arm_kg": 3.0, "hand_kg": 0, "source": "https://rainbowrobotics.github.io/rby1-dev/hardware/overview.html", "page": "General Specifications"},
+  "talos": {"maker": "PAL Robotics", "arm_kg": 6.0, "hand_kg": 0, "source": "https://pal-robotics.com/wp-content/uploads/2025/09/TALOS-DataSheet-1.pdf", "page": "PDF 1–2"},
+  "ur5e": {"maker": "Universal Robots", "arm_kg": 5.0, "hand_kg": 0.925, "source": "https://www.universal-robots.com/manuals/EN/PDF/SW5_26/user-manual-UR5e-PDF_online/710-965-00_UR5e_User_Manual_en_Global.pdf", "page": "18, 96–97", "less": true},
+  "ur5e_franka": {"maker": "Universal Robots", "arm_kg": 5.0, "hand_kg": 0.73, "source": "https://www.universal-robots.com/manuals/EN/PDF/SW5_26/user-manual-UR5e-PDF_online/710-965-00_UR5e_User_Manual_en_Global.pdf", "page": "18, 96–97", "less": true},
+  "xarm7": {"maker": "UFACTORY", "arm_kg": 3.5, "hand_kg": 0.802, "source": "https://www.ufactory.cc/upfiles/download/202611/MEERE0CX62GU.pdf", "page": "PDF 53", "less": true}
+ },
+ "small": {
+  "so100": 0.625,
+  "so101": 0.62,
+  "koch": 0.234
+ }
+}

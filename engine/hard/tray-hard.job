@@ -1,0 +1,144 @@
+# Put the block in the tray. Franka Panda, brain: Script, live tracking.
+job: tray-hard
+
+body: panda
+force: 50 N   # Grip force per side on a 40 mm block. Usual 50 N. Franka Hand manual, p. 12: 30 to 70 N
+brain: watch
+task: tray
+seed: 646
+
+settings:
+  shape: 0           # Shape: 0 is a box, 1 a cylinder
+  size: 55 mm        # Width or diameter
+  depth: 0 mm        # Depth: 0 is the same as the width
+  height: 0 mm       # Height: 0 is the same as the width
+  offset: 0 mm       # Weight off centre, along the longer side
+  mass: 859.91 g     # Block weight
+  grip: 0.1          # Block friction
+  shift: -71.25 mm   # Moved from its usual spot
+  knock: 0 mm        # Knocked while the arm is on its way
+  knock_at: 0.6 s    # Time of the knock
+  look: 1            # Vary the light, colours and cameras
+  blur: 0 mm         # Camera error, the same on every look
+  shake: 0 mm        # Camera error, new on every look
+
+done:
+  # the job's usual checks. Write your own lines here to replace them.
+  # off <= 53.5 mm          Block is over the tray
+  # from_place <= 1 mm      Block is down on the tray floor
+  # speed <= 10 mm/s        Block speed at the end
+  # placed >= 1 block       Block left in the tray with the hand clear
+
+never:
+  # nothing listed. For example:   drop    (dropping the thing and picking it up again then counts as failed)
+
+survive:
+  # nothing listed. For example:   shift: -60 to 60 mm
+  seeds: 1   # attempts. The seed only changes a run where chance comes in: camera errors, a model that samples
+
+cases:
+  # heavy | Inside filmed ranges: no | Scripts only: no
+  heavy 1: shape=0, size=55 mm, height=0 mm, mass=859.91 g, grip=0.1, shift=-71.25 mm, blur=0 mm, seed=646
+  heavy 2: shape=0, size=55 mm, height=0 mm, mass=887.03 g, grip=0.1, shift=57.65 mm, blur=0 mm, seed=595
+  heavy 3: shape=0, size=55 mm, height=0 mm, mass=871.67 g, grip=0.1, shift=6.45 mm, blur=0 mm, seed=614
+  heavy 4: shape=0, size=55 mm, height=0 mm, mass=866.32 g, grip=0.1, shift=72.05 mm, blur=0 mm, seed=728
+  heavy 5: shape=0, size=55 mm, height=0 mm, mass=855.77 g, grip=0.1, shift=96.35 mm, blur=0 mm, seed=712
+  heavy 6: shape=0, size=55 mm, height=0 mm, mass=888.4 g, grip=0.1, shift=-46.75 mm, blur=0 mm, seed=536
+  heavy 7: shape=0, size=55 mm, height=0 mm, mass=892.53 g, grip=0.1, shift=-64.75 mm, blur=0 mm, seed=545
+  heavy 8: shape=0, size=55 mm, height=0 mm, mass=868.22 g, grip=0.1, shift=-83.95 mm, blur=0 mm, seed=554
+  heavy 9: shape=0, size=55 mm, height=0 mm, mass=884.47 g, grip=0.1, shift=54.55 mm, blur=0 mm, seed=515
+  heavy 10: shape=0, size=55 mm, height=0 mm, mass=890.44 g, grip=0.1, shift=47.25 mm, blur=0 mm, seed=612
+  heavy 11: shape=0, size=55 mm, height=0 mm, mass=879.61 g, grip=0.1, shift=36.65 mm, blur=0 mm, seed=724
+  heavy 12: shape=0, size=55 mm, height=0 mm, mass=874.9 g, grip=0.1, shift=-80.25 mm, blur=0 mm, seed=686
+  heavy 13: shape=0, size=55 mm, height=0 mm, mass=861.83 g, grip=0.1, shift=-16.95 mm, blur=0 mm, seed=547
+  heavy 14: shape=0, size=55 mm, height=0 mm, mass=850.18 g, grip=0.1, shift=17.15 mm, blur=0 mm, seed=531
+  heavy 15: shape=0, size=55 mm, height=0 mm, mass=898.47 g, grip=0.1, shift=-10.35 mm, blur=0 mm, seed=709
+  heavy 16: shape=0, size=55 mm, height=0 mm, mass=881.1 g, grip=0.1, shift=68.75 mm, blur=0 mm, seed=555
+  heavy 17: shape=0, size=55 mm, height=0 mm, mass=864.37 g, grip=0.1, shift=68.25 mm, blur=0 mm, seed=633
+  heavy 18: shape=0, size=55 mm, height=0 mm, mass=852.77 g, grip=0.1, shift=-90.25 mm, blur=0 mm, seed=683
+  heavy 19: shape=0, size=55 mm, height=0 mm, mass=896.3 g, grip=0.1, shift=-39.45 mm, blur=0 mm, seed=540
+  heavy 20: shape=0, size=55 mm, height=0 mm, mass=875.99 g, grip=0.1, shift=97.15 mm, blur=0 mm, seed=513
+  # slippery | Inside filmed ranges: no | Scripts only: no
+  slippery 21: shape=0, size=55 mm, height=0 mm, mass=1250 g, grip=0.1381, shift=63.25 mm, blur=0 mm, seed=514
+  slippery 22: shape=0, size=55 mm, height=0 mm, mass=1250 g, grip=0.1416, shift=15.55 mm, blur=0 mm, seed=725
+  slippery 23: shape=0, size=55 mm, height=0 mm, mass=1250 g, grip=0.1384, shift=-46.65 mm, blur=0 mm, seed=736
+  slippery 24: shape=0, size=55 mm, height=0 mm, mass=1250 g, grip=0.1415, shift=-7.05 mm, blur=0 mm, seed=638
+  slippery 25: shape=0, size=55 mm, height=0 mm, mass=1250 g, grip=0.1405, shift=64.35 mm, blur=0 mm, seed=563
+  slippery 26: shape=0, size=55 mm, height=0 mm, mass=1250 g, grip=0.1402, shift=-15.95 mm, blur=0 mm, seed=553
+  slippery 27: shape=0, size=55 mm, height=0 mm, mass=1250 g, grip=0.1435, shift=-72.05 mm, blur=0 mm, seed=562
+  slippery 28: shape=0, size=55 mm, height=0 mm, mass=1250 g, grip=0.1447, shift=-86.25 mm, blur=0 mm, seed=525
+  slippery 29: shape=0, size=55 mm, height=0 mm, mass=1250 g, grip=0.1388, shift=91.35 mm, blur=0 mm, seed=584
+  slippery 30: shape=0, size=55 mm, height=0 mm, mass=1250 g, grip=0.1391, shift=-52.85 mm, blur=0 mm, seed=745
+  slippery 31: shape=0, size=55 mm, height=0 mm, mass=1250 g, grip=0.1431, shift=-63.25 mm, blur=0 mm, seed=654
+  slippery 32: shape=0, size=55 mm, height=0 mm, mass=1250 g, grip=0.1421, shift=75.05 mm, blur=0 mm, seed=715
+  slippery 33: shape=0, size=55 mm, height=0 mm, mass=1250 g, grip=0.1411, shift=45.45 mm, blur=0 mm, seed=734
+  slippery 34: shape=0, size=55 mm, height=0 mm, mass=1250 g, grip=0.1398, shift=52.15 mm, blur=0 mm, seed=665
+  slippery 35: shape=0, size=55 mm, height=0 mm, mass=1250 g, grip=0.1443, shift=19.35 mm, blur=0 mm, seed=672
+  slippery 36: shape=0, size=55 mm, height=0 mm, mass=1250 g, grip=0.1426, shift=-20.45 mm, blur=0 mm, seed=574
+  slippery 37: shape=0, size=55 mm, height=0 mm, mass=1250 g, grip=0.1423, shift=40.05 mm, blur=0 mm, seed=718
+  slippery 38: shape=0, size=55 mm, height=0 mm, mass=1250 g, grip=0.1439, shift=-16.75 mm, blur=0 mm, seed=511
+  slippery 39: shape=0, size=55 mm, height=0 mm, mass=1250 g, grip=0.1445, shift=98.65 mm, blur=0 mm, seed=559
+  slippery 40: shape=0, size=55 mm, height=0 mm, mass=1250 g, grip=0.1397, shift=8.45 mm, blur=0 mm, seed=692
+  # wide | Inside filmed ranges: no | Scripts only: yes
+  wide 41: shape=0, size=64.6811 mm, height=0 mm, mass=100 g, grip=0.8, shift=82.35 mm, blur=10 mm, seed=738
+  wide 42: shape=0, size=69.4385 mm, height=0 mm, mass=100 g, grip=0.8, shift=-60.25 mm, blur=10 mm, seed=701
+  wide 43: shape=0, size=63.9326 mm, height=0 mm, mass=100 g, grip=0.8, shift=97.55 mm, blur=10 mm, seed=684
+  wide 44: shape=0, size=61.1729 mm, height=0 mm, mass=100 g, grip=0.8, shift=-23.25 mm, blur=10 mm, seed=673
+  wide 45: shape=0, size=65.555 mm, height=0 mm, mass=100 g, grip=0.8, shift=39.25 mm, blur=10 mm, seed=740
+  wide 46: shape=0, size=74.4498 mm, height=0 mm, mass=100 g, grip=0.8, shift=-74.15 mm, blur=10 mm, seed=556
+  wide 47: shape=0, size=65.7416 mm, height=0 mm, mass=100 g, grip=0.8, shift=-82.75 mm, blur=10 mm, seed=628
+  wide 48: shape=0, size=72.5782 mm, height=0 mm, mass=100 g, grip=0.8, shift=94.35 mm, blur=10 mm, seed=541
+  wide 49: shape=0, size=67.9379 mm, height=0 mm, mass=100 g, grip=0.8, shift=-15.55 mm, blur=10 mm, seed=615
+  wide 50: shape=0, size=68.3746 mm, height=0 mm, mass=100 g, grip=0.8, shift=19.95 mm, blur=10 mm, seed=604
+  wide 51: shape=0, size=74.0415 mm, height=0 mm, mass=100 g, grip=0.8, shift=31.85 mm, blur=10 mm, seed=568
+  wide 52: shape=0, size=72.9783 mm, height=0 mm, mass=100 g, grip=0.8, shift=-53.95 mm, blur=10 mm, seed=570
+  wide 53: shape=0, size=62.0784 mm, height=0 mm, mass=100 g, grip=0.8, shift=-90.15 mm, blur=10 mm, seed=585
+  wide 54: shape=0, size=70.0431 mm, height=0 mm, mass=100 g, grip=0.8, shift=72.25 mm, blur=10 mm, seed=606
+  wide 55: shape=0, size=71.1508 mm, height=0 mm, mass=100 g, grip=0.8, shift=-26.75 mm, blur=10 mm, seed=548
+  wide 56: shape=0, size=60.7227 mm, height=0 mm, mass=100 g, grip=0.8, shift=11.85 mm, blur=10 mm, seed=524
+  wide 57: shape=0, size=62.8949 mm, height=0 mm, mass=100 g, grip=0.8, shift=0.95 mm, blur=10 mm, seed=619
+  wide 58: shape=0, size=71.9565 mm, height=0 mm, mass=100 g, grip=0.8, shift=18.35 mm, blur=10 mm, seed=735
+  wide 59: shape=0, size=66.8116 mm, height=0 mm, mass=100 g, grip=0.8, shift=-37.75 mm, blur=10 mm, seed=708
+  wide 60: shape=0, size=75.8784 mm, height=0 mm, mass=100 g, grip=0.8, shift=94.05 mm, blur=10 mm, seed=688
+  # tall | Inside filmed ranges: no | Scripts only: no
+  tall 61: shape=0, size=30 mm, height=108.92 mm, mass=200 g, grip=0.8, shift=56.55 mm, blur=0 mm, seed=538
+  tall 62: shape=0, size=30 mm, height=84.9798 mm, mass=200 g, grip=0.8, shift=81.35 mm, blur=0 mm, seed=518
+  tall 63: shape=0, size=30 mm, height=98.6119 mm, mass=200 g, grip=0.8, shift=-32.75 mm, blur=0 mm, seed=508
+  tall 64: shape=0, size=30 mm, height=76.3719 mm, mass=200 g, grip=0.8, shift=50.75 mm, blur=0 mm, seed=512
+  tall 65: shape=0, size=30 mm, height=105.03 mm, mass=200 g, grip=0.8, shift=69.45 mm, blur=0 mm, seed=527
+  tall 66: shape=0, size=30 mm, height=117.85 mm, mass=200 g, grip=0.8, shift=-64.65 mm, blur=0 mm, seed=569
+  tall 67: shape=0, size=30 mm, height=99.97 mm, mass=200 g, grip=0.8, shift=74.85 mm, blur=0 mm, seed=746
+  tall 68: shape=0, size=30 mm, height=88.3192 mm, mass=200 g, grip=0.8, shift=0.65 mm, blur=0 mm, seed=744
+  tall 69: shape=0, size=30 mm, height=112.16 mm, mass=200 g, grip=0.8, shift=-73.55 mm, blur=0 mm, seed=519
+  tall 70: shape=0, size=30 mm, height=95.6311 mm, mass=200 g, grip=0.8, shift=70.45 mm, blur=0 mm, seed=625
+  tall 71: shape=0, size=30 mm, height=83.5136 mm, mass=200 g, grip=0.8, shift=17.45 mm, blur=0 mm, seed=600
+  tall 72: shape=0, size=30 mm, height=78.3919 mm, mass=200 g, grip=0.8, shift=42.15 mm, blur=0 mm, seed=589
+  tall 73: shape=0, size=30 mm, height=92.7312 mm, mass=200 g, grip=0.8, shift=-49.05 mm, blur=0 mm, seed=544
+  tall 74: shape=0, size=30 mm, height=116.94 mm, mass=200 g, grip=0.8, shift=4.25 mm, blur=0 mm, seed=611
+  tall 75: shape=0, size=30 mm, height=80.5206 mm, mass=200 g, grip=0.8, shift=49.15 mm, blur=0 mm, seed=578
+  tall 76: shape=0, size=30 mm, height=94.0247 mm, mass=200 g, grip=0.8, shift=0.25 mm, blur=0 mm, seed=664
+  tall 77: shape=0, size=30 mm, height=106.76 mm, mass=200 g, grip=0.8, shift=-54.05 mm, blur=0 mm, seed=639
+  tall 78: shape=0, size=30 mm, height=88.9312 mm, mass=200 g, grip=0.8, shift=-7.25 mm, blur=0 mm, seed=711
+  tall 79: shape=0, size=30 mm, height=113.84 mm, mass=200 g, grip=0.8, shift=-49.25 mm, blur=0 mm, seed=699
+  tall 80: shape=0, size=30 mm, height=103.77 mm, mass=200 g, grip=0.8, shift=-68.45 mm, blur=0 mm, seed=618
+  # narrow | Inside filmed ranges: no | Scripts only: no
+  narrow 81: shape=1, size=29.0173 mm, height=100 mm, mass=100 g, grip=0.8, shift=-90.75 mm, blur=0 mm, seed=520
+  narrow 82: shape=1, size=27.4809 mm, height=100 mm, mass=100 g, grip=0.8, shift=6.95 mm, blur=0 mm, seed=551
+  narrow 83: shape=1, size=28.5738 mm, height=100 mm, mass=100 g, grip=0.8, shift=-69.85 mm, blur=0 mm, seed=522
+  narrow 84: shape=1, size=31.043 mm, height=100 mm, mass=100 g, grip=0.8, shift=-98.45 mm, blur=0 mm, seed=668
+  narrow 85: shape=1, size=26.3321 mm, height=100 mm, mass=100 g, grip=0.8, shift=39.45 mm, blur=0 mm, seed=741
+  narrow 86: shape=1, size=28.0223 mm, height=100 mm, mass=100 g, grip=0.8, shift=82.25 mm, blur=0 mm, seed=631
+  narrow 87: shape=1, size=33.0763 mm, height=100 mm, mass=100 g, grip=0.8, shift=5.05 mm, blur=0 mm, seed=521
+  narrow 88: shape=1, size=30.4083 mm, height=100 mm, mass=100 g, grip=0.8, shift=17.65 mm, blur=0 mm, seed=598
+  narrow 89: shape=1, size=25.4047 mm, height=100 mm, mass=100 g, grip=0.8, shift=-41.55 mm, blur=0 mm, seed=602
+  narrow 90: shape=1, size=25.876 mm, height=100 mm, mass=100 g, grip=0.8, shift=-82.15 mm, blur=0 mm, seed=707
+  narrow 91: shape=1, size=34.9004 mm, height=100 mm, mass=100 g, grip=0.8, shift=71.25 mm, blur=0 mm, seed=729
+  narrow 92: shape=1, size=32.1075 mm, height=100 mm, mass=100 g, grip=0.8, shift=55.55 mm, blur=0 mm, seed=516
+  narrow 93: shape=1, size=33.9657 mm, height=100 mm, mass=100 g, grip=0.8, shift=65.05 mm, blur=0 mm, seed=573
+  narrow 94: shape=1, size=34.2079 mm, height=100 mm, mass=100 g, grip=0.8, shift=69.15 mm, blur=0 mm, seed=620
+  narrow 95: shape=1, size=26.7829 mm, height=100 mm, mass=100 g, grip=0.8, shift=72.75 mm, blur=0 mm, seed=653
+  narrow 96: shape=1, size=31.7388 mm, height=100 mm, mass=100 g, grip=0.8, shift=49.95 mm, blur=0 mm, seed=505
+  narrow 97: shape=1, size=27.6019 mm, height=100 mm, mass=100 g, grip=0.8, shift=-75.95 mm, blur=0 mm, seed=590
+  narrow 98: shape=1, size=30.9383 mm, height=100 mm, mass=100 g, grip=0.8, shift=91.05 mm, blur=0 mm, seed=675
+  narrow 99: shape=1, size=29.5982 mm, height=100 mm, mass=100 g, grip=0.8, shift=-23.65 mm, blur=0 mm, seed=748
+  narrow 100: shape=1, size=32.6817 mm, height=100 mm, mass=100 g, grip=0.8, shift=-75.15 mm, blur=0 mm, seed=560

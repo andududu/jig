@@ -1,0 +1,98 @@
+/* The Training page. Linked by train.js; every rule begins with #training or .train-, every colour is a variable from style.css. */
+#training .open-training .top{align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px;flex-wrap:wrap}
+#training .open-training .main{flex:none;min-width:0}
+#training .name{display:flex;align-items:baseline;gap:10px}
+#training .name input{font-size:18px;font-weight:600;width:min(360px,70vw)}
+#training h2{font-size:14px;margin:20px 0 6px;display:flex;align-items:center;gap:5px}
+#training .from{margin:10px 0 6px;max-width:760px}
+#training .how{margin-top:26px;border-top:1px solid var(--line);padding-top:12px}
+#training .how summary{cursor:pointer;font-weight:600}
+#training .how>p.dim{margin:10px 0 0}
+#training .score{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px;margin:10px 0 12px}
+#training .score .verdict{font-size:30px;line-height:1.1;margin:0;font-variant-numeric:tabular-nums}
+#training .score p{margin:0;max-width:640px}
+#training .tests{margin-top:26px;border-top:1px solid var(--line)}
+#training .tests>p:last-child{margin:8px 0 0;max-width:900px}
+#training .tested{margin:18px 0 0}
+#training .still{margin:16px 0 0;max-width:760px}
+#training .against-round{margin:16px 0 0;max-width:760px;font-weight:600}
+#training .camera p{margin:10px 0 8px;max-width:760px}
+#training .how+.how{margin-top:12px}
+#training .tests table.kinds{width:auto;margin:12px 0 0}
+#training .tests table.kinds th,#training .tests table.kinds td{width:auto;padding:5px 22px 5px 0;white-space:nowrap}
+#training .tests table.kinds tr:first-child th{color:var(--dim);font-size:13px;border-top:0}
+#training .tests table.kinds td{font-variant-numeric:tabular-nums}
+#training .camera ul{margin:4px 0 10px;padding-left:20px;max-width:760px}
+#training .curve{display:block;width:100%;max-width:640px;height:auto}
+#training .curve .rule{stroke:var(--line);stroke-width:1}
+#training .curve .tick{fill:var(--dim);font-size:11px}
+#training .curve .line{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round}
+#training .curve .now{fill:var(--accent)}
+#training .tests table{width:100%;border-collapse:collapse}
+#training .tests th,#training .tests td{padding:7px 12px 7px 0;border:0;border-top:1px solid var(--line);text-align:left;vertical-align:top;font-weight:400;color:var(--ink)}
+#training .tests th{width:270px}
+#training .tests tr.new th,#training .tests tr.new .tally{font-weight:600}
+#training .tests .tally{width:92px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#training .beads{display:flex;flex-wrap:wrap;gap:3px;padding-top:4px}
+#training .beads .bead{width:9px;height:9px;border:0;border-radius:50%;background:var(--none)}
+#training .beads .bead.plays{cursor:pointer}
+#training .beads .bead.plays:hover{outline:2px solid var(--ink);outline-offset:1px}
+#training .watch{display:flex;flex-wrap:wrap;gap:0 12px;align-items:center}
+#training .watch :is(select,button,span:not(:empty)){margin-top:10px}
+#training .watch select{max-width:100%;min-height:40px}
+#training .beads .bead.none{box-shadow:inset 0 0 0 1px var(--line-strong)}
+#training .beads .bead.good{background:var(--good-fill)}
+#training .beads .bead.rough{background:var(--good-soft);box-shadow:inset 0 0 0 1.5px var(--good-fill)}
+#training .beads .bead.bad{background:var(--bad-fill);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+#training .hardness{margin:0 0 4px;max-width:760px}
+#training .train-cards{grid-template-columns:repeat(auto-fill,minmax(min(315px,100%),1fr));gap:12px}
+#training .train-card .card{display:flex;flex-direction:column;gap:6px;height:100%;padding:10px 12px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:inherit;text-decoration:none}
+#training .train-card .card:hover{border-color:var(--line-strong)}
+#training .train-card .card-line{display:flex;justify-content:space-between;gap:12px}
+#training .train-card .counted{font-variant-numeric:tabular-nums}
+#training .tried{margin-top:18px}
+#training .tried h2{margin-top:0}
+#training .tried h3{font-size:13px;margin:14px 0 0;color:var(--dim);font-weight:600}
+#training .tried p{margin:6px 0 0;max-width:980px}
+#training .tried>summary{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px;cursor:pointer;list-style:none}#training .tried>summary::-webkit-details-marker{display:none}
+#training .tried>summary::before{content:"";flex:none;align-self:center;width:6px;height:6px;border:solid var(--dim);border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);margin-right:-2px}#training .tried[open]>summary::before{transform:rotate(45deg)}
+#training .tried>summary h2{margin:0}
+#training .can-key{display:flex;flex-wrap:wrap;gap:4px 18px;margin:12px 0 0;color:var(--dim)}
+#training [class^=can-]:is(i){display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;flex:none}
+#training .can-good{background:var(--good-fill)}#training .can-wait{box-shadow:inset 0 0 0 1.5px var(--good-fill)}#training .can-bad{background:var(--bad-fill);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}#training .can-none{box-shadow:inset 0 0 0 1.5px var(--line-strong)}
+#training .can-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:0 40px;align-items:start}
+#training .can{width:100%;border-collapse:collapse;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+#training .can tbody tr{border-top:1px solid var(--line)}
+#training .can th,#training .can td{padding:5px 14px 5px 0;border:0;text-align:left;vertical-align:baseline;font-weight:400;color:var(--ink)}
+#training .can thead th{color:var(--dim);font-size:13px;white-space:nowrap}#training .can td.dim{color:var(--dim)}#training .can small{display:block;font-size:12px}#training .can tbody th{display:flex;align-items:baseline}#training .can .can-moved{display:none}
+#training .can td.can-n{white-space:nowrap}
+#training .more-runs table{border-collapse:collapse;margin:8px 0 4px}
+#training .more-runs th,#training .more-runs td{padding:6px 18px 6px 0;border:0;border-top:1px solid var(--line);text-align:left;font-weight:400;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+#training .more-runs tr:first-child th{white-space:normal;max-width:260px;vertical-align:bottom;border-top:0;color:var(--dim);font-size:13px}
+#training .more-runs .scroll{overflow-x:auto}
+#training .ended{margin-top:18px}
+#training .ended summary{cursor:pointer;color:var(--dim);margin-bottom:10px}
+#training .begin{margin:0 0 12px}
+.train-error{margin:8px 0 0}
+#training .open-training .files{flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:700px){
+  #training .can .can-where{display:none}#training .can .can-moved{display:block}#training .can td{width:72px}
+  #training .open-training{padding:12px}
+  #training .open-training .top{flex-direction:column;align-items:flex-start;gap:10px}
+  #training .open-training .files{flex:1 1 auto;justify-content:flex-start}
+  /* Stack the long rows of dots, but keep each case count under its column heading. */
+  #training .tests table:not(.kinds){display:block}
+  #training .tests table:not(.kinds) :is(tbody,tr){display:block}
+  #training .tests table:not(.kinds) tr{border-top:1px solid var(--line);padding:8px 0}
+  #training .tests table:not(.kinds) :is(th,td){display:block;width:auto;border:0;padding:0}
+  #training .tests table.kinds{width:100%}
+  #training .tests table.kinds :is(th,td){padding-right:6px;white-space:normal;overflow-wrap:anywhere}
+  #training .tests .tally{width:auto;white-space:normal;padding:2px 0}
+  #training .open-training .name{flex-wrap:wrap}
+  #training .open-training :is(summary,button.link){min-height:40px}
+  #training .curve .tick{font-size:12px}
+  #training .how a{display:inline-flex;align-items:center;min-height:40px;max-width:100%;overflow-wrap:anywhere}
+  #training .score .verdict{font-size:26px}
+}
+@media(max-width:700px){#training .tried>summary{min-height:40px;align-content:center}#training .begin a{display:inline-flex;align-items:center;min-height:40px;padding-inline:3px}}
+.train-ahead{margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:var(--soft)}.train-ahead p{margin:0 0 10px;max-width:640px}.train-ahead>div{display:flex;align-items:center;gap:16px}@media(max-width:700px){.train-ahead button{min-height:40px}}

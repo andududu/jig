@@ -1,0 +1,49 @@
+# Grasp width in mm, weight in g, friction against rubber (unitless).
+# name: what people call it. shape: box or cylinder. depth and height are there when somebody has given them.
+name = "Cracker box"
+shape = "box"
+
+[size]
+value = 60
+low = 58
+high = 62
+sure = "medium"
+measured = false
+kind = "published"
+source = "YCB 003 Cheez-It cracker box, short side. Calli et al., ICAR 2015, Table I. Allow 2 mm either way in simulation."
+
+[mass]
+value = 411
+low = 401
+high = 421
+sure = "high"
+measured = false
+kind = "published"
+source = "YCB 003 Cheez-It cracker box, including contents. Calli et al., IJRR 2017, Table 1. Allow 10 g either way in simulation."
+
+[grip]
+value = 0.45
+low = 0.3
+high = 0.8
+sure = "low"
+measured = false
+kind = "guess"
+source = "Our guess for paperboard on rubber pads."
+
+[depth]
+value = 158
+low = 156
+high = 160
+sure = "medium"
+measured = false
+kind = "published"
+source = "YCB 003 Cheez-It cracker box, 60 x 158 x 210 mm, the middle side. Calli et al., ICAR 2015, Table I. Allow 2 mm either way in simulation."
+
+[height]
+value = 210
+low = 208
+high = 212
+sure = "medium"
+measured = false
+kind = "published"
+source = "YCB 003 Cheez-It cracker box, 60 x 158 x 210 mm, the long side, standing, which is our choice of how it sits. Calli et al., ICAR 2015, Table I. Allow 2 mm either way in simulation."

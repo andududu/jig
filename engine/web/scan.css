@@ -1,0 +1,32 @@
+.scan-form{min-width:0;border:0;padding:0;margin:8px 0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;font-size:13px;overflow-wrap:anywhere}
+.scan-form .scan-drop{display:grid;justify-items:center;text-align:center;padding:10px;border:1px dashed var(--line-strong);border-radius:6px;background:var(--soft);cursor:pointer}
+.scan-form .scan-drop:hover,.scan-form .over{background:var(--chosen)}
+.scan-form .scan-drop:focus-within{outline:2px solid var(--focus)}
+.scan-form .scan-drop span:first-of-type{font-weight:600;color:var(--link)}
+.scan-form .scan-options,.scan-form .scan-options label,.scan-form .scan-unit,.scan-form .scan-actions{display:flex;align-items:center;gap:8px}
+.scan-form .scan-unit .pick{width:auto;min-width:84px}
+.scan-form .scan-real{display:flex;align-items:center;gap:6px}
+.scan-form .scan-real input{width:104px}
+.scan-form .scan-options{justify-content:space-between;flex-wrap:wrap}
+.scan-form .scan-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-weight:600}
+.scan-form .scan-title .link{width:auto;min-height:0;padding:0}
+.scan-form .scan-turns{display:flex;gap:14px}
+.scan-form select{padding:5px 10px}
+.scan-form .scan-busy,.scan-form .scan-view{height:276px;background:var(--stage);border-radius:6px;position:relative;overflow:hidden}
+.scan-form .scan-busy{display:grid;align-content:center;text-align:center;padding:0 12%}
+.scan-form .scan-view canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+.scan-form input[type=checkbox]{margin:0;accent-color:var(--accent);width:16px;height:16px}
+.scan-form .scan-details .scan-options{padding:8px 0}
+.scan-form .scan-notes p{margin:0 0 4px}
+.scan-form .scan-warning{background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn-line);border-radius:6px;padding:6px 10px}
+.scan-form .scan-fields{display:grid;grid-template-columns:2fr 3fr;gap:8px 12px;margin:12px 0}
+.scan-form .scan-fields label{display:grid;gap:4px;align-content:start;min-width:0}
+.scan-form input[type=text]{width:100%;min-width:0}
+.scan-form .bad:empty{display:none}
+.scan-form .scan-actions{justify-content:flex-end}
+.scan-form .scan-actions .main{width:auto;min-width:96px;background:var(--accent);color:var(--on-accent);text-align:center;padding:6px 16px}
+.scan-form .scan-actions .main:hover{background:var(--accent-hover)}
+@media(max-width:600px){
+  .scan-form .scan-fields{grid-template-columns:1fr}
+  .scan-form .scan-view,.scan-form .scan-busy{height:254px}
+}

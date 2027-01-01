@@ -1,0 +1,28 @@
+# Press the button. UR5e, brain: script, live tracking.
+# Wrong on purpose: the arm gives way before the button is in.
+job: soft-arm
+
+body: ur5e
+brain: watch
+task: button
+seed: 0
+
+settings:
+  travel: 2.2 mm   # Press it in by
+  spring: 2 N/mm   # Spring stiffness
+  most: 60 N       # Most force allowed
+  shift: 60 mm     # Moved from its usual spot
+  knock: 0 mm      # Knocked while the arm is on its way
+  blur: 0 mm       # Camera error, the same on every look
+  shake: 0 mm      # Camera error, new on every look
+
+done:
+  # the job's usual checks. Write your own lines here to replace them.
+  # depth >= 10 mm      Button is held in
+
+never:
+  # force > 60 N      Never pressed too hard
+
+survive:
+  shift: -60 to 60 mm   # Moved from its usual spot
+  seeds: 5              # attempts. The seed only changes a run where chance comes in

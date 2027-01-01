@@ -1,0 +1,36 @@
+# Open the drawer. UR5e, brain: Script, live tracking.
+# Wrong on purpose: the job asks for more than the drawer's runners give.
+job: drawer-too-far
+
+body: ur5e
+force: 127.5 N   # Grip force per side on a 40 mm block. Usual 127.5 N. Robotiq 2F-85 manual, p. 102: 20 to 235 N
+brain: watch
+task: drawer
+simulator: mujoco
+seed: 0
+
+settings:
+  open: 160 mm       # Open it by
+  drag: 4 N          # Drag with the drawer empty
+  load: 500 g        # Weight inside
+  shift: 60 mm       # Moved from its usual spot
+  knock: 0 mm        # Knocked while the arm is on its way
+  knock_at: 0.6 s    # Time of the knock
+  knock_high: 0 mm   # Or knocked when the hand is this far above
+  knock_push: 0      # Knocked by a push
+  look: 0            # Vary the light, colours and cameras
+  blur: 0 mm         # Position error, steady
+  shake: 0 mm        # Position error, jumping
+
+done:
+  # the job's usual checks. Write your own lines here to replace them.
+  # open >= 160 mm          Drawer is open far enough
+  # speed <= 5 mm/s         Drawer speed at the end
+  # pulled >= 1 drawer      Drawer stays open with the hand clear
+
+never:
+  # press > 30 N      Force on the cabinet and the drawer's front
+
+survive:
+  # nothing listed. For example:   shift: -60 to 60 mm
+  seeds: 1   # attempts. The seed only changes a run where chance comes in: camera errors, a model that samples

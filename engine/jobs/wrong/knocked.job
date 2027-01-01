@@ -1,0 +1,31 @@
+# Stack two blocks. Kinova Gen3, brain: script, one look.
+# Wrong on purpose: the blue block is knocked after this brain's one look.
+job: knocked
+
+body: gen3
+brain: glance
+task: stack
+seed: 0
+
+settings:
+  size: 45 mm    # Block width
+  mass: 100 g    # Block weight
+  tol: 12 mm     # Allowed offset
+  shift: 0 mm    # Moved from its usual spot
+  knock: 40 mm   # Knocked while the arm is on its way
+  blur: 0 mm     # Camera error, the same on every look
+  shake: 0 mm    # Camera error, new on every look
+
+done:
+  # the job's usual checks. Write your own lines here to replace them.
+  # off <= 12 mm          Orange block is centred on the blue one
+  # from_place <= 3 mm    Distance to a place on top within the allowed offset
+  # speed <= 10 mm/s      It stands still
+  # touch <= 0            Gripper has let go
+
+never:
+  # nothing listed
+
+survive:
+  shift: -60 to 60 mm   # Moved from its usual spot
+  seeds: 5              # attempts. The seed only changes a run where chance comes in

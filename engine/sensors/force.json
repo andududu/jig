@@ -1,0 +1,2299 @@
+[
+ {
+  "key": "robotiq_ft300s",
+  "sort": "force",
+  "jig": {
+   "height_mm": 37.5,
+   "diameter_mm": 89,
+   "weight_g": 442,
+   "rate_hz": 100,
+   "range": [
+    300,
+    300,
+    300,
+    30,
+    30,
+    30
+   ],
+   "noise": [
+    0.1,
+    0.1,
+    0.1,
+    0.005,
+    0.005,
+    0.003
+   ],
+   "resolution": null,
+   "from": {
+    "height_mm": [
+     "height_from_flange"
+    ],
+    "diameter_mm": [
+     "diameter"
+    ],
+    "weight_g": [
+     "weight"
+    ],
+    "rate_hz": [
+     "output_rate"
+    ],
+    "range": [
+     "measuring_range"
+    ],
+    "noise": [
+     "noise"
+    ]
+   }
+  },
+  "maker": "Robotiq",
+  "model": "FT 300-S",
+  "version": "General instruction manual, streaming mode",
+  "measuring_range": {
+   "Fx": {
+    "value": 300,
+    "unit": "N",
+    "source": "https://assets.robotiq.com/website-assets/support_documents/document/FT300-S_Sensor_Manual_general_PDF_20210831.pdf",
+    "where": "§5.3, Table 5-1, Signal Specifications",
+    "quote": "±300 N",
+    "sense": "±"
+   },
+   "Fy": {
+    "value": 300,
+    "unit": "N",
+    "source": "https://assets.robotiq.com/website-assets/support_documents/document/FT300-S_Sensor_Manual_general_PDF_20210831.pdf",
+    "where": "§5.3, Table 5-1, Signal Specifications",
+    "quote": "±300 N",
+    "sense": "±"
+   },
+   "Fz": {
+    "value": 300,
+    "unit": "N",
+    "source": "https://assets.robotiq.com/website-assets/support_documents/document/FT300-S_Sensor_Manual_general_PDF_20210831.pdf",
+    "where": "§5.3, Table 5-1, Signal Specifications",
+    "quote": "±300 N",
+    "sense": "±"
+   },
+   "Tx": {
+    "value": 30,
+    "unit": "N m",
+    "source": "https://assets.robotiq.com/website-assets/support_documents/document/FT300-S_Sensor_Manual_general_PDF_20210831.pdf",
+    "where": "§5.3, Table 5-1, Signal Specifications",
+    "quote": "±30 Nm",
+    "sense": "±"
+   },
+   "Ty": {
+    "value": 30,
+    "unit": "N m",
+    "source": "https://assets.robotiq.com/website-assets/support_documents/document/FT300-S_Sensor_Manual_general_PDF_20210831.pdf",
+    "where": "§5.3, Table 5-1, Signal Specifications",
+    "quote": "±30 Nm",
+    "sense": "±"
+   },
+   "Tz": {
+    "value": 30,
+    "unit": "N m",
+    "source": "https://assets.robotiq.com/website-assets/support_documents/document/FT300-S_Sensor_Manual_general_PDF_20210831.pdf",
+    "where": "§5.3, Table 5-1, Signal Specifications",
+    "quote": "±30 Nm",
+    "sense": "±"
+   }
+  },
+  "noise": {
+   "Fx": {
+    "value": 0.1,
+    "unit": "N",
+    "source": "https://assets.robotiq.com/website-assets/support_documents/document/FT300-S_Sensor_Manual_general_PDF_20210831.pdf",
+    "where": "§5.3, Table 5-1, Signal Specifications",
+    "quote": "0.1 N",
+    "statistic": "standard deviation"
+   },
+   "Fy": {
+    "value": 0.1,
+    "unit": "N",
+    "source": "https://assets.robotiq.com/website-assets/support_documents/document/FT300-S_Sensor_Manual_general_PDF_20210831.pdf",
+    "where": "§5.3, Table 5-1, Signal Specifications",
+    "quote": "0.1 N",
+    "statistic": "standard deviation"
+   },
+   "Fz": {
+    "value": 0.1,
+    "unit": "N",
+    "source": "https://assets.robotiq.com/website-assets/support_documents/document/FT300-S_Sensor_Manual_general_PDF_20210831.pdf",
+    "where": "§5.3, Table 5-1, Signal Specifications",
+    "quote": "0.1 N",
+    "statistic": "standard deviation"
+   },
+   "Tx": {
+    "value": 0.005,
+    "unit": "N m",
+    "source": "https://assets.robotiq.com/website-assets/support_documents/document/FT300-S_Sensor_Manual_general_PDF_20210831.pdf",
+    "where": "§5.3, Table 5-1, Signal Specifications",
+    "quote": "0.005 Nm",
+    "statistic": "standard deviation"
+   },
+   "Ty": {
+    "value": 0.005,
+    "unit": "N m",
+    "source": "https://assets.robotiq.com/website-assets/support_documents/document/FT300-S_Sensor_Manual_general_PDF_20210831.pdf",
+    "where": "§5.3, Table 5-1, Signal Specifications",
+    "quote": "0.005 Nm",
+    "statistic": "standard deviation"
+   },
+   "Tz": {
+    "value": 0.003,
+    "unit": "N m",
+    "source": "https://assets.robotiq.com/website-assets/support_documents/document/FT300-S_Sensor_Manual_general_PDF_20210831.pdf",
+    "where": "§5.3, Table 5-1, Signal Specifications",
+    "quote": "0.003 Nm",
+    "statistic": "standard deviation"
+   }
+  },
+  "noise_window": {
+   "value": 1,
+   "unit": "s",
+   "source": "https://assets.robotiq.com/website-assets/support_documents/document/FT300-S_Sensor_Manual_general_PDF_20210831.pdf",
+   "where": "§5.3, Table 5-1, Signal Specifications",
+   "quote": "one (1) second"
+  },
+  "filter": {
+   "value": null,
+   "unit": null,
+   "missing": "No noise filter setting specified in Table 5-1."
+  },
+  "recommended_robot_threshold": {
+   "Fx": {
+    "value": 1,
+    "unit": "N",
+    "source": "https://assets.robotiq.com/website-assets/support_documents/document/FT300-S_Sensor_Manual_general_PDF_20210831.pdf",
+    "where": "§5.3, Table 5-1, Signal Specifications",
+    "quote": "1 N"
+   },
+   "Fy": {
+    "value": 1,
+    "unit": "N",
+    "source": "https://assets.robotiq.com/website-assets/support_documents/document/FT300-S_Sensor_Manual_general_PDF_20210831.pdf",
+    "where": "§5.3, Table 5-1, Signal Specifications",
+    "quote": "1 N"
+   },
+   "Fz": {
+    "value": 1,
+    "unit": "N",
+    "source": "https://assets.robotiq.com/website-assets/support_documents/document/FT300-S_Sensor_Manual_general_PDF_20210831.pdf",
+    "where": "§5.3, Table 5-1, Signal Specifications",
+    "quote": "1 N"
+   },
+   "Tx": {
+    "value": 0.02,
+    "unit": "N m",
+    "source": "https://assets.robotiq.com/website-assets/support_documents/document/FT300-S_Sensor_Manual_general_PDF_20210831.pdf",
+    "where": "§5.3, Table 5-1, Signal Specifications",
+    "quote": "0.02 Nm"
+   },
+   "Ty": {
+    "value": 0.02,
+    "unit": "N m",
+    "source": "https://assets.robotiq.com/website-assets/support_documents/document/FT300-S_Sensor_Manual_general_PDF_20210831.pdf",
+    "where": "§5.3, Table 5-1, Signal Specifications",
+    "quote": "0.02 Nm"
+   },
+   "Tz": {
+    "value": 0.01,
+    "unit": "N m",
+    "source": "https://assets.robotiq.com/website-assets/support_documents/document/FT300-S_Sensor_Manual_general_PDF_20210831.pdf",
+    "where": "§5.3, Table 5-1, Signal Specifications",
+    "quote": "0.01 Nm"
+   }
+  },
+  "accuracy": {
+   "value": null,
+   "unit": null,
+   "missing": "No absolute accuracy or non-linearity bound in the manual, FAQ or accuracy note."
+  },
+  "overload": {
+   "value": 500,
+   "unit": "% of range",
+   "source": "https://assets.robotiq.com/website-assets/support_documents/document/FT300-S_Sensor_Manual_general_PDF_20210831.pdf",
+   "where": "§5.2.2, Overload Capacity, all axes combined",
+   "quote": "1500 N (500%)",
+   "scope": "Combined normalized forces and moments. Do not apply independently per axis."
+  },
+  "output_rate": {
+   "value": 100,
+   "unit": "Hz",
+   "source": "https://assets.robotiq.com/website-assets/support_documents/document/FT300-S_Sensor_Manual_general_PDF_20210831.pdf",
+   "where": "§5.3, Table 5-1, Signal Specifications",
+   "quote": "100 Hz"
+  },
+  "stiffness": {
+   "Fx": {
+    "value": 35000000.0,
+    "unit": "N/m",
+    "source": "https://assets.robotiq.com/website-assets/support_documents/document/FT300-S_Sensor_Manual_general_PDF_20210831.pdf",
+    "where": "§5.2, Mechanical Specifications, FT 300-S",
+    "quote": "35 X 10⁶ N/m"
+   },
+   "Fy": {
+    "value": 35000000.0,
+    "unit": "N/m",
+    "source": "https://assets.robotiq.com/website-assets/support_documents/document/FT300-S_Sensor_Manual_general_PDF_20210831.pdf",
+    "where": "§5.2, Mechanical Specifications, FT 300-S",
+    "quote": "35 X 10⁶ N/m"
+   },
+   "Fz": {
+    "value": 30000000.0,
+    "unit": "N/m",
+    "source": "https://assets.robotiq.com/website-assets/support_documents/document/FT300-S_Sensor_Manual_general_PDF_20210831.pdf",
+    "where": "§5.2, Mechanical Specifications, FT 300-S",
+    "quote": "30 X 10⁶ N/m"
+   },
+   "Tx": {
+    "value": 10000,
+    "unit": "N m/rad",
+    "source": "https://assets.robotiq.com/website-assets/support_documents/document/FT300-S_Sensor_Manual_general_PDF_20210831.pdf",
+    "where": "§5.2, Mechanical Specifications, FT 300-S",
+    "quote": "10,000 Nm/rad"
+   },
+   "Ty": {
+    "value": 10000,
+    "unit": "N m/rad",
+    "source": "https://assets.robotiq.com/website-assets/support_documents/document/FT300-S_Sensor_Manual_general_PDF_20210831.pdf",
+    "where": "§5.2, Mechanical Specifications, FT 300-S",
+    "quote": "10,000 Nm/rad"
+   },
+   "Tz": {
+    "value": 20000,
+    "unit": "N m/rad",
+    "source": "https://assets.robotiq.com/website-assets/support_documents/document/FT300-S_Sensor_Manual_general_PDF_20210831.pdf",
+    "where": "§5.2, Mechanical Specifications, FT 300-S",
+    "quote": "20,000 Nm/rad"
+   }
+  },
+  "weight": {
+   "value": 442,
+   "unit": "g",
+   "source": "https://assets.robotiq.com/website-assets/support_documents/document/FT300-S_Sensor_Manual_general_PDF_20210831.pdf",
+   "where": "§5.2, Mechanical Specifications, FT 300-S",
+   "quote": "442 g",
+   "qualifier": "approximate"
+  },
+  "diameter": {
+   "value": 89,
+   "unit": "mm",
+   "source": "https://assets.robotiq.com/website-assets/support_documents/document/FT300-S_Sensor_Manual_general_PDF_20210831.pdf",
+   "where": "§5.2, Mechanical Specifications, FT 300-S",
+   "quote": "Ø 89 mm (Robot side)"
+  },
+  "tool_diameter": {
+   "value": 75,
+   "unit": "mm",
+   "source": "https://assets.robotiq.com/website-assets/support_documents/document/FT300-S_Sensor_Manual_general_PDF_20210831.pdf",
+   "where": "§5.2, Mechanical Specifications, FT 300-S",
+   "quote": "Ø 75 mm (Tool side)"
+  },
+  "height": {
+   "value": 41.5,
+   "unit": "mm",
+   "source": "https://assets.robotiq.com/website-assets/support_documents/document/FT300-S_Sensor_Manual_general_PDF_20210831.pdf",
+   "where": "§5.2, Mechanical Specifications, FT 300-S",
+   "quote": "41.5 mm (Overall)"
+  },
+  "height_from_flange": {
+   "value": 37.5,
+   "unit": "mm",
+   "source": "https://assets.robotiq.com/website-assets/support_documents/document/FT300-S_Sensor_Manual_general_PDF_20210831.pdf",
+   "where": "§5.2, Mechanical Specifications, FT 300-S",
+   "quote": "37.5 mm (from robot flange)"
+  },
+  "mounting_pattern": {
+   "tool": {
+    "value": "ISO 9409-1-50-4-M6",
+    "unit": null,
+    "source": "https://assets.robotiq.com/website-assets/support_documents/document/FT300-S_Sensor_Manual_general_PDF_20210831.pdf",
+    "where": "§5.1.1, Tool Side Bolt Pattern",
+    "quote": "ISO-9409-1-50-4M6"
+   },
+   "robot_coupling_example": {
+    "value": "ISO 9409-1-50-4-M6",
+    "unit": null,
+    "source": "https://assets.robotiq.com/website-assets/support_documents/document/FT300-S_Sensor_Manual_general_PDF_20210831.pdf",
+    "where": "Spare Parts, Kits and Accessories, FTS-300-S-CPL-014",
+    "quote": "Coupling for ISO 9409-1-50-4-M6"
+   }
+  },
+  "interface": {
+   "value": "RS-485",
+   "unit": null,
+   "source": "https://assets.robotiq.com/website-assets/support_documents/document/FT300-S_Sensor_Manual_general_PDF_20210831.pdf",
+   "where": "§5.4, Electrical Ratings",
+   "quote": "RS-485"
+  },
+  "temperature_drift": {
+   "value": null,
+   "unit": null,
+   "missing": "Table 5-1 gives a compensation interval, no drift coefficient."
+  },
+  "temperature_compensation": {
+   "value": [
+    15,
+    35
+   ],
+   "unit": "°C",
+   "source": "https://assets.robotiq.com/website-assets/support_documents/document/FT300-S_Sensor_Manual_general_PDF_20210831.pdf",
+   "where": "§5.3, Table 5-1, Signal Specifications",
+   "quote": "15 to 35°C"
+  }
+ },
+ {
+  "key": "ati_mini45",
+  "sort": "force",
+  "jig": {
+   "height_mm": 15.7,
+   "diameter_mm": 45,
+   "weight_g": 91.7,
+   "rate_hz": 7000,
+   "range": [
+    145,
+    145,
+    290,
+    5,
+    5,
+    5
+   ],
+   "resolution": [
+    0.0625,
+    0.0625,
+    0.0625,
+    0.0013297872340425532,
+    0.0013297872340425532,
+    0.0006648936170212766
+   ],
+   "noise": null,
+   "from": {
+    "height_mm": [
+     "height"
+    ],
+    "diameter_mm": [
+     "diameter"
+    ],
+    "weight_g": [
+     "weight"
+    ],
+    "rate_hz": [
+     "output_rate",
+     "Net F/T"
+    ],
+    "range": [
+     "calibrations",
+     0,
+     "measuring_range"
+    ],
+    "resolution": [
+     "calibrations",
+     0,
+     "resolution",
+     "DAQ / Net F/T"
+    ]
+   }
+  },
+  "maker": "ATI Industrial Automation",
+  "model": "Mini45",
+  "version": "Standard with interface plates, E cable exit drawing, SI calibrations",
+  "calibrations": [
+   {
+    "calibration": "SI-145-5",
+    "measuring_range": {
+     "Fx": {
+      "value": 145,
+      "unit": "N",
+      "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+      "where": "Table 5.54, Mini45, SI-145-5, DAQ / Net F/T",
+      "quote": "145"
+     },
+     "Fy": {
+      "value": 145,
+      "unit": "N",
+      "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+      "where": "Table 5.54, Mini45, SI-145-5, DAQ / Net F/T",
+      "quote": "145"
+     },
+     "Fz": {
+      "value": 290,
+      "unit": "N",
+      "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+      "where": "Table 5.54, Mini45, SI-145-5, DAQ / Net F/T",
+      "quote": "290"
+     },
+     "Tx": {
+      "value": 5,
+      "unit": "N m",
+      "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+      "where": "Table 5.54, Mini45, SI-145-5, DAQ / Net F/T",
+      "quote": "5"
+     },
+     "Ty": {
+      "value": 5,
+      "unit": "N m",
+      "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+      "where": "Table 5.54, Mini45, SI-145-5, DAQ / Net F/T",
+      "quote": "5"
+     },
+     "Tz": {
+      "value": 5,
+      "unit": "N m",
+      "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+      "where": "Table 5.54, Mini45, SI-145-5, DAQ / Net F/T",
+      "quote": "5"
+     }
+    },
+    "resolution": {
+     "DAQ / Net F/T": {
+      "Fx": {
+       "value": 0.0625,
+       "unit": "N",
+       "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+       "where": "Table 5.54, Mini45, SI-145-5, DAQ / Net F/T",
+       "quote": "1/16",
+       "kind": "effective"
+      },
+      "Fy": {
+       "value": 0.0625,
+       "unit": "N",
+       "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+       "where": "Table 5.54, Mini45, SI-145-5, DAQ / Net F/T",
+       "quote": "1/16",
+       "kind": "effective"
+      },
+      "Fz": {
+       "value": 0.0625,
+       "unit": "N",
+       "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+       "where": "Table 5.54, Mini45, SI-145-5, DAQ / Net F/T",
+       "quote": "1/16",
+       "kind": "effective"
+      },
+      "Tx": {
+       "value": 0.0013297872340425532,
+       "unit": "N m",
+       "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+       "where": "Table 5.54, Mini45, SI-145-5, DAQ / Net F/T",
+       "quote": "1/752",
+       "kind": "effective"
+      },
+      "Ty": {
+       "value": 0.0013297872340425532,
+       "unit": "N m",
+       "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+       "where": "Table 5.54, Mini45, SI-145-5, DAQ / Net F/T",
+       "quote": "1/752",
+       "kind": "effective"
+      },
+      "Tz": {
+       "value": 0.0006648936170212766,
+       "unit": "N m",
+       "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+       "where": "Table 5.54, Mini45, SI-145-5, DAQ / Net F/T",
+       "quote": "1/1504",
+       "kind": "effective"
+      }
+     },
+     "Controller": {
+      "Fx": {
+       "value": 0.125,
+       "unit": "N",
+       "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+       "where": "Table 5.55, Mini45, SI-145-5, Controller",
+       "quote": "1/8",
+       "kind": "effective"
+      },
+      "Fy": {
+       "value": 0.125,
+       "unit": "N",
+       "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+       "where": "Table 5.55, Mini45, SI-145-5, Controller",
+       "quote": "1/8",
+       "kind": "effective"
+      },
+      "Fz": {
+       "value": 0.125,
+       "unit": "N",
+       "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+       "where": "Table 5.55, Mini45, SI-145-5, Controller",
+       "quote": "1/8",
+       "kind": "effective"
+      },
+      "Tx": {
+       "value": 0.0026595744680851063,
+       "unit": "N m",
+       "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+       "where": "Table 5.55, Mini45, SI-145-5, Controller",
+       "quote": "1/376",
+       "kind": "effective"
+      },
+      "Ty": {
+       "value": 0.0026595744680851063,
+       "unit": "N m",
+       "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+       "where": "Table 5.55, Mini45, SI-145-5, Controller",
+       "quote": "1/376",
+       "kind": "effective"
+      },
+      "Tz": {
+       "value": 0.0013297872340425532,
+       "unit": "N m",
+       "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+       "where": "Table 5.55, Mini45, SI-145-5, Controller",
+       "quote": "1/752",
+       "kind": "effective"
+      }
+     }
+    }
+   },
+   {
+    "calibration": "SI-290-10",
+    "measuring_range": {
+     "Fx": {
+      "value": 290,
+      "unit": "N",
+      "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+      "where": "Table 5.54, Mini45, SI-290-10, DAQ / Net F/T",
+      "quote": "290"
+     },
+     "Fy": {
+      "value": 290,
+      "unit": "N",
+      "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+      "where": "Table 5.54, Mini45, SI-290-10, DAQ / Net F/T",
+      "quote": "290"
+     },
+     "Fz": {
+      "value": 580,
+      "unit": "N",
+      "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+      "where": "Table 5.54, Mini45, SI-290-10, DAQ / Net F/T",
+      "quote": "580"
+     },
+     "Tx": {
+      "value": 10,
+      "unit": "N m",
+      "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+      "where": "Table 5.54, Mini45, SI-290-10, DAQ / Net F/T",
+      "quote": "10"
+     },
+     "Ty": {
+      "value": 10,
+      "unit": "N m",
+      "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+      "where": "Table 5.54, Mini45, SI-290-10, DAQ / Net F/T",
+      "quote": "10"
+     },
+     "Tz": {
+      "value": 10,
+      "unit": "N m",
+      "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+      "where": "Table 5.54, Mini45, SI-290-10, DAQ / Net F/T",
+      "quote": "10"
+     }
+    },
+    "resolution": {
+     "DAQ / Net F/T": {
+      "Fx": {
+       "value": 0.125,
+       "unit": "N",
+       "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+       "where": "Table 5.54, Mini45, SI-290-10, DAQ / Net F/T",
+       "quote": "1/8",
+       "kind": "effective"
+      },
+      "Fy": {
+       "value": 0.125,
+       "unit": "N",
+       "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+       "where": "Table 5.54, Mini45, SI-290-10, DAQ / Net F/T",
+       "quote": "1/8",
+       "kind": "effective"
+      },
+      "Fz": {
+       "value": 0.125,
+       "unit": "N",
+       "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+       "where": "Table 5.54, Mini45, SI-290-10, DAQ / Net F/T",
+       "quote": "1/8",
+       "kind": "effective"
+      },
+      "Tx": {
+       "value": 0.0026595744680851063,
+       "unit": "N m",
+       "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+       "where": "Table 5.54, Mini45, SI-290-10, DAQ / Net F/T",
+       "quote": "1/376",
+       "kind": "effective"
+      },
+      "Ty": {
+       "value": 0.0026595744680851063,
+       "unit": "N m",
+       "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+       "where": "Table 5.54, Mini45, SI-290-10, DAQ / Net F/T",
+       "quote": "1/376",
+       "kind": "effective"
+      },
+      "Tz": {
+       "value": 0.0013297872340425532,
+       "unit": "N m",
+       "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+       "where": "Table 5.54, Mini45, SI-290-10, DAQ / Net F/T",
+       "quote": "1/752",
+       "kind": "effective"
+      }
+     },
+     "Controller": {
+      "Fx": {
+       "value": 0.25,
+       "unit": "N",
+       "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+       "where": "Table 5.55, Mini45, SI-290-10, Controller",
+       "quote": "1/4",
+       "kind": "effective"
+      },
+      "Fy": {
+       "value": 0.25,
+       "unit": "N",
+       "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+       "where": "Table 5.55, Mini45, SI-290-10, Controller",
+       "quote": "1/4",
+       "kind": "effective"
+      },
+      "Fz": {
+       "value": 0.25,
+       "unit": "N",
+       "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+       "where": "Table 5.55, Mini45, SI-290-10, Controller",
+       "quote": "1/4",
+       "kind": "effective"
+      },
+      "Tx": {
+       "value": 0.005319148936170213,
+       "unit": "N m",
+       "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+       "where": "Table 5.55, Mini45, SI-290-10, Controller",
+       "quote": "1/188",
+       "kind": "effective"
+      },
+      "Ty": {
+       "value": 0.005319148936170213,
+       "unit": "N m",
+       "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+       "where": "Table 5.55, Mini45, SI-290-10, Controller",
+       "quote": "1/188",
+       "kind": "effective"
+      },
+      "Tz": {
+       "value": 0.0026595744680851063,
+       "unit": "N m",
+       "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+       "where": "Table 5.55, Mini45, SI-290-10, Controller",
+       "quote": "1/376",
+       "kind": "effective"
+      }
+     }
+    }
+   },
+   {
+    "calibration": "SI-580-20",
+    "measuring_range": {
+     "Fx": {
+      "value": 580,
+      "unit": "N",
+      "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+      "where": "Table 5.54, Mini45, SI-580-20, DAQ / Net F/T",
+      "quote": "580"
+     },
+     "Fy": {
+      "value": 580,
+      "unit": "N",
+      "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+      "where": "Table 5.54, Mini45, SI-580-20, DAQ / Net F/T",
+      "quote": "580"
+     },
+     "Fz": {
+      "value": 1160,
+      "unit": "N",
+      "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+      "where": "Table 5.54, Mini45, SI-580-20, DAQ / Net F/T",
+      "quote": "1160"
+     },
+     "Tx": {
+      "value": 20,
+      "unit": "N m",
+      "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+      "where": "Table 5.54, Mini45, SI-580-20, DAQ / Net F/T",
+      "quote": "20"
+     },
+     "Ty": {
+      "value": 20,
+      "unit": "N m",
+      "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+      "where": "Table 5.54, Mini45, SI-580-20, DAQ / Net F/T",
+      "quote": "20"
+     },
+     "Tz": {
+      "value": 20,
+      "unit": "N m",
+      "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+      "where": "Table 5.54, Mini45, SI-580-20, DAQ / Net F/T",
+      "quote": "20"
+     }
+    },
+    "resolution": {
+     "DAQ / Net F/T": {
+      "Fx": {
+       "value": 0.25,
+       "unit": "N",
+       "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+       "where": "Table 5.54, Mini45, SI-580-20, DAQ / Net F/T",
+       "quote": "1/4",
+       "kind": "effective"
+      },
+      "Fy": {
+       "value": 0.25,
+       "unit": "N",
+       "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+       "where": "Table 5.54, Mini45, SI-580-20, DAQ / Net F/T",
+       "quote": "1/4",
+       "kind": "effective"
+      },
+      "Fz": {
+       "value": 0.25,
+       "unit": "N",
+       "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+       "where": "Table 5.54, Mini45, SI-580-20, DAQ / Net F/T",
+       "quote": "1/4",
+       "kind": "effective"
+      },
+      "Tx": {
+       "value": 0.005319148936170213,
+       "unit": "N m",
+       "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+       "where": "Table 5.54, Mini45, SI-580-20, DAQ / Net F/T",
+       "quote": "1/188",
+       "kind": "effective"
+      },
+      "Ty": {
+       "value": 0.005319148936170213,
+       "unit": "N m",
+       "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+       "where": "Table 5.54, Mini45, SI-580-20, DAQ / Net F/T",
+       "quote": "1/188",
+       "kind": "effective"
+      },
+      "Tz": {
+       "value": 0.0026595744680851063,
+       "unit": "N m",
+       "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+       "where": "Table 5.54, Mini45, SI-580-20, DAQ / Net F/T",
+       "quote": "1/376",
+       "kind": "effective"
+      }
+     },
+     "Controller": {
+      "Fx": {
+       "value": 0.5,
+       "unit": "N",
+       "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+       "where": "Table 5.55, Mini45, SI-580-20, Controller",
+       "quote": "1/2",
+       "kind": "effective"
+      },
+      "Fy": {
+       "value": 0.5,
+       "unit": "N",
+       "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+       "where": "Table 5.55, Mini45, SI-580-20, Controller",
+       "quote": "1/2",
+       "kind": "effective"
+      },
+      "Fz": {
+       "value": 0.5,
+       "unit": "N",
+       "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+       "where": "Table 5.55, Mini45, SI-580-20, Controller",
+       "quote": "1/2",
+       "kind": "effective"
+      },
+      "Tx": {
+       "value": 0.010638297872340425,
+       "unit": "N m",
+       "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+       "where": "Table 5.55, Mini45, SI-580-20, Controller",
+       "quote": "1/94",
+       "kind": "effective"
+      },
+      "Ty": {
+       "value": 0.010638297872340425,
+       "unit": "N m",
+       "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+       "where": "Table 5.55, Mini45, SI-580-20, Controller",
+       "quote": "1/94",
+       "kind": "effective"
+      },
+      "Tz": {
+       "value": 0.005319148936170213,
+       "unit": "N m",
+       "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+       "where": "Table 5.55, Mini45, SI-580-20, Controller",
+       "quote": "1/188",
+       "kind": "effective"
+      }
+     }
+    }
+   }
+  ],
+  "noise_counts_dropped": {
+   "DAQ / Net F/T": {
+    "value": 4,
+    "unit": "counts",
+    "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+    "where": "Table 5.54 note 1",
+    "quote": "four counts of noise"
+   },
+   "Controller": {
+    "value": 8,
+    "unit": "counts",
+    "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+    "where": "Table 5.55 note 1",
+    "quote": "eight counts of noise"
+   }
+  },
+  "filter": {
+   "value": null,
+   "unit": null,
+   "missing": "Tables 5.54–55 specify effective counts but no test rate or filter cutoff."
+  },
+  "accuracy": {
+   "value": null,
+   "unit": null,
+   "missing": "No model accuracy or non-linearity in §5.10. The Mini45 product page refers accuracy enquiries to sales."
+  },
+  "overload": {
+   "Fx": {
+    "value": 5100,
+    "unit": "N",
+    "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+    "where": "Table 5.52, Mini45 Physical Properties, SI, standard interface plates",
+    "quote": "±5100 N",
+    "scope": "single axis",
+    "sense": "±"
+   },
+   "Fy": {
+    "value": 5100,
+    "unit": "N",
+    "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+    "where": "Table 5.52, Mini45 Physical Properties, SI, standard interface plates",
+    "quote": "±5100 N",
+    "scope": "single axis",
+    "sense": "±"
+   },
+   "Fz": {
+    "value": 10000,
+    "unit": "N",
+    "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+    "where": "Table 5.52, Mini45 Physical Properties, SI, standard interface plates",
+    "quote": "±10000 N",
+    "scope": "single axis",
+    "sense": "±"
+   },
+   "Tx": {
+    "value": 110,
+    "unit": "N m",
+    "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+    "where": "Table 5.52, Mini45 Physical Properties, SI, standard interface plates",
+    "quote": "±110 Nm",
+    "scope": "single axis",
+    "sense": "±"
+   },
+   "Ty": {
+    "value": 110,
+    "unit": "N m",
+    "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+    "where": "Table 5.52, Mini45 Physical Properties, SI, standard interface plates",
+    "quote": "±110 Nm",
+    "scope": "single axis",
+    "sense": "±"
+   },
+   "Tz": {
+    "value": 140,
+    "unit": "N m",
+    "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+    "where": "Table 5.52, Mini45 Physical Properties, SI, standard interface plates",
+    "quote": "±140 Nm",
+    "scope": "single axis",
+    "sense": "±"
+   }
+  },
+  "output_rate": {
+   "Net F/T": {
+    "value": 7000,
+    "unit": "Hz",
+    "source": "https://www.ati-ia.com/app_content/documents/9620-05-NET%20FT.pdf",
+    "where": "§9, UDP Interface Using RDT",
+    "quote": "up to 7000 Hz",
+    "qualifier": "maximum"
+   },
+   "Controller": {
+    "value": 560,
+    "unit": "Hz",
+    "source": "https://www.ati-ia.com/app_content/documents/9620-05-CTL.pdf",
+    "where": "Table 9.1a, CD B / CD U, 115200 baud, six axes",
+    "quote": "560 Hz",
+    "qualifier": "maximum for this serial configuration"
+   },
+   "DAQ": {
+    "value": null,
+    "unit": "Hz",
+    "missing": "No fixed DAQ card rate in Mini45 calibration table."
+   }
+  },
+  "stiffness": {
+   "Fx": {
+    "value": 74000000.0,
+    "unit": "N/m",
+    "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+    "where": "Table 5.52, Mini45 Physical Properties, SI, standard interface plates",
+    "quote": "7.4x10⁷ N/m",
+    "kind": "calculated"
+   },
+   "Fy": {
+    "value": 74000000.0,
+    "unit": "N/m",
+    "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+    "where": "Table 5.52, Mini45 Physical Properties, SI, standard interface plates",
+    "quote": "7.4x10⁷ N/m",
+    "kind": "calculated"
+   },
+   "Fz": {
+    "value": 98000000.0,
+    "unit": "N/m",
+    "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+    "where": "Table 5.52, Mini45 Physical Properties, SI, standard interface plates",
+    "quote": "9.8x10⁷ N/m",
+    "kind": "calculated"
+   },
+   "Tx": {
+    "value": 17000.0,
+    "unit": "N m/rad",
+    "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+    "where": "Table 5.52, Mini45 Physical Properties, SI, standard interface plates",
+    "quote": "1.7x10⁴ Nm/rad",
+    "kind": "calculated"
+   },
+   "Ty": {
+    "value": 17000.0,
+    "unit": "N m/rad",
+    "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+    "where": "Table 5.52, Mini45 Physical Properties, SI, standard interface plates",
+    "quote": "1.7x10⁴ Nm/rad",
+    "kind": "calculated"
+   },
+   "Tz": {
+    "value": 35000.0,
+    "unit": "N m/rad",
+    "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+    "where": "Table 5.52, Mini45 Physical Properties, SI, standard interface plates",
+    "quote": "3.5x10⁴ Nm/rad",
+    "kind": "calculated"
+   }
+  },
+  "weight": {
+   "value": 91.7,
+   "unit": "g",
+   "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+   "where": "Table 5.52, Mini45 Physical Properties, SI, standard interface plates",
+   "quote": "0.0917 kg"
+  },
+  "diameter": {
+   "value": 45,
+   "unit": "mm",
+   "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+   "where": "Table 5.52, Mini45 Physical Properties, SI, standard interface plates",
+   "quote": "45 mm"
+  },
+  "height": {
+   "value": 15.7,
+   "unit": "mm",
+   "source": "https://www.ati-ia.com/app_content/documents/9620-05-Transducer%20Section.pdf",
+   "where": "Table 5.52, Mini45 Physical Properties, SI, standard interface plates",
+   "quote": "15.7 mm"
+  },
+  "mounting_pattern": {
+   "robot": {
+    "thread": {
+     "value": "M3X0.5",
+     "unit": null,
+     "source": "https://www.ati-ia.com/app_content/Documents/9230-05-1315.auto.pdf",
+     "where": "Mini45-E, mounting side, customer interface",
+     "quote": "6X Tap M3X0.5"
+    },
+    "holes": {
+     "value": 6,
+     "unit": "holes",
+     "source": "https://www.ati-ia.com/app_content/Documents/9230-05-1315.auto.pdf",
+     "where": "Mini45-E, mounting side, customer interface",
+     "quote": "6X",
+     "layout": "Pairs Equally Spaced"
+    },
+    "bolt_circle": {
+     "value": 39.24,
+     "unit": "mm",
+     "source": "https://www.ati-ia.com/app_content/Documents/9230-05-1315.auto.pdf",
+     "where": "Mini45-E, mounting side, customer interface",
+     "quote": "39.24"
+    },
+    "depth": {
+     "value": 5.0,
+     "unit": "mm",
+     "source": "https://www.ati-ia.com/app_content/Documents/9230-05-1315.auto.pdf",
+     "where": "Mini45-E, mounting side, customer interface",
+     "quote": "5.0"
+    }
+   },
+   "tool": {
+    "thread": {
+     "value": "M3X0.5",
+     "unit": null,
+     "source": "https://www.ati-ia.com/app_content/Documents/9230-05-1315.auto.pdf",
+     "where": "Mini45-E, tool side, customer interface",
+     "quote": "6X Tap M3X0.5"
+    },
+    "holes": {
+     "value": 6,
+     "unit": "holes",
+     "source": "https://www.ati-ia.com/app_content/Documents/9230-05-1315.auto.pdf",
+     "where": "Mini45-E, tool side, customer interface",
+     "quote": "6X",
+     "layout": "Pairs Equally Spaced"
+    },
+    "bolt_circle": {
+     "value": 28.2,
+     "unit": "mm",
+     "source": "https://www.ati-ia.com/app_content/Documents/9230-05-1315.auto.pdf",
+     "where": "Mini45-E, tool side, customer interface",
+     "quote": "28.2"
+    },
+    "depth": {
+     "value": 3.0,
+     "unit": "mm",
+     "source": "https://www.ati-ia.com/app_content/Documents/9230-05-1315.auto.pdf",
+     "where": "Mini45-E, tool side, customer interface",
+     "quote": "3.0"
+    }
+   }
+  },
+  "interface": {
+   "Net F/T": {
+    "value": "Ethernet UDP",
+    "unit": null,
+    "source": "https://www.ati-ia.com/app_content/documents/9620-05-NET%20FT.pdf",
+    "where": "§9, UDP Interface Using RDT",
+    "quote": "Ethernet using UDP"
+   },
+   "Controller": {
+    "value": "RS-232",
+    "unit": null,
+    "source": "https://www.ati-ia.com/app_content/documents/9620-05-CTL.pdf",
+    "where": "Communicate Fast mode, RS-232 serial output",
+    "quote": "RS-232"
+   },
+   "alternatives": {
+    "value": "16-Bit DAQ, ECAT, Net, TWE or WNet F/T System",
+    "unit": null,
+    "source": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Mini45",
+    "where": "Ranges and Resolutions, system selector",
+    "quote": "16-Bit DAQ, ECAT, Net, TWE or WNet F/T System"
+   }
+  },
+  "temperature_drift": {
+   "value": null,
+   "unit": null,
+   "missing": "Transducer manual §4.1 says drift varies by transducer. Table 4.1 reports gain error, not zero drift."
+  }
+ },
+ {
+  "key": "ati_axia80",
+  "sort": "force",
+  "jig": {
+   "height_mm": 25.4,
+   "diameter_mm": 82,
+   "weight_g": 300,
+   "rate_hz": 7912,
+   "range": [
+    200,
+    200,
+    360,
+    8,
+    8,
+    8
+   ],
+   "resolution": [
+    0.1,
+    0.1,
+    0.1,
+    0.005,
+    0.005,
+    0.005
+   ],
+   "noise": null,
+   "from": {
+    "height_mm": [
+     "height"
+    ],
+    "diameter_mm": [
+     "diameter"
+    ],
+    "weight_g": [
+     "weight"
+    ],
+    "rate_hz": [
+     "output_rate"
+    ],
+    "range": [
+     "calibrations",
+     0,
+     "measuring_range"
+    ],
+    "resolution": [
+     "calibrations",
+     0,
+     "resolution"
+    ]
+   }
+  },
+  "maker": "ATI Industrial Automation",
+  "model": "Axia80",
+  "version": "Axia80-M20, Ethernet, standard interface plates",
+  "calibrations": [
+   {
+    "calibration": "SI-200-8",
+    "measuring_range": {
+     "Fx": {
+      "value": 200,
+      "unit": "N",
+      "source": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Axia80-M20",
+      "where": "Metric Calibrations (SI), SI-200-8",
+      "quote": "200 N"
+     },
+     "Fy": {
+      "value": 200,
+      "unit": "N",
+      "source": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Axia80-M20",
+      "where": "Metric Calibrations (SI), SI-200-8",
+      "quote": "200 N"
+     },
+     "Fz": {
+      "value": 360,
+      "unit": "N",
+      "source": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Axia80-M20",
+      "where": "Metric Calibrations (SI), SI-200-8",
+      "quote": "360 N"
+     },
+     "Tx": {
+      "value": 8,
+      "unit": "N m",
+      "source": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Axia80-M20",
+      "where": "Metric Calibrations (SI), SI-200-8",
+      "quote": "8 Nm"
+     },
+     "Ty": {
+      "value": 8,
+      "unit": "N m",
+      "source": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Axia80-M20",
+      "where": "Metric Calibrations (SI), SI-200-8",
+      "quote": "8 Nm"
+     },
+     "Tz": {
+      "value": 8,
+      "unit": "N m",
+      "source": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Axia80-M20",
+      "where": "Metric Calibrations (SI), SI-200-8",
+      "quote": "8 Nm"
+     }
+    },
+    "resolution": {
+     "Fx": {
+      "value": 0.1,
+      "unit": "N",
+      "source": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Axia80-M20",
+      "where": "Metric Calibrations (SI), SI-200-8",
+      "quote": "1/10 N",
+      "kind": "typical effective, accounting for noise"
+     },
+     "Fy": {
+      "value": 0.1,
+      "unit": "N",
+      "source": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Axia80-M20",
+      "where": "Metric Calibrations (SI), SI-200-8",
+      "quote": "1/10 N",
+      "kind": "typical effective, accounting for noise"
+     },
+     "Fz": {
+      "value": 0.1,
+      "unit": "N",
+      "source": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Axia80-M20",
+      "where": "Metric Calibrations (SI), SI-200-8",
+      "quote": "1/10 N",
+      "kind": "typical effective, accounting for noise"
+     },
+     "Tx": {
+      "value": 0.005,
+      "unit": "N m",
+      "source": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Axia80-M20",
+      "where": "Metric Calibrations (SI), SI-200-8",
+      "quote": "1/200 Nm",
+      "kind": "typical effective, accounting for noise"
+     },
+     "Ty": {
+      "value": 0.005,
+      "unit": "N m",
+      "source": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Axia80-M20",
+      "where": "Metric Calibrations (SI), SI-200-8",
+      "quote": "1/200 Nm",
+      "kind": "typical effective, accounting for noise"
+     },
+     "Tz": {
+      "value": 0.005,
+      "unit": "N m",
+      "source": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Axia80-M20",
+      "where": "Metric Calibrations (SI), SI-200-8",
+      "quote": "1/200 Nm",
+      "kind": "typical effective, accounting for noise"
+     }
+    }
+   },
+   {
+    "calibration": "SI-500-20",
+    "measuring_range": {
+     "Fx": {
+      "value": 500,
+      "unit": "N",
+      "source": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Axia80-M20",
+      "where": "Metric Calibrations (SI), SI-500-20",
+      "quote": "500 N"
+     },
+     "Fy": {
+      "value": 500,
+      "unit": "N",
+      "source": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Axia80-M20",
+      "where": "Metric Calibrations (SI), SI-500-20",
+      "quote": "500 N"
+     },
+     "Fz": {
+      "value": 900,
+      "unit": "N",
+      "source": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Axia80-M20",
+      "where": "Metric Calibrations (SI), SI-500-20",
+      "quote": "900 N"
+     },
+     "Tx": {
+      "value": 20,
+      "unit": "N m",
+      "source": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Axia80-M20",
+      "where": "Metric Calibrations (SI), SI-500-20",
+      "quote": "20 Nm"
+     },
+     "Ty": {
+      "value": 20,
+      "unit": "N m",
+      "source": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Axia80-M20",
+      "where": "Metric Calibrations (SI), SI-500-20",
+      "quote": "20 Nm"
+     },
+     "Tz": {
+      "value": 20,
+      "unit": "N m",
+      "source": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Axia80-M20",
+      "where": "Metric Calibrations (SI), SI-500-20",
+      "quote": "20 Nm"
+     }
+    },
+    "resolution": {
+     "Fx": {
+      "value": 0.1,
+      "unit": "N",
+      "source": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Axia80-M20",
+      "where": "Metric Calibrations (SI), SI-500-20",
+      "quote": "1/10 N",
+      "kind": "typical effective, accounting for noise"
+     },
+     "Fy": {
+      "value": 0.1,
+      "unit": "N",
+      "source": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Axia80-M20",
+      "where": "Metric Calibrations (SI), SI-500-20",
+      "quote": "1/10 N",
+      "kind": "typical effective, accounting for noise"
+     },
+     "Fz": {
+      "value": 0.1,
+      "unit": "N",
+      "source": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Axia80-M20",
+      "where": "Metric Calibrations (SI), SI-500-20",
+      "quote": "1/10 N",
+      "kind": "typical effective, accounting for noise"
+     },
+     "Tx": {
+      "value": 0.005,
+      "unit": "N m",
+      "source": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Axia80-M20",
+      "where": "Metric Calibrations (SI), SI-500-20",
+      "quote": "1/200 Nm",
+      "kind": "typical effective, accounting for noise"
+     },
+     "Ty": {
+      "value": 0.005,
+      "unit": "N m",
+      "source": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Axia80-M20",
+      "where": "Metric Calibrations (SI), SI-500-20",
+      "quote": "1/200 Nm",
+      "kind": "typical effective, accounting for noise"
+     },
+     "Tz": {
+      "value": 0.005,
+      "unit": "N m",
+      "source": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Axia80-M20",
+      "where": "Metric Calibrations (SI), SI-500-20",
+      "quote": "1/200 Nm",
+      "kind": "typical effective, accounting for noise"
+     }
+    }
+   }
+  ],
+  "filter": {
+   "value": null,
+   "unit": null,
+   "missing": "The SI resolution table does not identify the test rate or a filter cutoff."
+  },
+  "accuracy": {
+   "value": 2,
+   "unit": "% full scale",
+   "source": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Axia80-M20",
+   "where": "Product Advantages",
+   "quote": "better than 2% full scale",
+   "relation": "<",
+   "scope": "all axes and calibrations"
+  },
+  "overload": {
+   "Fx": {
+    "value": 2500,
+    "unit": "N",
+    "source": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Axia80-M20",
+    "where": "Specifications, SI, standard interface plates",
+    "quote": "±2500 N",
+    "sense": "±",
+    "scope": "single axis"
+   },
+   "Fy": {
+    "value": 2500,
+    "unit": "N",
+    "source": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Axia80-M20",
+    "where": "Specifications, SI, standard interface plates",
+    "quote": "±2500 N",
+    "sense": "±",
+    "scope": "single axis"
+   },
+   "Fz": {
+    "value": 4500,
+    "unit": "N",
+    "source": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Axia80-M20",
+    "where": "Specifications, SI, standard interface plates",
+    "quote": "±4500 N",
+    "sense": "±",
+    "scope": "single axis"
+   },
+   "Tx": {
+    "value": 100,
+    "unit": "N m",
+    "source": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Axia80-M20",
+    "where": "Specifications, SI, standard interface plates",
+    "quote": "±100 Nm",
+    "sense": "±",
+    "scope": "single axis"
+   },
+   "Ty": {
+    "value": 100,
+    "unit": "N m",
+    "source": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Axia80-M20",
+    "where": "Specifications, SI, standard interface plates",
+    "quote": "±100 Nm",
+    "sense": "±",
+    "scope": "single axis"
+   },
+   "Tz": {
+    "value": 100,
+    "unit": "N m",
+    "source": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Axia80-M20",
+    "where": "Specifications, SI, standard interface plates",
+    "quote": "±100 Nm",
+    "sense": "±",
+    "scope": "single axis"
+   }
+  },
+  "output_rate": {
+   "value": 7912,
+   "unit": "Hz",
+   "source": "https://www.ati-ia.com/app_content/documents/9610-05-Ethernet%20Axia.pdf",
+   "where": "§12, UDP Interface Using RDT",
+   "quote": "up to 7912 Hz",
+   "qualifier": "maximum, Ethernet UDP only"
+  },
+  "stiffness": {
+   "Fx": {
+    "value": 27000000.0,
+    "unit": "N/m",
+    "source": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Axia80-M20",
+    "where": "Specifications, SI, standard interface plates",
+    "quote": "2.7x10⁷ N/m",
+    "kind": "calculated"
+   },
+   "Fy": {
+    "value": 27000000.0,
+    "unit": "N/m",
+    "source": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Axia80-M20",
+    "where": "Specifications, SI, standard interface plates",
+    "quote": "2.7x10⁷ N/m",
+    "kind": "calculated"
+   },
+   "Fz": {
+    "value": 41000000.0,
+    "unit": "N/m",
+    "source": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Axia80-M20",
+    "where": "Specifications, SI, standard interface plates",
+    "quote": "4.1x10⁷ N/m",
+    "kind": "calculated"
+   },
+   "Tx": {
+    "value": 24000.0,
+    "unit": "N m/rad",
+    "source": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Axia80-M20",
+    "where": "Specifications, SI, standard interface plates",
+    "quote": "2.4x10⁴ Nm/rad",
+    "kind": "calculated"
+   },
+   "Ty": {
+    "value": 24000.0,
+    "unit": "N m/rad",
+    "source": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Axia80-M20",
+    "where": "Specifications, SI, standard interface plates",
+    "quote": "2.4x10⁴ Nm/rad",
+    "kind": "calculated"
+   },
+   "Tz": {
+    "value": 48000.0,
+    "unit": "N m/rad",
+    "source": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Axia80-M20",
+    "where": "Specifications, SI, standard interface plates",
+    "quote": "4.8x10⁴ Nm/rad",
+    "kind": "calculated"
+   }
+  },
+  "weight": {
+   "value": 300,
+   "unit": "g",
+   "source": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Axia80-M20",
+   "where": "Specifications, SI, standard interface plates",
+   "quote": "0.3 kg"
+  },
+  "diameter": {
+   "value": 82,
+   "unit": "mm",
+   "source": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Axia80-M20",
+   "where": "Specifications, SI, standard interface plates",
+   "quote": "82 mm"
+  },
+  "height": {
+   "value": 25.4,
+   "unit": "mm",
+   "source": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Axia80-M20",
+   "where": "Specifications, SI, standard interface plates",
+   "quote": "25.4 mm"
+  },
+  "mounting_pattern": {
+   "robot": {
+    "value": "6X M5X0.8",
+    "unit": null,
+    "source": "https://www.ati-ia.com/app_content/documents/9230-05-1543.auto.pdf",
+    "where": "Sheet 1, customer interfaces, mounting and tool sides",
+    "quote": "6X M5X0.8"
+   },
+   "tool": {
+    "value": "6X M5x0.8",
+    "unit": null,
+    "source": "https://www.ati-ia.com/app_content/documents/9230-05-1543.auto.pdf",
+    "where": "Sheet 1, customer interfaces, mounting and tool sides",
+    "quote": "6X M5x0.8"
+   },
+   "bolt_circle": {
+    "value": 71.12,
+    "unit": "mm",
+    "source": "https://www.ati-ia.com/app_content/documents/9230-05-1543.auto.pdf",
+    "where": "Sheet 1, customer interfaces, mounting and tool sides",
+    "quote": "71.12"
+   }
+  },
+  "interface": {
+   "value": "Ethernet",
+   "unit": null,
+   "source": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Axia80-M20",
+   "where": "Product Advantages",
+   "quote": "Ethernet, EtherCAT, and Serial (RS422 and RS485)",
+   "scope": "Ethernet version selected"
+  },
+  "temperature_drift": {
+   "value": null,
+   "unit": null,
+   "missing": "Product specifications and Ethernet manual mention temperature effects without a numerical drift coefficient."
+  }
+ },
+ {
+  "key": "bota_sensone_t15",
+  "sort": "force",
+  "jig": {
+   "height_mm": 35,
+   "diameter_mm": 70,
+   "weight_g": 240,
+   "rate_hz": 100,
+   "range": [
+    500,
+    500,
+    1200,
+    15,
+    15,
+    12
+   ],
+   "noise": [
+    0.016667,
+    0.016667,
+    0.011667,
+    0.00035,
+    0.00035,
+    0.0001
+   ],
+   "noise_rule": "The maker states a noise-free resolution as six standard deviations of noise, measured at 100 readings a second. Jig takes a sixth of it as one standard deviation and runs the sensor at that rate; the sensor itself samples up to 3,800 times a second.",
+   "resolution": null,
+   "from": {
+    "height_mm": [
+     "calibrations",
+     1,
+     "height"
+    ],
+    "diameter_mm": [
+     "calibrations",
+     1,
+     "diameter"
+    ],
+    "weight_g": [
+     "calibrations",
+     1,
+     "weight"
+    ],
+    "rate_hz": [
+     "calibrations",
+     1,
+     "noise_test_rate"
+    ],
+    "range": [
+     "calibrations",
+     1,
+     "measuring_range"
+    ],
+    "noise": [
+     "calibrations",
+     1,
+     "noise_free_resolution"
+    ]
+   }
+  },
+  "maker": "Bota Systems",
+  "model": "SensONE",
+  "version": "Gen A, T5 and T15",
+  "calibrations": [
+   {
+    "calibration": "T5",
+    "measuring_range": {
+     "Fx": {
+      "value": 400,
+      "unit": "N",
+      "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+      "where": "Choose Range Variant, SensONE T5",
+      "quote": "400 N"
+     },
+     "Fy": {
+      "value": 400,
+      "unit": "N",
+      "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+      "where": "Choose Range Variant, SensONE T5",
+      "quote": "400 N"
+     },
+     "Fz": {
+      "value": 500,
+      "unit": "N",
+      "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+      "where": "Choose Range Variant, SensONE T5",
+      "quote": "500 N"
+     },
+     "Tx": {
+      "value": 5,
+      "unit": "N m",
+      "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+      "where": "Choose Range Variant, SensONE T5",
+      "quote": "5 Nm"
+     },
+     "Ty": {
+      "value": 5,
+      "unit": "N m",
+      "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+      "where": "Choose Range Variant, SensONE T5",
+      "quote": "5 Nm"
+     },
+     "Tz": {
+      "value": 8,
+      "unit": "N m",
+      "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+      "where": "Choose Range Variant, SensONE T5",
+      "quote": "8 Nm"
+     }
+    },
+    "overload": {
+     "Fx": {
+      "value": 1000,
+      "unit": "N",
+      "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+      "where": "Choose Range Variant, SensONE T5",
+      "quote": "1000 N",
+      "kind": "maker simulation using finite elements, may differ in practice"
+     },
+     "Fy": {
+      "value": 1000,
+      "unit": "N",
+      "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+      "where": "Choose Range Variant, SensONE T5",
+      "quote": "1000 N",
+      "kind": "maker simulation using finite elements, may differ in practice"
+     },
+     "Fz": {
+      "value": 2000,
+      "unit": "N",
+      "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+      "where": "Choose Range Variant, SensONE T5",
+      "quote": "2000 N",
+      "kind": "maker simulation using finite elements, may differ in practice"
+     },
+     "Tx": {
+      "value": 12,
+      "unit": "N m",
+      "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+      "where": "Choose Range Variant, SensONE T5",
+      "quote": "12 Nm",
+      "kind": "maker simulation using finite elements, may differ in practice"
+     },
+     "Ty": {
+      "value": 12,
+      "unit": "N m",
+      "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+      "where": "Choose Range Variant, SensONE T5",
+      "quote": "12 Nm",
+      "kind": "maker simulation using finite elements, may differ in practice"
+     },
+     "Tz": {
+      "value": 15,
+      "unit": "N m",
+      "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+      "where": "Choose Range Variant, SensONE T5",
+      "quote": "15 Nm",
+      "kind": "maker simulation using finite elements, may differ in practice"
+     }
+    },
+    "noise_free_resolution": {
+     "Fx": {
+      "value": 0.055,
+      "unit": "N",
+      "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+      "where": "Choose Range Variant, SensONE T5",
+      "quote": "0.055 N",
+      "statistic": "peak to peak"
+     },
+     "Fy": {
+      "value": 0.055,
+      "unit": "N",
+      "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+      "where": "Choose Range Variant, SensONE T5",
+      "quote": "0.055 N",
+      "statistic": "peak to peak"
+     },
+     "Fz": {
+      "value": 0.025,
+      "unit": "N",
+      "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+      "where": "Choose Range Variant, SensONE T5",
+      "quote": "0.025 N",
+      "statistic": "peak to peak"
+     },
+     "Tx": {
+      "value": 0.00075,
+      "unit": "N m",
+      "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+      "where": "Choose Range Variant, SensONE T5",
+      "quote": "0.75 mNm",
+      "statistic": "peak to peak"
+     },
+     "Ty": {
+      "value": 0.00075,
+      "unit": "N m",
+      "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+      "where": "Choose Range Variant, SensONE T5",
+      "quote": "0.75 mNm",
+      "statistic": "peak to peak"
+     },
+     "Tz": {
+      "value": 0.00025,
+      "unit": "N m",
+      "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+      "where": "Choose Range Variant, SensONE T5",
+      "quote": "0.25 mNm",
+      "statistic": "peak to peak"
+     }
+    },
+    "noise_span": {
+     "value": 6,
+     "unit": "σ",
+     "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+     "where": "Choose Range Variant, SensONE T5",
+     "quote": "6σ"
+    },
+    "noise_test_rate": {
+     "value": 100,
+     "unit": "Hz",
+     "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+     "where": "Choose Range Variant, SensONE T5",
+     "quote": "100 Hz"
+    },
+    "diameter": {
+     "value": 48,
+     "unit": "mm",
+     "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+     "where": "Choose Range Variant, SensONE T5",
+     "quote": "48 mm"
+    },
+    "height": {
+     "value": 32,
+     "unit": "mm",
+     "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+     "where": "Choose Range Variant, SensONE T5",
+     "quote": "32 mm"
+    },
+    "weight": {
+     "value": 240,
+     "unit": "g",
+     "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+     "where": "Choose Range Variant, SensONE T5",
+     "quote": "~240 grams",
+     "qualifier": "approximate"
+    }
+   },
+   {
+    "calibration": "T15",
+    "measuring_range": {
+     "Fx": {
+      "value": 500,
+      "unit": "N",
+      "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+      "where": "Choose Range Variant, SensONE T15",
+      "quote": "500 N"
+     },
+     "Fy": {
+      "value": 500,
+      "unit": "N",
+      "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+      "where": "Choose Range Variant, SensONE T15",
+      "quote": "500 N"
+     },
+     "Fz": {
+      "value": 1200,
+      "unit": "N",
+      "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+      "where": "Choose Range Variant, SensONE T15",
+      "quote": "1200 N"
+     },
+     "Tx": {
+      "value": 15,
+      "unit": "N m",
+      "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+      "where": "Choose Range Variant, SensONE T15",
+      "quote": "15 Nm"
+     },
+     "Ty": {
+      "value": 15,
+      "unit": "N m",
+      "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+      "where": "Choose Range Variant, SensONE T15",
+      "quote": "15 Nm"
+     },
+     "Tz": {
+      "value": 12,
+      "unit": "N m",
+      "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+      "where": "Choose Range Variant, SensONE T15",
+      "quote": "12 Nm"
+     }
+    },
+    "overload": {
+     "Fx": {
+      "value": 2500,
+      "unit": "N",
+      "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+      "where": "Choose Range Variant, SensONE T15",
+      "quote": "2500 N",
+      "kind": "maker simulation using finite elements, may differ in practice"
+     },
+     "Fy": {
+      "value": 2500,
+      "unit": "N",
+      "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+      "where": "Choose Range Variant, SensONE T15",
+      "quote": "2500 N",
+      "kind": "maker simulation using finite elements, may differ in practice"
+     },
+     "Fz": {
+      "value": 4000,
+      "unit": "N",
+      "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+      "where": "Choose Range Variant, SensONE T15",
+      "quote": "4000 N",
+      "kind": "maker simulation using finite elements, may differ in practice"
+     },
+     "Tx": {
+      "value": 35,
+      "unit": "N m",
+      "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+      "where": "Choose Range Variant, SensONE T15",
+      "quote": "35 Nm",
+      "kind": "maker simulation using finite elements, may differ in practice"
+     },
+     "Ty": {
+      "value": 35,
+      "unit": "N m",
+      "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+      "where": "Choose Range Variant, SensONE T15",
+      "quote": "35 Nm",
+      "kind": "maker simulation using finite elements, may differ in practice"
+     },
+     "Tz": {
+      "value": 40,
+      "unit": "N m",
+      "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+      "where": "Choose Range Variant, SensONE T15",
+      "quote": "40 Nm",
+      "kind": "maker simulation using finite elements, may differ in practice"
+     }
+    },
+    "noise_free_resolution": {
+     "Fx": {
+      "value": 0.1,
+      "unit": "N",
+      "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+      "where": "Choose Range Variant, SensONE T15",
+      "quote": "0.1 N",
+      "statistic": "peak to peak"
+     },
+     "Fy": {
+      "value": 0.1,
+      "unit": "N",
+      "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+      "where": "Choose Range Variant, SensONE T15",
+      "quote": "0.1 N",
+      "statistic": "peak to peak"
+     },
+     "Fz": {
+      "value": 0.07,
+      "unit": "N",
+      "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+      "where": "Choose Range Variant, SensONE T15",
+      "quote": "0.07 N",
+      "statistic": "peak to peak"
+     },
+     "Tx": {
+      "value": 0.0021,
+      "unit": "N m",
+      "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+      "where": "Choose Range Variant, SensONE T15",
+      "quote": "0.0021 Nm",
+      "statistic": "peak to peak"
+     },
+     "Ty": {
+      "value": 0.0021,
+      "unit": "N m",
+      "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+      "where": "Choose Range Variant, SensONE T15",
+      "quote": "0.0021 Nm",
+      "statistic": "peak to peak"
+     },
+     "Tz": {
+      "value": 0.0006,
+      "unit": "N m",
+      "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+      "where": "Choose Range Variant, SensONE T15",
+      "quote": "0.0006 Nm",
+      "statistic": "peak to peak"
+     }
+    },
+    "noise_span": {
+     "value": 6,
+     "unit": "σ",
+     "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+     "where": "Choose Range Variant, SensONE T15",
+     "quote": "6σ"
+    },
+    "noise_test_rate": {
+     "value": 100,
+     "unit": "Hz",
+     "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+     "where": "Choose Range Variant, SensONE T15",
+     "quote": "100 Hz"
+    },
+    "diameter": {
+     "value": 70,
+     "unit": "mm",
+     "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+     "where": "Choose Range Variant, SensONE T15",
+     "quote": "70 mm"
+    },
+    "height": {
+     "value": 35,
+     "unit": "mm",
+     "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+     "where": "Choose Range Variant, SensONE T15",
+     "quote": "35 mm"
+    },
+    "weight": {
+     "value": 240,
+     "unit": "g",
+     "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+     "where": "Choose Range Variant, SensONE T15",
+     "quote": "~240 grams",
+     "qualifier": "approximate"
+    }
+   }
+  ],
+  "accuracy": {
+   "value": null,
+   "unit": null,
+   "missing": "No numerical accuracy or non-linearity in the Gen A tables."
+  },
+  "output_rate": {
+   "value": null,
+   "unit": "Hz",
+   "missing": "Gen A specifies maximum sampling rate but no separate per-protocol stream rate."
+  },
+  "sampling_rate": {
+   "value": 3800,
+   "unit": "Hz",
+   "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+   "where": "SensONE T5 and T15, common specifications and Interface Variant",
+   "quote": "3800 Hz",
+   "qualifier": "maximum"
+  },
+  "stiffness": {
+   "value": null,
+   "unit": null,
+   "missing": "Gen A range tables give no stiffness values."
+  },
+  "mounting_pattern": {
+   "value": "ISO 9409-1-50-4-M6",
+   "unit": null,
+   "source": "https://shop.botasys.com/shop/acc-sens-mount-sensone-mounting-hardware-1449",
+   "where": "SensONE mounting hardware, T5 and T15",
+   "quote": "ISO 9409-1-50-4-M6",
+   "scope": "robot side"
+  },
+  "tool_pattern": {
+   "value": null,
+   "unit": null,
+   "missing": "Gen A tool-side flange designation differs from the robot mounting hardware page. Correct tool standard unconfirmed."
+  },
+  "interface": {
+   "industrial": {
+    "value": "Ethernet 100Mbps, Serial RS422/RS232/RS485, USB",
+    "unit": null,
+    "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+    "where": "SensONE T5 and T15, common specifications and Interface Variant",
+    "quote": "Ethernet 100Mbps, Serial RS422/RS232/RS485, USB"
+   },
+   "ethercat": {
+    "value": "EtherCAT In/Out, USB",
+    "unit": null,
+    "source": "https://shop.botasys.com/shop/sensone-gen-a-2322",
+    "where": "SensONE T5 and T15, common specifications and Interface Variant",
+    "quote": "EtherCAT In/Out, USB"
+   }
+  },
+  "temperature_drift": {
+   "value": null,
+   "unit": null,
+   "missing": "Gen A mentions low drift and gives operating temperatures but no drift coefficient."
+  }
+ },
+ {
+  "key": "ur5e_flange",
+  "sort": "force",
+  "jig": {
+   "rate_hz": 500,
+   "range": [
+    50,
+    50,
+    50,
+    10,
+    10,
+    10
+   ],
+   "noise": [
+    1.75,
+    1.75,
+    1.75,
+    0.1,
+    0.1,
+    0.1
+   ],
+   "noise_rule": "The maker states a precision as a band either way (UR5e: ± 3.5 N). Jig takes the band as two standard deviations of noise. That reading is ours.",
+   "resolution": null,
+   "height_mm": null,
+   "diameter_mm": null,
+   "weight_g": null,
+   "built_in": "ur5e",
+   "from": {
+    "rate_hz": [
+     "output_rate"
+    ],
+    "range": [
+     "measuring_range"
+    ],
+    "noise": [
+     "precision"
+    ]
+   }
+  },
+  "maker": "Universal Robots",
+  "model": "UR5e",
+  "version": "e-Series, integrated tool flange",
+  "sensing": {
+   "value": "tool flange",
+   "unit": null,
+   "source": "https://www.universal-robots.com/manuals/EN/TechSheets/UR5e_techsheet_pdf_online/UR5e_techsheet_en.pdf",
+   "where": "p. 1, Force sensing, tool flange/torque sensor, x-y-z",
+   "quote": "tool flange/torque sensor"
+  },
+  "measuring_range": {
+   "Fx": {
+    "value": 50,
+    "unit": "N",
+    "source": "https://www.universal-robots.com/manuals/EN/TechSheets/UR5e_techsheet_pdf_online/UR5e_techsheet_en.pdf",
+    "where": "p. 1, Force sensing, tool flange/torque sensor, x-y-z",
+    "quote": "± 50.0 N",
+    "sense": "±"
+   },
+   "Fy": {
+    "value": 50,
+    "unit": "N",
+    "source": "https://www.universal-robots.com/manuals/EN/TechSheets/UR5e_techsheet_pdf_online/UR5e_techsheet_en.pdf",
+    "where": "p. 1, Force sensing, tool flange/torque sensor, x-y-z",
+    "quote": "± 50.0 N",
+    "sense": "±"
+   },
+   "Fz": {
+    "value": 50,
+    "unit": "N",
+    "source": "https://www.universal-robots.com/manuals/EN/TechSheets/UR5e_techsheet_pdf_online/UR5e_techsheet_en.pdf",
+    "where": "p. 1, Force sensing, tool flange/torque sensor, x-y-z",
+    "quote": "± 50.0 N",
+    "sense": "±"
+   },
+   "Tx": {
+    "value": 10,
+    "unit": "N m",
+    "source": "https://www.universal-robots.com/manuals/EN/TechSheets/UR5e_techsheet_pdf_online/UR5e_techsheet_en.pdf",
+    "where": "p. 1, Force sensing, tool flange/torque sensor, x-y-z",
+    "quote": "± 10.0 Nm",
+    "sense": "±"
+   },
+   "Ty": {
+    "value": 10,
+    "unit": "N m",
+    "source": "https://www.universal-robots.com/manuals/EN/TechSheets/UR5e_techsheet_pdf_online/UR5e_techsheet_en.pdf",
+    "where": "p. 1, Force sensing, tool flange/torque sensor, x-y-z",
+    "quote": "± 10.0 Nm",
+    "sense": "±"
+   },
+   "Tz": {
+    "value": 10,
+    "unit": "N m",
+    "source": "https://www.universal-robots.com/manuals/EN/TechSheets/UR5e_techsheet_pdf_online/UR5e_techsheet_en.pdf",
+    "where": "p. 1, Force sensing, tool flange/torque sensor, x-y-z",
+    "quote": "± 10.0 Nm",
+    "sense": "±"
+   }
+  },
+  "resolution": {
+   "value": null,
+   "unit": null,
+   "missing": "UR5e tech sheet gives no force or torque resolution or noise."
+  },
+  "accuracy": {
+   "Fx": {
+    "value": 4,
+    "unit": "N",
+    "source": "https://www.universal-robots.com/manuals/EN/TechSheets/UR5e_techsheet_pdf_online/UR5e_techsheet_en.pdf",
+    "where": "p. 1, Force sensing, tool flange/torque sensor, x-y-z",
+    "quote": "± 4.0 N",
+    "sense": "±"
+   },
+   "Fy": {
+    "value": 4,
+    "unit": "N",
+    "source": "https://www.universal-robots.com/manuals/EN/TechSheets/UR5e_techsheet_pdf_online/UR5e_techsheet_en.pdf",
+    "where": "p. 1, Force sensing, tool flange/torque sensor, x-y-z",
+    "quote": "± 4.0 N",
+    "sense": "±"
+   },
+   "Fz": {
+    "value": 4,
+    "unit": "N",
+    "source": "https://www.universal-robots.com/manuals/EN/TechSheets/UR5e_techsheet_pdf_online/UR5e_techsheet_en.pdf",
+    "where": "p. 1, Force sensing, tool flange/torque sensor, x-y-z",
+    "quote": "± 4.0 N",
+    "sense": "±"
+   },
+   "Tx": {
+    "value": 0.3,
+    "unit": "N m",
+    "source": "https://www.universal-robots.com/manuals/EN/TechSheets/UR5e_techsheet_pdf_online/UR5e_techsheet_en.pdf",
+    "where": "p. 1, Force sensing, tool flange/torque sensor, x-y-z",
+    "quote": "± 0.3 Nm",
+    "sense": "±"
+   },
+   "Ty": {
+    "value": 0.3,
+    "unit": "N m",
+    "source": "https://www.universal-robots.com/manuals/EN/TechSheets/UR5e_techsheet_pdf_online/UR5e_techsheet_en.pdf",
+    "where": "p. 1, Force sensing, tool flange/torque sensor, x-y-z",
+    "quote": "± 0.3 Nm",
+    "sense": "±"
+   },
+   "Tz": {
+    "value": 0.3,
+    "unit": "N m",
+    "source": "https://www.universal-robots.com/manuals/EN/TechSheets/UR5e_techsheet_pdf_online/UR5e_techsheet_en.pdf",
+    "where": "p. 1, Force sensing, tool flange/torque sensor, x-y-z",
+    "quote": "± 0.3 Nm",
+    "sense": "±"
+   }
+  },
+  "overload": {
+   "value": null,
+   "unit": null,
+   "missing": "UR5e tech sheet gives no sensor overload limit."
+  },
+  "output_rate": {
+   "value": 500,
+   "unit": "Hz",
+   "source": "https://www.universal-robots.com/articles/ur/interface-communication/remote-control-via-tcpip/",
+   "where": "e-Series frequency table, RTDE column",
+   "quote": "500",
+   "scope": "RTDE robot data, native sensor rate unspecified"
+  },
+  "stiffness": {
+   "value": null,
+   "unit": null,
+   "missing": "UR5e tech sheet gives no physical transducer stiffness."
+  },
+  "weight": {
+   "value": null,
+   "unit": "g",
+   "missing": "UR5e tech sheet gives no separate sensor mass."
+  },
+  "diameter": {
+   "value": null,
+   "unit": "mm",
+   "missing": "UR5e tech sheet gives no separate sensor diameter."
+  },
+  "height": {
+   "value": null,
+   "unit": "mm",
+   "missing": "UR5e tech sheet gives no separate sensor height."
+  },
+  "mounting_pattern": {
+   "value": "EN ISO-9409-1-50-4-M6",
+   "unit": null,
+   "source": "https://www.universal-robots.com/manuals/EN/TechSheets/UR5e_techsheet_pdf_online/UR5e_techsheet_en.pdf",
+   "where": "p. 1, Tool flange",
+   "quote": "EN ISO-9409-1-50-4-M6"
+  },
+  "interface": {
+   "value": "RTDE",
+   "unit": null,
+   "source": "https://www.universal-robots.com/articles/ur/interface-communication/remote-control-via-tcpip/",
+   "where": "e-Series frequency table, RTDE column",
+   "quote": "Real-time Data Exchange (RTDE)"
+  },
+  "temperature_drift": {
+   "value": null,
+   "unit": null,
+   "missing": "UR5e tech sheet gives no sensor drift coefficient."
+  },
+  "precision": {
+   "Fx": {
+    "value": 3.5,
+    "unit": "N",
+    "source": "https://www.universal-robots.com/manuals/EN/TechSheets/UR5e_techsheet_pdf_online/UR5e_techsheet_en.pdf",
+    "where": "p. 1, Force sensing, tool flange/torque sensor, x-y-z",
+    "quote": "± 3.5 N",
+    "sense": "±"
+   },
+   "Fy": {
+    "value": 3.5,
+    "unit": "N",
+    "source": "https://www.universal-robots.com/manuals/EN/TechSheets/UR5e_techsheet_pdf_online/UR5e_techsheet_en.pdf",
+    "where": "p. 1, Force sensing, tool flange/torque sensor, x-y-z",
+    "quote": "± 3.5 N",
+    "sense": "±"
+   },
+   "Fz": {
+    "value": 3.5,
+    "unit": "N",
+    "source": "https://www.universal-robots.com/manuals/EN/TechSheets/UR5e_techsheet_pdf_online/UR5e_techsheet_en.pdf",
+    "where": "p. 1, Force sensing, tool flange/torque sensor, x-y-z",
+    "quote": "± 3.5 N",
+    "sense": "±"
+   },
+   "Tx": {
+    "value": 0.2,
+    "unit": "N m",
+    "source": "https://www.universal-robots.com/manuals/EN/TechSheets/UR5e_techsheet_pdf_online/UR5e_techsheet_en.pdf",
+    "where": "p. 1, Force sensing, tool flange/torque sensor, x-y-z",
+    "quote": "± 0.2 Nm",
+    "sense": "±"
+   },
+   "Ty": {
+    "value": 0.2,
+    "unit": "N m",
+    "source": "https://www.universal-robots.com/manuals/EN/TechSheets/UR5e_techsheet_pdf_online/UR5e_techsheet_en.pdf",
+    "where": "p. 1, Force sensing, tool flange/torque sensor, x-y-z",
+    "quote": "± 0.2 Nm",
+    "sense": "±"
+   },
+   "Tz": {
+    "value": 0.2,
+    "unit": "N m",
+    "source": "https://www.universal-robots.com/manuals/EN/TechSheets/UR5e_techsheet_pdf_online/UR5e_techsheet_en.pdf",
+    "where": "p. 1, Force sensing, tool flange/torque sensor, x-y-z",
+    "quote": "± 0.2 Nm",
+    "sense": "±"
+   }
+  }
+ }
+]

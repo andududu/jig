@@ -1,0 +1,50 @@
+thing = "scan of a real plate from the YCB set"
+maker = "Maker unknown"
+product = "YCB 029 plate"
+part_number = ""
+page = "https://www.ycbbenchmarks.com/object-models/"
+mass_g = 279
+built = "a scan of the real object"
+source = "YCB Object and Model Set, 029_plate, google_16k. Weight from Calli et al., IJRR 36(3), 2017, Table 1."
+source_url = "https://www.eng.yale.edu/grablab/pubs/calli_ijrr2017.pdf#page=3"
+scan_url = "http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/google/029_plate_google_16k.tgz"
+date = "2026-12-30"
+licence = "CC BY 4.0"
+credit = "YCB Object and Model Set, 029_plate, Calli et al. (2015, 2017), https://www.ycbbenchmarks.com/object-models/ · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · Reoriented, simplified and recoloured for simulation."
+may_be_shared = true
+
+[basis]
+measured = ["The YCB team weighed the plate at 279 g."]
+maker = []
+standard = []
+material = "metal"
+material_source = "Calli et al., IEEE Robotics and Automation Magazine, 2015, Figure 2 caption"
+material_url = "https://www.eng.yale.edu/grablab/pubs/calli_ram2015.pdf"
+# Pad data from the published excerpts read on 30 December 2026.
+friction_sources = ["https://www.pfa-inc.com/gripper-pads-overview/", "https://schunk.com/sg/en/greiftechnik/zubehoer/hki/c/PGR_572"]
+friction_basis = "PFA used a clean, dry ground sheet between rubber pads. Values on steel ranged from 0.48 to 0.53. These figures are an approximation for the simulation."
+derived = [
+  "The default friction of 0.5 approximates rubber pads on clean, dry steel in PFA’s tests. It was not measured on this object.",
+  "The lower and higher trials use 0.3 and 0.8. Schunk reports 0.3 to 0.4 for soft plastic pads without naming the surface. PFA measured 0.76 to 0.87 on aluminium.",
+  "The scan spans 260.2 × 261.1 × 26.7 mm. Its face points along negative y. The origin is at the centre of these spans.",
+  "The weight is spread across a uniform sheet following the centre, shoulder and rolled rim. Integrating its surface gives the balance and inertia without counting scan thickness as metal."
+]
+guess = ["whether the metal has uniform thickness", "how slippery the rim is", "where to hold the rim", "the colour and shine", "the pickup stand and rack dimensions"]
+note = "YCB gives no maker or part number. Jig supplies the starting stand and the dish rack."
+
+[use]
+radius = 0.130551
+half_depth = 0.0133615
+pinch = [0.0, -0.0063, 0.112]
+# The rim rises 36 mm over 19 mm, 28 degrees from upright. Its rolled edge holds one finger a little off, so the hand tips a little less.
+pinch_roll = 22
+friction = 0.5
+
+[[part]]
+name = "plate"
+mass = 0.279
+com = [0.0, 0.0022723501, 0.0]
+inertia = [0.0011894810046, 0.0023377343335, 0.0011894810046, -0.0, 0.0, -0.0]
+colour = [0.16, 0.44, 0.80]
+shine = 0.37
+touch = ["plate"]

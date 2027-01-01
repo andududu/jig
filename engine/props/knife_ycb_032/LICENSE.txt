@@ -1,0 +1,9 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+The shape in this folder comes from the YCB Object and Model Set, object 032_knife (scan google_16k).
+Credit: B. Calli, A. Singh, J. Bruce, A. Walsman, K. Konolige, S. Srinivasa, P. Abbeel and A. M. Dollar,
+"Yale-CMU-Berkeley dataset for robotic manipulation research", The International Journal of Robotics Research 36(3), 2017.
+https://www.ycbbenchmarks.com/object-models/
+
+Changes made here: reoriented, simplified, recoloured, and given simple pieces for contact.

@@ -1,0 +1,14 @@
+{
+ "about": "Robots that pass a job reliably and fail at one end of the slider that moves it aside (shift, in mm). Each entry: [from how many mm on, how many runs failed there, of how many]. edge: where passing turns into failing, the split with the fewest runs on the wrong side, if at least nine in ten beyond it failed. unsure: before that, or instead of it, the first failure after which at least one run in five failed over the next 15 mm. gaps: [from, to, failed, of]: stretches in the middle where it fails, or often does, with passes on both sides. Simulated in MuJoCo, Script, live tracking.",
+ "mujoco": "4.2.0",
+ "pairs": {
+  "aloha": {"pour": {"+": {"unsure": [74.0, 45, 67]}}},
+  "g1": {"loosejar": {"-": {"edge": [-81.5, 41, 41]}}},
+  "koch": {"sort": {"-": {"unsure": [-54.5, 51, 96]}}, "tray": {"-": {"edge": [-80.2, 44, 44]}}, "mug": {"-": {"gaps": [[-64.4, -78.7, 24, 59]]}}, "drawer": {"-": {"gaps": [[-2.3, -5.2, 10, 10]]}}},
+  "piper": {"mug": {"+": {"edge": [98.0, 10, 10]}}, "table": {"-": {"gaps": [[-44.6, -53.8, 41, 41], [-66, -67.2, 9, 12]]}}},
+  "rby1": {"table": {"-": {"unsure": [-92.8, 12, 37]}}},
+  "so100": {"tray": {"-": {"unsure": [-58.3, 8, 36], "edge": [-75, 53, 55]}}, "wipe": {"-": {"edge": [-86.8, 33, 33]}}, "knob": {"+": {"edge": [94.5, 14, 14]}}, "drawer": {"-": {"gaps": [[-49.4, -53.4, 16, 64]]}, "+": {"gaps": [[50.6, 53, 9, 36]]}}},
+  "so101": {"wipe": {"-": {"edge": [-93.4, 21, 22]}}, "knob": {"+": {"edge": [94.5, 14, 14]}}},
+  "talos": {"push": {"+": {"edge": [94, 40, 40]}}, "scoop": {"-": {"edge": [-98.4, 17, 17]}}}
+ }
+}

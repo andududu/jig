@@ -1,0 +1,30 @@
+# Put the peg in the hole. xArm 7, brain: looks once.
+# Wrong on purpose: the camera is 6 mm off and the hole is only 1 mm wider than the peg.
+job: tight-hole
+
+body: xarm7
+brain: glance
+task: peg
+seed: 0
+
+settings:
+  gap: 1 mm      # Hole is wider by
+  depth: 25 mm   # Push it in by
+  shift: 0 mm   # Moved from its usual spot
+  knock: 0 mm    # Knocked while the arm is on its way
+  blur: 6 mm     # Camera error, the same on every look
+  shake: 0 mm    # Camera error, new on every look
+
+done:
+  # the job's usual checks. Write your own lines here to replace them.
+  # off <= 6 mm             Peg is over the hole
+  # depth >= 25 mm          Peg is in far enough
+  # lean <= 15 degrees      Peg is standing up
+  # touch <= 0              Gripper has let go
+
+never:
+  # nothing listed
+
+survive:
+  shift: -60 to 60 mm   # Moved from its usual spot
+  seeds: 5              # attempts. The seed only changes a run where chance comes in

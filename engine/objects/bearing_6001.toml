@@ -1,0 +1,40 @@
+# Grasp width in mm, weight in g, friction against rubber (unitless).
+# name: what people call it. shape: box or cylinder. depth and height are there when somebody has given them.
+name = "Bearing 6001"
+shape = "cylinder"
+
+[size]
+value = 28
+low = 27.9
+high = 28.1
+sure = "high"
+measured = false
+kind = "maker's sheet"
+source = "SKF Rolling bearings (2018), p. 266, 6001-2RSH, outside diameter. Allow 0.1 mm either way in simulation."
+
+[mass]
+value = 22
+low = 21
+high = 23
+sure = "high"
+measured = false
+kind = "maker's sheet"
+source = "SKF Rolling bearings (2018), p. 266, 6001-2RSH, sealed bearing. Allow 1 g either way in simulation."
+
+[grip]
+value = 0.8
+low = 0.1
+high = 1.5
+sure = "low"
+measured = false
+kind = "guess"
+source = "Jig's usual value, a guess. Nobody has measured it for this part."
+
+[height]
+value = 8
+low = 7.9
+high = 8.1
+sure = "medium"
+measured = false
+kind = "published"
+source = "Size 6001 is 12 x 28 x 8 mm, lying flat, which is our choice of how it sits (RS Components' listing for an SKF 6001; DIN 625 sets these sizes). SKF's own catalogue page was not read for the width."

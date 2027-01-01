@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- From OWN-SIMULATOR.md (e50d78bdcb9706a15c697d24327fa0bd1d44eee34785393c5055ec9e9d65f9c1). Run python -m engine.guide_pages. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Add a simulator to Jig · Jig</title>
+<meta name="color-scheme" content="light dark">
+<script>try { const l = localStorage.getItem("jig-look"); if (l) document.documentElement.dataset.look = l; } catch {}</script>
+<link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="guide.css">
+<header><a class="home" href="./" aria-label="Jig"><svg class="mark" aria-hidden="true"><use href="logo/word.svg#word"/></svg></a><nav><a href="./#/new">New job</a><a href="add-your-own.html">Add your own</a></nav></header>
+<main>
+<h1>Add a simulator to Jig</h1>
+<p>This is work for a programmer. Jig builds the scene in MuJoCo. Your simulator takes over the physics.</p>
+<ol>
+<li>Copy <code>engine/sims/drake.py</code> to <code>engine/sims/mine.py</code>. The filename gives Jig the key <code>mine</code>.</li>
+<li>In <code>Sim(m, d)</code>, read the model <code>m</code> and starting positions and speeds from <code>d</code>.</li>
+<li>Rebuild the shapes, joints and motors. Match masses, friction and which parts can touch.</li>
+<li>In <code>step()</code>, apply the motor targets in <code>d.ctrl</code> for one <code>m.opt.timestep</code>.</li>
+<li>Advance <code>d.time</code>, write back <code>d.qpos</code> and <code>d.qvel</code>, then refresh the hand and camera positions.</li>
+<li>Return each contact from <code>contacts()</code> with both MuJoCo shape numbers and the force pressing them together in newtons.</li>
+<li>In <code>engine/sims/__init__.py</code>, add <code>mine</code> to <code>EVERY</code>. Start with <code>arms=(&quot;panda&quot;,)</code> and <code>jobs=(&quot;tray&quot;,)</code>.</li>
+<li>Set the package name in <code>PACKAGES</code>. If the import name differs from the key, map it in <code>SIMS</code>. Restart Jig.</li>
+<li>Leave <code>mine</code> out of <code>PUSHES</code> until you can apply and test forces from <code>d.xfrc_applied</code>.</li>
+<li>Compare identical starts with <code>python -m engine.sims.compare panda tray --sims mine --output trial.json</code>. Agreement only tells you how the simulations compare.</li>
+</ol>
+</main>
+</html>

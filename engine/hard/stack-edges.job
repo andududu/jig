@@ -1,0 +1,143 @@
+# Stack two blocks. Franka Panda, brain: Script, live tracking.
+job: stack-edges
+
+body: panda
+force: 50 N   # Grip force per side on a 40 mm block. Usual 50 N. Franka Hand manual, p. 12: 30 to 70 N
+brain: watch
+task: stack
+seed: 994
+
+settings:
+  shape: 0             # Shape: 0 is a box, 1 a cylinder
+  size: 38 mm          # Width or diameter
+  depth: 0 mm          # Depth: 0 is the same as the width
+  height: 0 mm         # Height: 0 is the same as the width
+  offset: 0 mm         # Weight off centre, along the longer side
+  mass: 100 g          # Block weight
+  tol: 12 mm           # Allowed offset
+  shift: 72.65 mm      # Moved from its usual spot
+  knock: -57.616 mm    # Knocked while the arm is on its way
+  knock_at: 0.7353 s   # Time of the knock
+  look: 1              # Vary the light, colours and cameras
+  blur: 0 mm           # Camera error, the same on every look
+  shake: 0 mm          # Camera error, new on every look
+
+done:
+  # the job's usual checks. Write your own lines here to replace them.
+  # off <= 12 mm            Orange block is centred on the blue one
+  # from_place <= 3 mm      It rests on top
+  # speed <= 10 mm/s        Speed of the faster block
+  # stacked >= 1 stack      Stack stands with the hand clear
+
+never:
+  # nothing listed. For example:   drop    (dropping the thing and picking it up again then counts as failed)
+
+survive:
+  # nothing listed. For example:   shift: -60 to 60 mm
+  seeds: 1   # attempts. The seed only changes a run where chance comes in: camera errors, a model that samples
+
+cases:
+  # early-negative | Inside filmed ranges: yes | Scripts only: no
+  early-negative 1: size=38 mm, shift=72.65 mm, knock=-57.616 mm, knock_at=0.7353 s, seed=994
+  early-negative 2: size=39 mm, shift=-76.35 mm, knock=-51.6852 mm, knock_at=0.6296 s, seed=907
+  early-negative 3: size=52 mm, shift=68.05 mm, knock=-50.3414 mm, knock_at=0.6331 s, seed=956
+  early-negative 4: size=40 mm, shift=65.65 mm, knock=-35.3327 mm, knock_at=0.4921 s, seed=961
+  early-negative 5: size=51 mm, shift=88.45 mm, knock=-41.319 mm, knock_at=0.6565 s, seed=800
+  early-negative 6: size=40 mm, shift=73.25 mm, knock=-57.6577 mm, knock_at=0.5364 s, seed=946
+  early-negative 7: size=50 mm, shift=61.35 mm, knock=-43.0302 mm, knock_at=0.7403 s, seed=811
+  early-negative 8: size=50 mm, shift=-71.75 mm, knock=-35.4869 mm, knock_at=0.4765 s, seed=840
+  early-negative 9: size=40 mm, shift=63.95 mm, knock=-57.4633 mm, knock_at=0.7101 s, seed=831
+  early-negative 10: size=38 mm, shift=-70.35 mm, knock=-46.9978 mm, knock_at=0.5614 s, seed=957
+  early-negative 11: size=52 mm, shift=-61.45 mm, knock=-45.9408 mm, knock_at=0.6435 s, seed=839
+  early-negative 12: size=39 mm, shift=-97.85 mm, knock=-42.2906 mm, knock_at=0.4198 s, seed=804
+  early-negative 13: size=38 mm, shift=-86.45 mm, knock=-55.4076 mm, knock_at=0.5623 s, seed=847
+  early-negative 14: size=51 mm, shift=89.15 mm, knock=-38.4389 mm, knock_at=0.7427 s, seed=880
+  early-negative 15: size=38 mm, shift=98.85 mm, knock=-55.7408 mm, knock_at=0.6027 s, seed=998
+  early-negative 16: size=39 mm, shift=-93.65 mm, knock=-58.4041 mm, knock_at=0.4419 s, seed=980
+  early-negative 17: size=52 mm, shift=87.65 mm, knock=-49.8637 mm, knock_at=0.6972 s, seed=974
+  early-negative 18: size=51 mm, shift=64.95 mm, knock=-42.8637 mm, knock_at=0.7236 s, seed=855
+  early-negative 19: size=52 mm, shift=77.95 mm, knock=-39.311 mm, knock_at=0.5471 s, seed=970
+  early-negative 20: size=39 mm, shift=87.05 mm, knock=-38.1153 mm, knock_at=0.7283 s, seed=865
+  early-negative 21: size=40 mm, shift=-96.85 mm, knock=-48.3443 mm, knock_at=0.4162 s, seed=936
+  early-negative 22: size=39 mm, shift=72.95 mm, knock=-35.3599 mm, knock_at=0.4235 s, seed=795
+  early-negative 23: size=50 mm, shift=90.75 mm, knock=-38.3623 mm, knock_at=0.5406 s, seed=922
+  early-negative 24: size=39 mm, shift=80.55 mm, knock=-44.8617 mm, knock_at=0.5873 s, seed=901
+  early-negative 25: size=39 mm, shift=-82.85 mm, knock=-45.0558 mm, knock_at=0.5557 s, seed=989
+  # early-positive | Inside filmed ranges: yes | Scripts only: no
+  early-positive 26: size=40 mm, shift=-59.05 mm, knock=53.7423 mm, knock_at=0.6781 s, seed=942
+  early-positive 27: size=38 mm, shift=-76.05 mm, knock=48.1857 mm, knock_at=0.664 s, seed=885
+  early-positive 28: size=38 mm, shift=94.05 mm, knock=52.217 mm, knock_at=0.6078 s, seed=766
+  early-positive 29: size=39 mm, shift=-60.55 mm, knock=37.5979 mm, knock_at=0.4956 s, seed=898
+  early-positive 30: size=50 mm, shift=-76.75 mm, knock=49.8515 mm, knock_at=0.6154 s, seed=878
+  early-positive 31: size=50 mm, shift=-75.85 mm, knock=45.7228 mm, knock_at=0.4889 s, seed=986
+  early-positive 32: size=51 mm, shift=70.05 mm, knock=47.8474 mm, knock_at=0.7271 s, seed=835
+  early-positive 33: size=51 mm, shift=85.65 mm, knock=54.2246 mm, knock_at=0.7846 s, seed=896
+  early-positive 34: size=38 mm, shift=-70.15 mm, knock=50.4881 mm, knock_at=0.6712 s, seed=866
+  early-positive 35: size=39 mm, shift=96.25 mm, knock=48.1373 mm, knock_at=0.4497 s, seed=887
+  early-positive 36: size=40 mm, shift=-78.45 mm, knock=48.6927 mm, knock_at=0.642 s, seed=987
+  early-positive 37: size=40 mm, shift=-88.55 mm, knock=43.1354 mm, knock_at=0.7165 s, seed=812
+  early-positive 38: size=50 mm, shift=94.55 mm, knock=41.6987 mm, knock_at=0.4879 s, seed=872
+  early-positive 39: size=39 mm, shift=88.05 mm, knock=56.7837 mm, knock_at=0.6721 s, seed=820
+  early-positive 40: size=50 mm, shift=60.85 mm, knock=49.2745 mm, knock_at=0.7938 s, seed=894
+  early-positive 41: size=38 mm, shift=-95.25 mm, knock=49.7715 mm, knock_at=0.5182 s, seed=752
+  early-positive 42: size=39 mm, shift=65.35 mm, knock=43.2826 mm, knock_at=0.6689 s, seed=985
+  early-positive 43: size=51 mm, shift=94.85 mm, knock=38.5235 mm, knock_at=0.5982 s, seed=990
+  early-positive 44: size=38 mm, shift=79.15 mm, knock=56.9178 mm, knock_at=0.4768 s, seed=760
+  early-positive 45: size=39 mm, shift=86.95 mm, knock=39.3249 mm, knock_at=0.4435 s, seed=805
+  early-positive 46: size=38 mm, shift=86.45 mm, knock=36.4955 mm, knock_at=0.6254 s, seed=809
+  early-positive 47: size=38 mm, shift=-97.75 mm, knock=57.2471 mm, knock_at=0.5468 s, seed=794
+  early-positive 48: size=38 mm, shift=67.15 mm, knock=55.3938 mm, knock_at=0.6623 s, seed=786
+  early-positive 49: size=50 mm, shift=-89.65 mm, knock=47.0733 mm, knock_at=0.6945 s, seed=948
+  early-positive 50: size=38 mm, shift=-92.05 mm, knock=35.6031 mm, knock_at=0.7561 s, seed=918
+  # late-negative | Inside filmed ranges: yes | Scripts only: no
+  late-negative 51: size=39 mm, shift=-84.35 mm, knock=-35.2479 mm, knock_at=2.2778 s, seed=823
+  late-negative 52: size=51 mm, shift=-87.25 mm, knock=-38.3702 mm, knock_at=2.0147 s, seed=803
+  late-negative 53: size=40 mm, shift=-76.25 mm, knock=-49.6381 mm, knock_at=2.0586 s, seed=965
+  late-negative 54: size=39 mm, shift=-72.85 mm, knock=-37.2498 mm, knock_at=2.0534 s, seed=910
+  late-negative 55: size=50 mm, shift=-80.75 mm, knock=-39.2707 mm, knock_at=2.1985 s, seed=940
+  late-negative 56: size=40 mm, shift=-81.25 mm, knock=-43.4888 mm, knock_at=2.344 s, seed=939
+  late-negative 57: size=52 mm, shift=98.95 mm, knock=-46.3725 mm, knock_at=2.1434 s, seed=949
+  late-negative 58: size=50 mm, shift=-63.65 mm, knock=-38.1297 mm, knock_at=2.0002 s, seed=932
+  late-negative 59: size=40 mm, shift=84.55 mm, knock=-35.6605 mm, knock_at=2.2242 s, seed=851
+  late-negative 60: size=38 mm, shift=68.15 mm, knock=-45.9292 mm, knock_at=2.0481 s, seed=791
+  late-negative 61: size=39 mm, shift=87.35 mm, knock=-57.0494 mm, knock_at=1.9736 s, seed=992
+  late-negative 62: size=51 mm, shift=78.65 mm, knock=-48.1716 mm, knock_at=2.2114 s, seed=772
+  late-negative 63: size=52 mm, shift=-66.15 mm, knock=-42.4163 mm, knock_at=2.2968 s, seed=773
+  late-negative 64: size=39 mm, shift=91.75 mm, knock=-56.322 mm, knock_at=2.3002 s, seed=993
+  late-negative 65: size=50 mm, shift=-77.95 mm, knock=-44.5702 mm, knock_at=2.0976 s, seed=877
+  late-negative 66: size=52 mm, shift=-75.35 mm, knock=-43.8265 mm, knock_at=2.3097 s, seed=846
+  late-negative 67: size=51 mm, shift=81.85 mm, knock=-45.3025 mm, knock_at=2.1491 s, seed=893
+  late-negative 68: size=50 mm, shift=86.65 mm, knock=-48.7854 mm, knock_at=2.1008 s, seed=929
+  late-negative 69: size=40 mm, shift=-92.85 mm, knock=-56.8844 mm, knock_at=2.338 s, seed=905
+  late-negative 70: size=51 mm, shift=-70.55 mm, knock=-49.8016 mm, knock_at=2.0374 s, seed=819
+  late-negative 71: size=39 mm, shift=-73.45 mm, knock=-43.4007 mm, knock_at=2.0353 s, seed=977
+  late-negative 72: size=51 mm, shift=-66.85 mm, knock=-48.6936 mm, knock_at=2.0937 s, seed=807
+  late-negative 73: size=38 mm, shift=-84.25 mm, knock=-43.1778 mm, knock_at=2.1908 s, seed=871
+  late-negative 74: size=50 mm, shift=-95.65 mm, knock=-57.5933 mm, knock_at=1.9631 s, seed=779
+  late-negative 75: size=40 mm, shift=-71.85 mm, knock=-35.7049 mm, knock_at=2.0005 s, seed=971
+  # late-positive | Inside filmed ranges: yes | Scripts only: no
+  late-positive 76: size=39 mm, shift=67.35 mm, knock=35.7937 mm, knock_at=2.0128 s, seed=796
+  late-positive 77: size=40 mm, shift=75.65 mm, knock=51.3717 mm, knock_at=2.2324 s, seed=919
+  late-positive 78: size=51 mm, shift=69.65 mm, knock=41.3245 mm, knock_at=2.2129 s, seed=875
+  late-positive 79: size=39 mm, shift=92.15 mm, knock=39.9783 mm, knock_at=2.0859 s, seed=790
+  late-positive 80: size=51 mm, shift=-64.25 mm, knock=46.7727 mm, knock_at=2.2139 s, seed=886
+  late-positive 81: size=40 mm, shift=77.85 mm, knock=37.7375 mm, knock_at=2.0334 s, seed=817
+  late-positive 82: size=52 mm, shift=98.55 mm, knock=42.4665 mm, knock_at=2.2155 s, seed=808
+  late-positive 83: size=38 mm, shift=-63.35 mm, knock=40.2865 mm, knock_at=2.3089 s, seed=758
+  late-positive 84: size=40 mm, shift=99.45 mm, knock=37.8214 mm, knock_at=2.2351 s, seed=960
+  late-positive 85: size=51 mm, shift=-73.75 mm, knock=47.7913 mm, knock_at=2.0836 s, seed=903
+  late-positive 86: size=51 mm, shift=-92.65 mm, knock=39.2318 mm, knock_at=2.2209 s, seed=844
+  late-positive 87: size=52 mm, shift=73.75 mm, knock=57.7019 mm, knock_at=2.0481 s, seed=798
+  late-positive 88: size=38 mm, shift=-91.05 mm, knock=37.4371 mm, knock_at=2.0644 s, seed=934
+  late-positive 89: size=39 mm, shift=-84.55 mm, knock=37.6897 mm, knock_at=2.3242 s, seed=909
+  late-positive 90: size=51 mm, shift=69.75 mm, knock=36.1462 mm, knock_at=2.2829 s, seed=778
+  late-positive 91: size=38 mm, shift=79.05 mm, knock=50.307 mm, knock_at=2.3051 s, seed=764
+  late-positive 92: size=50 mm, shift=86.25 mm, knock=54.5045 mm, knock_at=2.0577 s, seed=834
+  late-positive 93: size=39 mm, shift=78.55 mm, knock=40.6162 mm, knock_at=1.9807 s, seed=973
+  late-positive 94: size=51 mm, shift=-89.05 mm, knock=40.5768 mm, knock_at=2.1387 s, seed=827
+  late-positive 95: size=52 mm, shift=98.25 mm, knock=45.6552 mm, knock_at=2.0009 s, seed=837
+  late-positive 96: size=51 mm, shift=-91.65 mm, knock=42.6123 mm, knock_at=2.0846 s, seed=776
+  late-positive 97: size=38 mm, shift=-78.15 mm, knock=37.7701 mm, knock_at=2.3297 s, seed=854
+  late-positive 98: size=51 mm, shift=63.25 mm, knock=41.8357 mm, knock_at=2.3163 s, seed=869
+  late-positive 99: size=51 mm, shift=-82.15 mm, knock=51.133 mm, knock_at=2.2157 s, seed=793
+  late-positive 100: size=38 mm, shift=67.45 mm, knock=43.7529 mm, knock_at=2.2016 s, seed=900

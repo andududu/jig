@@ -1,0 +1,12 @@
+# Push a sugar box onto the mark. Its sizes, weight and friction come from the object library.
+# It is 175 mm tall and the pushing job takes parts up to 160 mm, so the check says it does not fit yet.
+job: sugar-box
+
+body: ur5e
+brain: watch
+task: push
+object: sugar_box
+seed: 0
+
+survive:
+  seeds: 5

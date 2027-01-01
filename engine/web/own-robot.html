@@ -1,0 +1,59 @@
+<!doctype html>
+<!-- From OWN-ROBOT.md (b3f3a37415420967b2b6de28129e78aabb2fb01406928451750a0e92b8e7b13f). Run python -m engine.guide_pages. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bring a table arm to Jig · Jig</title>
+<meta name="color-scheme" content="light dark">
+<script>try { const l = localStorage.getItem("jig-look"); if (l) document.documentElement.dataset.look = l; } catch {}</script>
+<link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="guide.css">
+<header><a class="home" href="./" aria-label="Jig"><svg class="mark" aria-hidden="true"><use href="logo/word.svg#word"/></svg></a><nav><a href="./#/new">New job</a><a href="add-your-own.html">Add your own</a></nav></header>
+<main>
+<h1>Bring a table arm to Jig</h1>
+<p>It took about seven minutes to get PiPER carrying a block, including queue time. Everything here is simulated.</p>
+<h2>Get the model</h2>
+<p>Start with a fixed-base MuJoCo XML arm with position servos and a parallel gripper. Keep the meshes and licence with it. Use the robot XML, without its example floor, lights or objects. Use Python 3.12 with MuJoCo 4.2.0, NumPy and Pillow.</p>
+<p>Open your local copy of Jig in the folder containing <code>engine/</code>. Start with the model folders listed under <strong>The bodies</strong> in <code>engine/README.md</code>. The pairs test checks the other robots too. Put your new folder beside them with its licence. Set <code>ENGINE_MODELS</code> to their parent folder. For example, <code>export ENGINE_MODELS=&quot;$HOME/models&quot;</code> puts the PiPER file at <code>$HOME/models/agilex_piper/piper.xml</code>.</p>
+<p>Look up reach, payload, joint limits and speed, jaw opening, closing time and force. Record sources and units. Label estimates, including whether force means per finger. PiPER (<code>engine/PIPER.md</code>) shows what to do when model and manual disagree.</p>
+<h2>Connect it</h2>
+<p>In <code>engine/bodies.py</code>, copy the optional PiPER entry including its file check. Choose a new lowercase key, display name and description. Add a short name under that key to <code>ROBOT</code> in <code>engine/titles.py</code>. Leave <code>unmeasured=True</code>. If you practise with PiPER itself, keep its <code>setup</code> and <code>stand</code>. For another arm, replace the XML path in both the file check and the entry. Remove the PiPER setup and stand, then add what your arm needs.</p>
+<ul>
+<li>
+<p><code>file</code> is relative to the collection. Jig starts from the first keyframe or zero, then solves for <code>start</code> in metres. Tabletop z = 0. Face along +x. Compare the printed grip point with the requested start. Lower it or move the base forward for a short arm. The stand specifies base body, position (forward, sideways, height in metres), rotation (w,x,y,z), footprint centre offset and half sizes.</p>
+</li>
+<li>
+<p>Use <code>site</code> for a named point between the pads (check it isn’t at the very tips), or <code>tcp=(body_name, (x,y,z))</code> in the palm's coordinates. Local +z points out along the fingers, y across the gap. Rotate a new point with <code>quat</code> if needed.</p>
+</li>
+<li>
+<p><code>tip</code> is how far the fingers extend beyond this point. <code>opening</code> gives the widest gap, twice the clearance back to the first obstruction, then optionally the smallest gap. Measure collision shapes at both slide limits. On the Lite 6 wide jaws each inner face starts 11.1 mm off centre and travels 0.01–8.1 mm. Double those sums for the gaps. With 12 mm clearance, enter <code>opening=(0.0384, 0.024, 0.02222)</code> in metres.</p>
+</li>
+<li>
+<p><code>grip</code> names the gripper actuator. <code>open</code> and <code>close</code> are its control targets. <code>closing</code> is seconds per stroke. <code>fingers_open</code> sets initial joint positions, including the linked finger. <code>pads</code> can name a shared substring of finger bodies for rubber contacts.</p>
+</li>
+<li>
+<p>Set <code>force=dict(now=5, ours=True, source=&quot;Model drive shared equally&quot;)</code> for an estimated 5 N per finger. Omit force if unknown.</p>
+</li>
+<li>
+<p>A motor taking force instead of position needs conversion. Use a <code>setup(scene, arm, row, home)</code> function like <code>_piper</code>. For a direct slide with unit gearing, keep the force cap and use the following example. Its stiffness and damping are estimates.</p>
+<pre><code>drive = arm.actuator(row[&quot;grip&quot;])
+drive.biastype = mujoco.mjtBias.mjBIAS_AFFINE
+drive.ctrlrange = sorted((row[&quot;open&quot;], row[&quot;close&quot;]))
+drive.gainprm[0], drive.biasprm[1:3] = 8000, (-8000, -45)
+</code></pre>
+<p>Jig reads closure from position, so sending newtons directly gives a false reading.</p>
+</li>
+</ul>
+<h2>Check it</h2>
+<p>Substitute your key below. <code>watch</code> is Script, live tracking. Confirm the key before using <code>engine.check</code>, which treats an unknown key as no filter.</p>
+<pre><code>python -m engine.robot_pose piper tray pose.png --size 32 --shift 13.75
+python -m unittest engine.test_titles.TestTitles.test_every_robot_has_a_name engine.test_pairs
+python -c &quot;from engine.run import run; r = run(dict(body='piper', task='tray', brain='watch', settings=dict(size=32, shift=13.75)), False); print(r['passed'], r['why'])&quot;
+</code></pre>
+<p>Choose a practice block inside the working gap. The Lite 6 trial used <code>size=30, height=22</code> because its jaws cannot take the default 40 mm block. <code>python -m engine.check tray piper watch</code> uses four standard starts with the default block. Save those until after practice if you plan to count them.</p>
+<p>Inspect all three views. Look for elbow up, jaws open, wrist straight and fingers pointing down. The command flags overlapping contacts and fixed meshes below the tabletop. Look for <code>&lt;exclude&gt;</code> in the XML to see which pairs the model skips.</p>
+<p>Restart Jig after adding the arm. Choose your robot, <strong>Script, live tracking</strong> and <strong>Put the block in the tray</strong>. For the PiPER example, set <strong>Width</strong> to 32 mm and <strong>Moved aside</strong> under <strong>Disturbances</strong> to 13.75 mm. Press <strong>Run</strong> and inspect the grip at <strong>Lift</strong> and the reach at <strong>Let go</strong>. To make a clip instead, run <code>python -m engine.clip tray piper watch size=32 shift=13.75</code> with imageio-ffmpeg installed. If the grip slides, check pad contacts and motor limits. For a formal count, reserve different starts for practice and commit the test rule first. Never put one script's misses in the list of jobs all scripts failed.</p>
+</main>
+</html>

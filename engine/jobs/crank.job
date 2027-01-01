@@ -1,0 +1,39 @@
+# Wind the crank one full turn. Franka Panda, brain: Script, live tracking.
+job: crank
+
+body: panda
+force: 50 N   # Grip force per side on a 40 mm block. Usual 50 N. Franka Hand manual, p. 12: 30 to 70 N
+brain: watch
+task: crank
+simulator: mujoco
+seed: 0
+
+settings:
+  radius: 80 mm         # Shaft to handle
+  diameter: 18 mm       # Handle diameter
+  drag: 0.2 N m         # Shaft resistance
+  pin: 0.005 N m        # Handle pin resistance
+  swivel: 450 degrees   # Handle travel each way on pin
+  grip: 0.8             # Handle friction
+  most: 30 N            # Side load limit on shaft
+  shift: 60 mm          # Moved from its usual spot
+  knock: 0 mm           # Knocked while the arm is on its way
+  knock_at: 0.6 s       # Time of the knock
+  look: 0               # Vary the light, colours and cameras
+  blur: 0 mm            # Camera error, the same on every look
+  shake: 0 mm           # Camera error, new on every look
+
+done:
+  # the job's usual checks. Write your own lines here to replace them.
+  # carried >= 360 degrees      Turn in one continuous grip
+  # error <= 8 degrees          Back at the mark after one turn
+  # speed <= 2 degrees/s        Shaft stopped
+  # clear >= 1 release          Hand clear
+
+never:
+  # slip > 5 mm      Sliding at either finger
+  # side > 30 N      Peak side load on shaft
+
+survive:
+  shift: -100 to 100 mm   # Moved from its usual spot
+  seeds: 1                # attempts. The seed only changes a run where chance comes in: camera errors, a model that samples

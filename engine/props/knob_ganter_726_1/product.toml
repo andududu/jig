@@ -1,0 +1,84 @@
+# Origin at the centre of the shaft on the mounting side. The face points along +Z.
+# SI units. Each inertia is about its own centre, in product axes, xx yy zz xy xz yz.
+thing = "42 mm control knob"
+maker = "Otto Ganter"
+product = "GN 726.1 aluminium control knob with arrow"
+part_number = "GN 726.1-42-B10-A-1"
+page = "https://www.ganternorm.com/en/products/1.4-Adjusting-positioning-locking-with-and-without-position-indication/Control-knobs/GN-726.1-Control-knobs-Aluminum-black-anodized"
+mass_g = 103
+built = "built from the maker's catalogue"
+source = "Ganter GN 726.1 catalogue p. 335, 42 mm row. Mass from the product selector for B10-A-1."
+source_url = "https://live-katalog.ganternorm.com/pdf/ganter/en/726_1.pdf?dispositiontype=attachment"
+date = "2026-12-30"
+licence = "Original geometry built from published dimensions"
+credit = ""
+may_be_shared = true
+terms = "Ganter reserves rights in its files. Only our own geometry is included."
+terms_url = "https://www.ganternorm.com/en/footer/information/imprint"
+
+[basis]
+here = ["The panel, the marks and how hard it turns are our own."]
+maker = ["The complete knob weighs 103 g. The grip is 42 mm across and the knob is 34 mm high.", "The 40 mm skirt is 11 mm high. The 10 mm shaft bore opens into the recess at 28 mm.", "A light grey plastic cover sits over black anodised aluminium. A white arrow marks the side opposite the stainless M5 screw."]
+measured = []
+standard = []
+derived = ["The cover is 2 mm thick above the 4 mm recess.", "The balance and inertia use the volume of each material scaled to the complete weight."]
+guess = ["how deep and close together the ridges are", "the shape of the arrow and bevels", "how the cover clips in", "what each part weighs", "how much grip the knob has", "how hard it is to turn"]
+density_basis = "Assumed densities in g/cm³ are 2.70 for aluminium, 1.1 for plastic and 7.9 for stainless steel. The plain screw replaces its volume in the body. The arrow is a surface finish with no added mass."
+note = "Assumed 72 flutes 0.65 mm deep, flat cover and flush screw end. The contact model is for the assembled knob. It omits the empty space under the cover above the shaft."
+friction = "not known"
+torque = "not known"
+
+[use]
+axis = [0.0, 0.0, 1.0]
+pivot = [0.0, 0.0, 0.0]
+zero = [1.0, 0.0, 0.0]
+arrow = [0.02004, 0.0, 0.001]
+radius = 0.021
+height = 0.034
+bore_radius = 0.005
+shaft_depth = 0.028
+grip_z = [0.012, 0.0325]
+moving = ["body", "cover", "screw", "arrow"]
+
+[whole]
+com = [-0.00022818149905818366, -1.9212029292844317e-09, 0.01598103279952304]
+inertia = [2.0238926231335667e-05, 2.059163577209423e-05, 2.3537560783772932e-05, -3.770105942033205e-12, 1.8450814814869728e-08, 1.309174165784814e-11]
+
+[[part]]
+name = "body"
+mass = 0.09906057917848884
+com = [7.982772422269476e-05, -1.9976049337726927e-09, 0.01571887364975433]
+inertia = [1.9697256225312683e-05, 1.9598566933174734e-05, 2.2907350659289735e-05, -3.831056008888069e-12, 1.5781949000882293e-08, 1.3143618733333328e-11]
+colour = [0.10, 0.11, 0.13]
+shine = 0.4
+touch = ["grip"]
+
+[[part]]
+name = "cover"
+mass = 0.0015232304369731827
+com = [-4.157532336352559e-18, -5.0981035507886266e-18, 0.032999999999999814]
+inertia = [8.616227222386745e-08, 8.616227222386743e-08, 1.7130905748989126e-07, 0.0, 0.0, 0.0]
+colour = [0.70, 0.73, 0.72]
+shine = 0.28
+touch = []
+
+[[part]]
+name = "screw"
+mass = 0.0024161903845379804
+com = [-0.012999999999999996, 3.3063614481577763e-19, 0.016000000000000004]
+inertia = [7.502234096752218e-09, 5.52965119185198e-08, 5.5296511918520326e-08, 0.0, 0.0, 0.0]
+colour = [0.43, 0.46, 0.47]
+shine = 0.65
+touch = []
+
+[[part]]
+name = "arrow"
+mass = 0.0
+colour = [0.96, 0.96, 0.96]
+shine = 0.10
+touch = []
+
+[checks]
+# Two-way surface bounds, including the backs of the finishes.
+outside_max_gap_mm = 0.581
+shaft_bore_max_gap_mm = 0.415

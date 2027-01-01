@@ -1,0 +1,27 @@
+# Press the button. Franka Panda, brain: script, live tracking.
+job: button
+
+body: panda
+brain: watch
+task: button
+seed: 0
+
+settings:
+  travel: 1.5 mm     # Press it in by
+  spring: 0.6 N/mm   # Spring stiffness
+  most: 25 N         # Most force allowed
+  shift: 60 mm       # Moved from its usual spot
+  knock: 0 mm        # Knocked while the arm is on its way
+  blur: 0 mm         # Camera error, the same on every look
+  shake: 0 mm        # Camera error, new on every look
+
+done:
+  # the job's usual checks. Write your own lines here to replace them.
+  # depth >= 1.5 mm    Button is held in
+
+never:
+  # force > 25 N      Never pressed too hard
+
+survive:
+  shift: -60 to 60 mm   # Moved from its usual spot
+  seeds: 5              # attempts. The seed only changes a run where chance comes in

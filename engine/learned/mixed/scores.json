@@ -1,0 +1,29 @@
+{
+  "body": "panda",
+  "task": "tray",
+  "setting": "mixed",
+  "training_attempts": 200,
+  "starts": 50,
+  "rows": [
+    {
+      "brain": "learned10",
+      "examples": 10,
+      "passed": 33
+    },
+    {
+      "brain": "learned50",
+      "examples": 50,
+      "passed": 49
+    },
+    {
+      "brain": "learned200",
+      "examples": 200,
+      "passed": 50
+    },
+    {
+      "brain": "watch",
+      "examples": null,
+      "passed": 50
+    }
+  ]
+}

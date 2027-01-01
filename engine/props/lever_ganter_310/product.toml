@@ -1,0 +1,68 @@
+# Shoulder centre at the origin, ball along +Z. SI units.
+# Each inertia is about its own centre in product axes, xx yy zz xy xz yz.
+thing = "Ball lever"
+maker = "Otto Ganter"
+product = "GN 310 steel gear lever with ball knob"
+part_number = "GN 310-14-125-A-ZB"
+page = "https://www.ganternorm.com/en/products/1.1-Operating-with-handles-and-knobs/Gear-lever-handles/GN-310-Gear-Lever-Handles-Steel?artikelnr=310-14-125-A-ZB"
+mass_g = 161
+built = "built from the maker's catalogue"
+source = "Ganter GN 310 catalogue, Type A, 14 mm shaft and 125 mm length. Mass from the product selector."
+source_url = "https://live-katalog.ganternorm.com/pdf/ganter/en/310.pdf?dispositiontype=attachment"
+date = "2026-12-30"
+licence = "Original geometry built from published dimensions"
+credit = ""
+may_be_shared = true
+terms = "Ganter reserves rights in its files. Only our own geometry is included."
+terms_url = "https://www.ganternorm.com/en/footer/information/imprint"
+
+[basis]
+here = ["The mount and the spring are our own."]
+maker = ["The lever weighs 161 g. The top is 125 mm above the shoulder.", "The zinc-plated steel shaft is 14 mm across. The M12 mounting stud extends 16 mm below the shoulder.", "The black phenolic ball is 35 mm across and 32.5 mm high. It screws onto the shaft."]
+measured = []
+standard = ["The M12 mounting thread has a nominal diameter of 12 mm."]
+derived = ["The ball centre is 107.5 mm above the shoulder. Its flat base is 92.5 mm above the shoulder.", "The balance and inertia use each material’s volume scaled to the complete weight."]
+guess = ["the size of the screw inside the ball", "the bevel on the mounting stud", "what each part weighs", "how much grip the ball has", "where the joint sits relative to the shoulder"]
+density_basis = "Assumed densities in g/cm³ are 7.85 for steel and 1.4 for phenolic resin. An estimated 10 mm steel screw extends 15 mm inside the ball. That volume is removed from the resin."
+note = "The stud is a smooth envelope with a 0.75 mm bevel. The threads are not modelled. The shoulder is the assumed pivot for mounting. The actual pivot and spring belong to the fixture."
+friction = "not known"
+spring_force = "not known"
+pivot_offset = "not known"
+
+[use]
+axis = [0.0, 0.0, 1.0]
+pivot = [0.0, 0.0, 0.0]
+ball_centre = [0.0, 0.0, 0.1075]
+ball_radius = 0.0175
+ball_base = 0.0925
+shaft_radius = 0.007
+stud_radius = 0.006
+stud_length = 0.016
+top = 0.125
+moving = ["steel", "ball"]
+
+[whole]
+com = [1.249538834449662e-19, -1.4170821496390214e-19, 0.05563535334797389]
+inertia = [0.0002459927811870886, 0.0002459927811870886, 6.756268173193302e-06, 0.0, 0.0, 0.0]
+
+[[part]]
+name = "steel"
+mass = 0.13234824485982766
+com = [2.3167429066182177e-19, -3.379490146623576e-19, 0.04426264604960416]
+inertia = [0.00014631278222622716, 0.00014631278222622716, 3.0378796443201713e-06, 0.0, 0.0, 0.0]
+colour = [0.58, 0.64, 0.66]
+shine = 0.65
+touch = ["shaft", "stud"]
+
+[[part]]
+name = "ball"
+mass = 0.028651755140172354
+com = [-3.680092358046964e-19, 7.647676809425344e-19, 0.1081681857304976]
+inertia = [3.4920742360988396e-06, 3.4920742360988404e-06, 3.71838852887314e-06, 0.0, 0.0, 0.0]
+colour = [0.10, 0.11, 0.13]
+shine = 0.72
+touch = ["ball"]
+
+[checks]
+# Two-way surface distance over the ball, shaft and mounting stud.
+max_gap_mm = 0.162

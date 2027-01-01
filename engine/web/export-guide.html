@@ -1,0 +1,51 @@
+<!doctype html>
+<!-- From EXPORT.md (786e207897fea5143136458f5c3200868233c3b4a0d47fa7a400d40de54253b8). Run python -m engine.guide_pages. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Train on simulated runs · Jig</title>
+<meta name="color-scheme" content="light dark">
+<script>try { const l = localStorage.getItem("jig-look"); if (l) document.documentElement.dataset.look = l; } catch {}</script>
+<link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="guide.css">
+<header><a class="home" href="./" aria-label="Jig"><svg class="mark" aria-hidden="true"><use href="logo/word.svg#word"/></svg></a><nav><a href="./#/new">New job</a><a href="add-your-own.html">Add your own</a></nav></header>
+<main>
+<h1>Train on simulated runs</h1>
+<p>To keep the run you just watched, choose <strong>Film</strong> for a movie, <strong>CSV</strong> for the readings or <strong>JSON</strong> for the whole run. The <strong>Training data</strong> button appears on a batch of variations.</p>
+<h2>Download a training set</h2>
+<p>Try <strong>Franka Panda</strong>, <strong>Script, live tracking</strong> and <strong>Put the block in the tray</strong>. Press <strong>Run 20 variations</strong>. When the batch finishes, choose <strong>Training data</strong> to download a LeRobot ZIP. This needs a brain Jig can replay automatically and the dataset packages below.</p>
+<p>Jig films each completed attempt again with its saved settings and seed. It stops if a pass becomes a failure or a failure becomes a pass. When the batch saved final positions, Jig also stops if the active hand or any tracked object ends up more than 1 mm from its original final position. Older batches without those positions get only the pass or fail check. Different paths and pictures can still give the same result.</p>
+<p>Unpack the ZIP. In the Python example below, set <code>root</code> to the folder containing <code>meta/starts.json</code>.</p>
+<pre><code>from lerobot.datasets import LeRobotDataset
+
+runs = LeRobotDataset(&quot;local/engine&quot;, root=&quot;tray-data&quot;, video_backend=&quot;pyav&quot;)
+print(runs[0][&quot;task&quot;], runs[0][&quot;action&quot;])
+</code></pre>
+<h2>Set up LeRobot and try one new attempt</h2>
+<p>Check the Python environment that starts Jig. LeRobot needs its dataset packages, including <code>datasets</code> and PyAV (<code>av</code>).</p>
+<pre><code>python -c &quot;import datasets, av; from lerobot.datasets import LeRobotDataset&quot;
+</code></pre>
+<p>If an import fails, run <code>python -m pip install 'lerobot[dataset]==0.7.0' av</code> in that environment and restart Jig.</p>
+<p>From the repository root, use the same robot models as Jig and a fresh output folder. This creates new starts. A seed alone cannot recover the exact run you watched.</p>
+<pre><code>python -m engine.export --task tray --brain watch --body panda --runs 1 --seed 0 tray-data
+python -m engine.test_export tray-data
+</code></pre>
+<p>The second command replays the attempt and compares the first, middle and last saved readings, hand commands and pictures with the replay. It also checks the shapes of a training batch. For a larger set, change <code>--runs 1</code> to <code>--runs 50</code> and choose a new folder. The checker samples the first, middle and last attempts.</p>
+<h2>What one example contains</h2>
+<p>LeRobot writes one episode per attempt, including failures. Each row pairs a reading with the command the brain gave at that instant. The simulator makes decisions 50 times a second. The export takes every fifth decision and both camera pictures at that instant, giving 10 frames a second. The frames are evenly spaced, including during pauses.</p>
+<p><strong>Keep frames where the arm barely moves.</strong> The fingers can close in just a few frames as the arm slows down. Dropping those frames can hide the grasp.</p>
+<ul>
+<li><code>observation.state</code> holds hand x, y and z in metres, hand turn in radians, gripper closure from 0 open to 1 shut, then the measured joint angles in radians. On the Panda those are <code>r_joint1</code> through <code>r_joint7</code>. The actual joint names are in the feature metadata for each arm.</li>
+<li><code>observation.environment_state</code> holds the position sensor readings, including the selected sensor error, in metres. The tray job lists the block and then the tray, each in x, y, z order.</li>
+<li><code>observation.images.top</code> and <code>observation.images.front</code> are simulated colour video. The sensor error changes the reported positions, not the pictures.</li>
+<li><code>action</code> follows <code>engine.record.COMMAND</code>. It gives the target x, y and z in metres, turn in radians, requested gripper closure and speed limit in metres per second.</li>
+<li><code>task</code> names the job. <code>success</code> repeats the attempt's final pass (1) or fail (0) on each row. Keep it out of the policy inputs.</li>
+</ul>
+<h2>Keep test starts separate</h2>
+<p>The command shuffles whole-millimetre offsets across the table without replacement until it exhausts them. Every other attempt varies one other setting. These offsets are separate from the fractional positions held back in the Panda tray experiment. The page uses the variations it already showed you.</p>
+<p><code>meta/starts.json</code> lists every episode index, complete configuration, simulation seed, frame count and outcome. In a page download, <code>replay_check</code> says which comparisons passed. <code>final_positions_mm</code> gives simulated positions at the verdict, which can come after the last picture.</p>
+<p>When splitting, keep matching starts together, including repeated offsets from the page. A different seed alone does not guarantee new positions.</p>
+</main>
+</html>

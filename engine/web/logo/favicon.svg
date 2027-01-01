@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Jig">
+  <style>
+    .j { fill: #17211e } .p { fill: #e8731a }
+    @media (prefers-color-scheme: dark) { .j { fill: #e7eeeb } .p { fill: #f08a3c } }
+  </style>
+  <path class="j" d="M12 2h18v22a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6v-6h6v6h14V8H12z"/>
+  <path class="p" d="M10 12h10v10H10z"/>
+</svg>

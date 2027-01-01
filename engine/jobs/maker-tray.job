@@ -1,0 +1,17 @@
+# Feetech C001 stall torque at 7.4 V, including the jaw. Remove motors to compare.
+job: SO-ARM100 near the far edge
+body: so100
+motors: maker
+brain: watch
+task: tray
+simulator: mujoco
+seed: 12
+
+settings:
+  size: 40 mm
+  mass: 100 g
+  grip: 0.8
+  shift: -49.8 mm
+  knock: 0 mm
+  blur: 0 mm
+  shake: 0 mm

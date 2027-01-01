@@ -1,0 +1,145 @@
+# Put the block in the tray. Franka Panda, brain: Script, live tracking.
+job: tray-edges-2
+
+body: panda
+force: 50 N   # Grip force per side on a 40 mm block. Usual 50 N. Franka Hand manual, p. 12: 30 to 70 N
+brain: watch
+task: tray
+seed: 215
+
+settings:
+  knock_push: 1
+  shape: 0                # Shape: 0 is a box, 1 a cylinder
+  size: 30 mm             # Width or diameter
+  depth: 0 mm             # Depth: 0 is the same as the width
+  height: 0 mm            # Height: 0 is the same as the width
+  offset: 0 mm            # Weight off centre, along the longer side
+  mass: 100 g             # Block weight
+  grip: 0.8               # Block friction
+  shift: -90.45 mm        # Moved from its usual spot
+  knock: -37.6677 mm      # Knocked while the arm is on its way
+  knock_at: 0.6 s         # Time of the knock
+  knock_high: 109.97 mm   # Or knocked when the hand is this far above
+  look: 1                 # Vary the light, colours and cameras
+  blur: 0 mm              # Camera error, the same on every look
+  shake: 0 mm             # Camera error, new on every look
+
+done:
+  # the job's usual checks. Write your own lines here to replace them.
+  # off <= 66 mm            Block is over the tray
+  # from_place <= 1 mm      Block is down on the tray floor
+  # speed <= 10 mm/s        Block speed at the end
+  # placed >= 1 block       Block left in the tray with the hand clear
+
+never:
+  # nothing listed. For example:   drop    (dropping the thing and picking it up again then counts as failed)
+
+survive:
+  # nothing listed. For example:   shift: -60 to 60 mm
+  seeds: 1   # attempts. The seed only changes a run where chance comes in: camera errors, a model that samples
+
+cases:
+  # lower-negative | Inside filmed ranges: no | Scripts only: no
+  lower-negative 1: size=30 mm, shift=-90.45 mm, knock=-37.6677 mm, knock_high=109.97 mm, seed=215
+  lower-negative 2: size=55 mm, shift=-94.85 mm, knock=-44.2198 mm, knock_high=105.95 mm, seed=321
+  lower-negative 3: size=30 mm, shift=99.25 mm, knock=-50.8681 mm, knock_high=90.27 mm, seed=434
+  lower-negative 4: size=51 mm, shift=-97.45 mm, knock=-42.0013 mm, knock_high=94.06 mm, seed=235
+  lower-negative 5: size=32 mm, shift=-91.05 mm, knock=-38.8859 mm, knock_high=73.8 mm, seed=257
+  lower-negative 6: size=50 mm, shift=-95.05 mm, knock=-43.7123 mm, knock_high=80.69 mm, seed=438
+  lower-negative 7: size=34 mm, shift=-82.05 mm, knock=-45.9158 mm, knock_high=98.81 mm, seed=252
+  lower-negative 8: size=52 mm, shift=-92.95 mm, knock=-39.3189 mm, knock_high=94.86 mm, seed=443
+  lower-negative 9: size=31 mm, shift=-95.75 mm, knock=-38.8727 mm, knock_high=78.78 mm, seed=448
+  lower-negative 10: size=30 mm, shift=-91.15 mm, knock=-57.141 mm, knock_high=70.32 mm, seed=306
+  lower-negative 11: size=51 mm, shift=-86.85 mm, knock=-46.6276 mm, knock_high=83.48 mm, seed=200
+  lower-negative 12: size=51 mm, shift=-80.45 mm, knock=-36.3757 mm, knock_high=104.06 mm, seed=204
+  lower-negative 13: size=30 mm, shift=-90.85 mm, knock=-56.3809 mm, knock_high=97.9 mm, seed=330
+  lower-negative 14: size=31 mm, shift=93.05 mm, knock=-46.8541 mm, knock_high=97.57 mm, seed=313
+  lower-negative 15: size=33 mm, shift=-79.55 mm, knock=-39.1496 mm, knock_high=70.27 mm, seed=242
+  lower-negative 16: size=53 mm, shift=98.45 mm, knock=-48.4862 mm, knock_high=104.29 mm, seed=369
+  lower-negative 17: size=52 mm, shift=-82.25 mm, knock=-43.3192 mm, knock_high=107.86 mm, seed=435
+  lower-negative 18: size=33 mm, shift=97.25 mm, knock=-47.8209 mm, knock_high=73.39 mm, seed=218
+  lower-negative 19: size=30 mm, shift=-80.55 mm, knock=-55.8332 mm, knock_high=101.85 mm, seed=247
+  lower-negative 20: size=53 mm, shift=-65.65 mm, knock=-49.742 mm, knock_high=80.7 mm, seed=392
+  lower-negative 21: size=51 mm, shift=-70.45 mm, knock=-41.311 mm, knock_high=114.61 mm, seed=219
+  lower-negative 22: size=52 mm, shift=99.85 mm, knock=-43.2192 mm, knock_high=102.18 mm, seed=482
+  lower-negative 23: size=35 mm, shift=-84.85 mm, knock=-42.0059 mm, knock_high=103.78 mm, seed=408
+  lower-negative 24: size=51 mm, shift=-68.45 mm, knock=-41.4575 mm, knock_high=110.68 mm, seed=407
+  lower-negative 25: size=30 mm, shift=-93.55 mm, knock=-42.3514 mm, knock_high=107.24 mm, seed=460
+  # lower-positive | Inside filmed ranges: no | Scripts only: no
+  lower-positive 26: size=52 mm, shift=63.85 mm, knock=40.4206 mm, knock_high=85.9 mm, seed=493
+  lower-positive 27: size=35 mm, shift=80.25 mm, knock=47.4672 mm, knock_high=109.7 mm, seed=445
+  lower-positive 28: size=33 mm, shift=86.65 mm, knock=43.5444 mm, knock_high=94.21 mm, seed=238
+  lower-positive 29: size=35 mm, shift=72.25 mm, knock=58.9768 mm, knock_high=103.91 mm, seed=342
+  lower-positive 30: size=35 mm, shift=61.45 mm, knock=55.3975 mm, knock_high=93.15 mm, seed=214
+  lower-positive 31: size=54 mm, shift=65.25 mm, knock=42.2053 mm, knock_high=87.78 mm, seed=248
+  lower-positive 32: size=53 mm, shift=61.65 mm, knock=37.2855 mm, knock_high=98.92 mm, seed=492
+  lower-positive 33: size=54 mm, shift=95.75 mm, knock=43.2341 mm, knock_high=81.94 mm, seed=388
+  lower-positive 34: size=51 mm, shift=98.85 mm, knock=39.1484 mm, knock_high=89.9 mm, seed=276
+  lower-positive 35: size=30 mm, shift=97.95 mm, knock=36.5827 mm, knock_high=87.68 mm, seed=364
+  lower-positive 36: size=52 mm, shift=71.75 mm, knock=58.2247 mm, knock_high=81.94 mm, seed=314
+  lower-positive 37: size=31 mm, shift=77.85 mm, knock=41.1251 mm, knock_high=80.82 mm, seed=469
+  lower-positive 38: size=33 mm, shift=98.15 mm, knock=50.4476 mm, knock_high=98.74 mm, seed=431
+  lower-positive 39: size=54 mm, shift=-95.55 mm, knock=42.2804 mm, knock_high=98.58 mm, seed=496
+  lower-positive 40: size=31 mm, shift=62.05 mm, knock=55.6592 mm, knock_high=78.05 mm, seed=362
+  lower-positive 41: size=33 mm, shift=71.65 mm, knock=55.1871 mm, knock_high=87 mm, seed=221
+  lower-positive 42: size=52 mm, shift=-89.25 mm, knock=41.4235 mm, knock_high=109.45 mm, seed=375
+  lower-positive 43: size=32 mm, shift=80.05 mm, knock=57.3435 mm, knock_high=92.35 mm, seed=399
+  lower-positive 44: size=51 mm, shift=77.95 mm, knock=56.2094 mm, knock_high=92.39 mm, seed=413
+  lower-positive 45: size=53 mm, shift=96.95 mm, knock=38.4285 mm, knock_high=88.84 mm, seed=476
+  lower-positive 46: size=50 mm, shift=-96.45 mm, knock=36.1442 mm, knock_high=84.55 mm, seed=404
+  lower-positive 47: size=31 mm, shift=94.55 mm, knock=42.3795 mm, knock_high=95.39 mm, seed=269
+  lower-positive 48: size=51 mm, shift=63.55 mm, knock=42.9898 mm, knock_high=113.5 mm, seed=234
+  lower-positive 49: size=34 mm, shift=66.75 mm, knock=42.7975 mm, knock_high=70.92 mm, seed=391
+  lower-positive 50: size=33 mm, shift=72.75 mm, knock=49.8491 mm, knock_high=70.06 mm, seed=318
+  # upper-negative | Inside filmed ranges: no | Scripts only: no
+  upper-negative 51: size=50 mm, shift=-65.85 mm, knock=-58.3827 mm, knock_high=143.24 mm, seed=400
+  upper-negative 52: size=51 mm, shift=-60.65 mm, knock=-40.9641 mm, knock_high=138.25 mm, seed=455
+  upper-negative 53: size=35 mm, shift=-71.55 mm, knock=-57.0768 mm, knock_high=147.26 mm, seed=393
+  upper-negative 54: size=53 mm, shift=-64.85 mm, knock=-55.3561 mm, knock_high=145.63 mm, seed=371
+  upper-negative 55: size=32 mm, shift=-96.35 mm, knock=-55.1572 mm, knock_high=137.21 mm, seed=312
+  upper-negative 56: size=34 mm, shift=86.75 mm, knock=-37.1212 mm, knock_high=138.13 mm, seed=246
+  upper-negative 57: size=51 mm, shift=-60.75 mm, knock=-43.1899 mm, knock_high=138.26 mm, seed=209
+  upper-negative 58: size=32 mm, shift=-68.15 mm, knock=-55.4712 mm, knock_high=123.54 mm, seed=384
+  upper-negative 59: size=55 mm, shift=-72.35 mm, knock=-56.4578 mm, knock_high=126.29 mm, seed=283
+  upper-negative 60: size=33 mm, shift=-96.65 mm, knock=-58.2802 mm, knock_high=132.3 mm, seed=398
+  upper-negative 61: size=34 mm, shift=-90.55 mm, knock=-51.8899 mm, knock_high=142.73 mm, seed=376
+  upper-negative 62: size=35 mm, shift=94.65 mm, knock=-47.8385 mm, knock_high=141.79 mm, seed=343
+  upper-negative 63: size=34 mm, shift=-89.05 mm, knock=-58.2259 mm, knock_high=142.46 mm, seed=266
+  upper-negative 64: size=34 mm, shift=-59.35 mm, knock=-36.0608 mm, knock_high=145.32 mm, seed=359
+  upper-negative 65: size=31 mm, shift=-94.95 mm, knock=-36.034 mm, knock_high=135.57 mm, seed=410
+  upper-negative 66: size=30 mm, shift=-97.75 mm, knock=-43.2954 mm, knock_high=124.39 mm, seed=244
+  upper-negative 67: size=50 mm, shift=-73.85 mm, knock=-49.131 mm, knock_high=134.6 mm, seed=347
+  upper-negative 68: size=50 mm, shift=-66.05 mm, knock=-51.9414 mm, knock_high=140.95 mm, seed=340
+  upper-negative 69: size=52 mm, shift=-62.55 mm, knock=-37.8577 mm, knock_high=145.62 mm, seed=348
+  upper-negative 70: size=53 mm, shift=99.55 mm, knock=-54.6978 mm, knock_high=118.44 mm, seed=203
+  upper-negative 71: size=54 mm, shift=-76.95 mm, knock=-47.6493 mm, knock_high=143.73 mm, seed=305
+  upper-negative 72: size=35 mm, shift=-72.75 mm, knock=-55.2079 mm, knock_high=139.5 mm, seed=240
+  upper-negative 73: size=33 mm, shift=-70.35 mm, knock=-45.3491 mm, knock_high=146.42 mm, seed=326
+  upper-negative 74: size=55 mm, shift=-84.75 mm, knock=-54.2963 mm, knock_high=124.16 mm, seed=381
+  upper-negative 75: size=32 mm, shift=89.95 mm, knock=-49.2889 mm, knock_high=149.2 mm, seed=499
+  # upper-positive | Inside filmed ranges: no | Scripts only: no
+  upper-positive 76: size=51 mm, shift=97.55 mm, knock=55.8356 mm, knock_high=118.22 mm, seed=315
+  upper-positive 77: size=54 mm, shift=60.75 mm, knock=44.4841 mm, knock_high=134.65 mm, seed=274
+  upper-positive 78: size=35 mm, shift=85.95 mm, knock=55.7478 mm, knock_high=124.09 mm, seed=260
+  upper-positive 79: size=52 mm, shift=87.75 mm, knock=38.6132 mm, knock_high=132.03 mm, seed=357
+  upper-positive 80: size=51 mm, shift=97.15 mm, knock=55.8915 mm, knock_high=143.03 mm, seed=452
+  upper-positive 81: size=55 mm, shift=96.35 mm, knock=59.5544 mm, knock_high=129.65 mm, seed=224
+  upper-positive 82: size=51 mm, shift=-94.45 mm, knock=49.221 mm, knock_high=147.98 mm, seed=201
+  upper-positive 83: size=50 mm, shift=93.15 mm, knock=39.2404 mm, knock_high=141.15 mm, seed=440
+  upper-positive 84: size=31 mm, shift=78.85 mm, knock=46.2542 mm, knock_high=125.94 mm, seed=304
+  upper-positive 85: size=52 mm, shift=87.85 mm, knock=55.9668 mm, knock_high=144.65 mm, seed=477
+  upper-positive 86: size=50 mm, shift=-82.75 mm, knock=40.5053 mm, knock_high=124.08 mm, seed=428
+  upper-positive 87: size=52 mm, shift=-80.95 mm, knock=39.2963 mm, knock_high=126 mm, seed=331
+  upper-positive 88: size=53 mm, shift=61.25 mm, knock=55.2256 mm, knock_high=134.11 mm, seed=329
+  upper-positive 89: size=52 mm, shift=-85.75 mm, knock=39.903 mm, knock_high=125.58 mm, seed=332
+  upper-positive 90: size=51 mm, shift=68.05 mm, knock=58.5916 mm, knock_high=149.9 mm, seed=368
+  upper-positive 91: size=35 mm, shift=77.75 mm, knock=51.1128 mm, knock_high=143.25 mm, seed=402
+  upper-positive 92: size=52 mm, shift=99.95 mm, knock=59.2412 mm, knock_high=137.72 mm, seed=418
+  upper-positive 93: size=34 mm, shift=80.75 mm, knock=38.5747 mm, knock_high=126.04 mm, seed=453
+  upper-positive 94: size=55 mm, shift=-97.35 mm, knock=57.2395 mm, knock_high=116.14 mm, seed=265
+  upper-positive 95: size=51 mm, shift=95.05 mm, knock=43.6999 mm, knock_high=126.25 mm, seed=268
+  upper-positive 96: size=51 mm, shift=63.75 mm, knock=56.6527 mm, knock_high=140.46 mm, seed=303
+  upper-positive 97: size=53 mm, shift=66.55 mm, knock=55.4025 mm, knock_high=126.07 mm, seed=253
+  upper-positive 98: size=55 mm, shift=77.55 mm, knock=48.3162 mm, knock_high=119.13 mm, seed=207
+  upper-positive 99: size=32 mm, shift=98.25 mm, knock=46.0075 mm, knock_high=141.89 mm, seed=355
+  upper-positive 100: size=53 mm, shift=96.75 mm, knock=58.3265 mm, knock_high=115.27 mm, seed=297

@@ -1,0 +1,78 @@
+# Origin at the centre of the mounting hole, on the panel top. Z points out of the panel.
+# Mass in kg, com in metres. Inertia about each centre in product axes, kg m²,
+# ordered xx, yy, zz, xy, xz, yz. "whole" is the assembly at rest.
+thing = "30 mm arcade button"
+maker = "Adafruit Industries"
+product = "Translucent arcade button, clear"
+part_number = "471"
+page = "https://www.adafruit.com/product/471"
+mass_g = 12
+built = "the maker's own file"
+source = "Adafruit product 471, Technical Details and Adafruit CAD Parts"
+source_url = "https://www.adafruit.com/product/471"
+cad_url = "https://raw.githubusercontent.com/adafruit/Adafruit_CAD_Parts/0be074c1c4855bdb660f1d18809d5897756d6f3c/471%20Arcade%20Button%2030mm/471%20Arcade%20Button%2030mm.step"
+date = "2026-12-30"
+licence = "MIT"
+credit = "Copyright (c) 2016 Adafruit Industries"
+terms = "Keep LICENSE.txt with copies. The STEP file name in the header was shortened. The model uses a tinted opaque surface for the clear plastic."
+may_be_shared = true
+
+[basis]
+maker = ["The complete button weighs 12 g.", "The shell is translucent and the contacts are gold plated."]
+measured = []
+standard = []
+derived = [
+  "The top of the cap is 5.45 mm above the panel and 2.45 mm above the surround.",
+  "At 2.25 mm of downward motion the retaining tabs first meet the housing in the CAD file.",
+  "The maker contradicts itself: its drawing (cdn-shop.adafruit.com/datasheets/arcadebuttondim.jpg) shows the cap 6.5 mm above the panel, its CAD file 5.45. The CAD may show it partly pressed, or another revision. We stay with the CAD file, because everything else comes from it.",
+  "The mass split uses each solid’s volume and an estimated material density, scaled together to the published total.",
+  "The cap, stem and switch plunger move together. The switch case, outer housing and two terminals stay fixed.",
+]
+guess = ["how far it goes in (the maker's model says 2.25 mm, its drawing would allow about 1 mm more)", "when it switches", "how hard you have to press", "how much grip the plastic has", "what each part weighs"]
+plastic_grade = "not known"
+switch_point = "not known"
+note = "The panel hides the mechanism. Only the cap and exposed rim take contact. The plunger retracts into the switch envelope without internal collision. A joint stops the cap at the tabs."
+density_basis = "Assumed relative densities in g/cm³: 1.18 for plastic parts, 1.20 for the switch envelope and 8.5 for brass terminals. The generic CAD steel tags conflict with the product description."
+friction = "not known"
+
+[use]
+axis = [0.0, 0.0, -1.0]
+moving = ["cap"]
+fixed = ["shell"]
+top = 0.00545
+radius = 0.0125
+rim_top = 0.003
+rim_radius = 0.01695
+max_travel = 0.00225
+stroke = "not known"
+spring_force = "not known"
+# Moving contact is a cap over a guide, not a solid mass filling the visible crown.
+# Use the supplied part inertias when attaching the moving body to a joint.
+
+[checks]
+# Upper bounds on the two-way distance between exposed mesh surfaces, in mm.
+# Internal seams, the panel underside and the guided mechanism are excluded.
+cap_max_gap_mm = 0.043
+shell_max_gap_mm = 0.481
+
+[whole]
+com = [-0.00007297527, 0.00000005510, -0.00862879529]
+inertia = [1.92184208e-6, 1.92783774e-6, 1.44306949e-6, -2.2466e-13, -1.88867468e-8, -7.83258e-12]
+
+[[part]]
+name = "cap"
+mass = 0.00407396856
+com = [1.57082e-7, 1.62066e-7, -0.00044697144]
+inertia = [3.05250688e-7, 2.74675481e-7, 3.55510649e-7, -1.79443e-13, -2.39211e-12, -2.42727e-12]
+colour = [0.38, 0.77, 0.86]
+shine = 0.55
+touch = ["cap"]
+
+[[part]]
+name = "shell"
+mass = 0.00792603144
+com = [-0.0001105652, 1.24251e-10, -0.01283424077]
+inertia = [1.20369282e-6, 1.24023070e-6, 1.08752585e-6, 3.03611e-15, -1.51937051e-8, -7.37941e-15]
+colour = [0.26, 0.36, 0.42]
+shine = 0.45
+touch = ["shell"]

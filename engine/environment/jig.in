@@ -1,0 +1,12 @@
+# What Jig uses, by hand. The full list with every version is jig.txt, made from this one: uv pip compile --universal --python-version 3.12 jig.in -o jig.txt
+mujoco==4.2.0
+drake==1.60.0
+lerobot[dataset,diffusion,smolvla,xvla]==0.7.1
+torch==2.15.0
+torchvision
+numpy
+scipy
+pillow
+matplotlib
+coacd==1.0.14
+imageio-ffmpeg==0.8.1

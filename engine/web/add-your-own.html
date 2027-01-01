@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Add your own · Jig</title>
+<meta name="color-scheme" content="light dark">
+<script>try { const l = localStorage.getItem("jig-look"); if (l) document.documentElement.dataset.look = l; } catch {}</script>
+<link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="guide.css">
+<header><a class="home" href="./" aria-label="Jig"><svg class="mark" aria-hidden="true"><use href="logo/word.svg#word"/></svg></a><nav><a href="./#/new">New job</a><a href="add-your-own.html" aria-current="page">Add your own</a></nav></header>
+<main class="add">
+  <h1>Add your own</h1>
+  <ul>
+    <li><a id="object" href="./#/new?add=object">
+      <span><strong>Object</strong>Make a box or cylinder, or upload a scan.</span>
+      <span>5 minutes</span><span>No code</span>
+    </a></li>
+    <li><a id="brain" href="own-brain.html">
+      <span><strong>Brain</strong>Control the hand from your program.</span>
+      <span>15 minutes</span><span>Needs code</span>
+    </a></li>
+    <li><a id="robot" href="own-robot.html">
+      <span><strong>Robot</strong>Set up a fixed arm from a MuJoCo model.</span>
+      <span id="robot-time">1–2 hours</span><span id="robot-code">Python</span>
+    </a>
+    <a id="robot-guide" hidden href="own-robot.html">Or set up a robot in Python</a></li>
+    <li><a id="job" href="own-job.html">
+      <span><strong>Job</strong>Define a task and what counts as a pass.</span>
+      <span>Half a day</span><span>Python</span>
+    </a></li>
+    <li><a id="simulator" href="own-simulator.html">
+      <span><strong>Simulator</strong>Run the same job with different physics.</span>
+      <span>Several days</span><span>For a programmer</span>
+    </a></li>
+  </ul>
+  <p>Times are estimates for a first try in simulation.</p>
+  <a href="export-guide.html">Export simulated runs for training</a>
+</main>
+<script type="module">
+  // The guide is always available, even on installations without the robot form.
+  import { catalog } from "./ui.js";
+  if (catalog.add_robot) {
+    const robot = document.getElementById("robot");
+    robot.href = "./#/new?add=robot";
+    document.getElementById("robot-time").textContent = "30 minutes";
+    document.getElementById("robot-code").textContent = "No code";
+    document.getElementById("robot-guide").hidden = false;
+  }
+</script>
+</html>

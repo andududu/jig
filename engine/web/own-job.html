@@ -1,0 +1,60 @@
+<!doctype html>
+<!-- From OWN-JOB.md (8c483f49b0267742984b12842fb04d68cb681f07eb73bc5eee63d08db8c05994). Run python -m engine.guide_pages. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bring a job to Jig · Jig</title>
+<meta name="color-scheme" content="light dark">
+<script>try { const l = localStorage.getItem("jig-look"); if (l) document.documentElement.dataset.look = l; } catch {}</script>
+<link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="guide.css">
+<header><a class="home" href="./" aria-label="Jig"><svg class="mark" aria-hidden="true"><use href="logo/word.svg#word"/></svg></a><nav><a href="./#/new">New job</a><a href="add-your-own.html">Add your own</a></nav></header>
+<main>
+<h1>Bring a job to Jig</h1>
+<p>Could the robot pass by dropping a part in the right place? Write that failure down first. Everything here is simulated.</p>
+<h2>Set the table</h2>
+<p>Open your local copy of Jig. Paths start in the folder containing <code>engine/</code>. Use Python 3.12 with NumPy, MuJoCo 4.2.0 and Pillow. Set <code>ENGINE_MODELS</code> to your MuJoCo Menagerie folder containing <code>franka_emika_panda</code>.</p>
+<p>Copy <code>engine/tasks/peg.py</code> to <code>engine/tasks/coin.py</code>. The lowercase filename gives the key. Jig imports every module there on startup. Keep one Task subclass. Rename it, change <code>name</code>, <code>about</code>, <code>MOVES</code> and <code>THING</code>, remove old presets and choose your own <code>FIELDS</code>. Each tuple gives key, label, default, minimum, maximum, slider step and unit. Use <code>self.s[&quot;gap&quot;]</code> for a setting. Convert millimetres to metres before building.</p>
+<ul>
+<li><code>usual()</code> returns the unshifted centres or landmarks as NumPy vectors keyed by body name. The robot faces +x. The table is at z = 0.</li>
+<li>In <code>build(w)</code>, use loose and fixed (<code>engine/tasks/base.py</code>) for the part and fixture. Build the pocket from walls with a real opening between them. A box takes half sizes, a local centre, colour, mass in kg and friction.</li>
+<li>The peg example shifts the hole. Remove <code>TAKES</code> to drop the extra peg slider. Set <code>MOVES = THING = &quot;coin&quot;</code>. Jig adds <code>shift</code> along y once and applies knocks there. To vary the fixture too, add <code>[0, -self.s[&quot;shift&quot;]/2000, 0]</code> to its position in <code>build</code>. Check both ends of the default ±100 mm range for overlap.</li>
+</ul>
+<p>In <code>build(self, w)</code>, give the coin two names. Jig tracks the body <code>coin</code>. The grip check looks for its contact shape <code>disc</code>. Add <code>CYL</code> to the imports from <code>.base</code>. The cylinder stands along its local z axis. In <code>usual()</code>, place the centre of <code>coin</code> half its height above the table. These dimensions and mass are guesses for practice.</p>
+<pre><code class="language-python">self.inserted = False
+radius, half_height = 0.018, 0.014
+body = loose(w, &quot;coin&quot;, self.usual()[&quot;coin&quot;])
+body.add_geom(name=&quot;disc&quot;, type=CYL, size=(radius, half_height, 0), mass=0.045)
+</code></pre>
+<h2>Decide what passes</h2>
+<p>Write <code>measure(m,d)</code> before <code>steps()</code>. Return named numbers from the actual bodies. For a slot, measure depth, sideways error and tilt. Check that the coin stays inside after release. See <code>engine/tasks/nut.py</code> for measuring a turn and <code>left(self, m, ready)</code> for checking contact. Test speed separately.</p>
+<p>To reject a dropped coin, remember whether the Panda still held it as it entered the pocket. In <code>measure</code>, set <code>inside</code> when the coin fits between the walls and its bottom is below the rim. Then check both fingers.</p>
+<pre><code class="language-python">disc = m.geom(&quot;disc&quot;).id
+touching = {m.body(m.geom_bodyid[x]).name
+            for a, b, _ in self.sim.contacts()
+            for x, y in ((a, b), (b, a)) if y == disc}
+pinched = {&quot;r_left_finger&quot;, &quot;r_right_finger&quot;} &lt;= touching
+self.inserted = inside and (self.inserted or pinched)
+</code></pre>
+<p>The grip counts after release, until the coin comes out. Return <code>guided=int(self.inserted)</code> and <code>released=left(self, m, seated)</code> alongside speed. Set <code>seated</code> from the required depth, alignment and tilt. Require both flags to be 1. The finger names are specific to the Panda. Adapt the check before using another hand.</p>
+<p>Each row in <code>checks()</code> gives label, reading key, comparison, limit and unit. Use <code>&lt;=</code> or <code>&gt;=</code> for the last half second, <code>never &gt;</code> for the entire attempt. Jig samples every 20 ms. Give other readings units in <code>UNITS</code> for CSV. Explain each limit. Try a crooked part, a shortcut and a held finish like these tests (<code>engine/test_nut.py</code>). Keep a positive example too.</p>
+<h2>Move the hand</h2>
+<p>Return a list of Step (<code>engine/brains/base.py</code>) objects. Approach, lower, close, lift, align, insert, release and withdraw. A target such as <code>lambda v: v.at(&quot;coin&quot;) + [0,0,0.1]</code> aims the point between the fingers. Leave the target out to stay there. Repeat <code>grip=1</code> through the carry. Use <code>feel=True, wait=1</code> when closing. Speed is m/s, yaw radians and wait seconds. At zero yaw the jaws close along y. Live tracking updates targets throughout a step. Lift to an absolute height with <code>lambda v: [*v.tcp[:2], 0.16]</code>. A relative lift target keeps rising. Subtract <code>v.carry(&quot;coin&quot;)[:2]</code> from the destination’s x and y to correct a loose grip.</p>
+<h2>Check it</h2>
+<pre><code>python -c &quot;from engine.run import run; r=run(dict(body='panda', task='coin', brain='watch', seed=77, settings=dict(shift=13.75))); print(r['passed'], r['why'], r['checks'])&quot;
+</code></pre>
+<p>In <code>engine/task_pages.py</code>, match <code>POINTS</code> to every <code>usual()</code> key. Add aiming advice in <code>GOALS</code> and a target in <code>destination()</code>. The usual example arm is a UR5e. Its fingers have different names, so it cannot pass the check above. In <code>page()</code>, replace the line that chooses <code>body</code> to give the coin the same Panda as the clamp.</p>
+<pre><code class="language-python">body = &quot;duo&quot; if kind.HANDS == 2 else &quot;panda&quot; if key in (&quot;clamp&quot;, &quot;coin&quot;) else &quot;ur5e&quot;
+</code></pre>
+<p>Add the key to <code>GROUPS</code> in <code>engine/web/picker.js</code> and check <code>AREAS</code> in <code>engine/web/hall.js</code>. Before making the picture, add <code>&quot;coin&quot;: dict(at=&quot;Insert+0.45&quot;)</code> to MOMENTS (<code>engine/task_pictures.py</code>). Match the step name exactly. The picture uses the usual start. If you plan to count the standard starts (<code>engine/sims/table.py</code>), commit your pass rule and prediction first.</p>
+<pre><code>python -m engine.task_pages
+python -m engine.task_pictures coin
+python -m unittest engine.test_task_pages engine.test_task_pictures
+</code></pre>
+<p>Open <code>engine/task-pages/coin.md</code> and check that <strong>Copy this job</strong> says <code>body: panda</code>. The page tests can pass with the wrong arm. Make the picture again after changing the step or timing.</p>
+<p>Restart Jig. Select the new task and change a setting. Below the player, open <strong>Job file</strong> and choose <strong>Save job</strong>. Press <strong>Run</strong>, scrub through the replay and select <strong>CSV</strong> beside the verdict to see every reading. Switch tasks, then choose <strong>Open job</strong> and check that your setting returns.</p>
+<p>Use <code>MODEL_LIMIT</code> for a short note under the task picker explaining what a pass cannot prove. Its first sentence stands there, so make it short; the rest is behind the small i. List your guesses. Measure dimensions with calipers, mass with scales, friction with a pull gauge under known load, and turning resistance with a torque gauge. The nut example (<code>engine/NUT.md</code>) records what the model leaves out. <code>NOTES = dict(key=&quot;…&quot;)</code> puts a sentence behind the small i beside one setting.</p>
+</main>
+</html>

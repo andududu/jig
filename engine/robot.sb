@@ -1,0 +1,19 @@
+(version 1)
+; The importer needs the interpreter, system libraries, Jig and one model.
+(allow default)
+(deny network*)
+(deny file-write*)
+(allow file-write* (subpath (param "ROOM")) (literal "/dev/null"))
+(deny file-read-data (subpath "/Users") (subpath "/Volumes"))
+(allow file-read-data
+    (subpath (param "ROOM"))
+    (literal (param "ROOT"))
+    (subpath (param "ENGINE"))
+    (subpath (param "PYTHON"))
+    (subpath (param "ENV"))
+)
+(deny file-read*
+    (subpath (string-append (param "HOME") "/.ssh"))
+    (subpath (string-append (param "HOME") "/Library"))
+    (subpath (string-append (param "HOME") "/.codex"))
+    (subpath (string-append (param "HOME") "/.claude")))

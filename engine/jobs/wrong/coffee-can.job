@@ -1,0 +1,16 @@
+# Put a coffee can in the tray. Its width, weight and friction come from the object library.
+# Wrong on purpose: the can is wider than the gripper.
+job: coffee-can
+
+body: panda
+brain: watch
+task: tray
+object: coffee_can
+seed: 0
+
+settings:
+  shift: 60 mm   # Moved from its usual spot
+
+survive:
+  shift: -60 to 60 mm
+  seeds: 5

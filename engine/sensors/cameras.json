@@ -1,0 +1,3009 @@
+[
+ {
+  "key": "realsense_d405",
+  "sort": "camera",
+  "jig": {
+   "nearest_mm": 70,
+   "fov_v_colour": 58,
+   "fov_v_depth": 58,
+   "rms_pct": 1,
+   "tested_m": 0.5,
+   "weight_g": 58,
+   "columns": 848,
+   "rows": 480,
+   "fps": 30,
+   "from": {
+    "nearest_mm": [
+     "depth",
+     "minimum_by_mode",
+     "848x480"
+    ],
+    "fov_v_colour": [
+     "colour",
+     "fov"
+    ],
+    "fov_v_depth": [
+     "depth",
+     "fov"
+    ],
+    "rms_pct": [
+     "depth",
+     "rms_error"
+    ],
+    "tested_m": [
+     "depth",
+     "test_distance"
+    ],
+    "weight_g": [
+     "weight"
+    ]
+   }
+  },
+  "maker": "Intel RealSense",
+  "model": "D405",
+  "kind": "depth, passive stereo",
+  "kind_evidence": {
+   "value": "passive",
+   "unit": null,
+   "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+   "where": "Table 4-15, note 4",
+   "quote": "D405, a passive camera"
+  },
+  "colour": {
+   "fov": {
+    "value": [
+     84,
+     58
+    ],
+    "unit": "deg",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 3-49, D405, colour",
+    "quote": "H:84 / V:58"
+   },
+   "modes": {
+    "usb3": [
+     {
+      "value": {
+       "resolution": [
+        1280,
+        720
+       ],
+       "fps": [
+        5,
+        15,
+        30
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-4, YUY2",
+      "quote": "1280 x 720 5, 15, 30"
+     },
+     {
+      "value": {
+       "resolution": [
+        848,
+        480
+       ],
+       "fps": [
+        5,
+        15,
+        30,
+        60,
+        90
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-4, YUY2",
+      "quote": "848 x 480 5, 15, 30, 60, 90"
+     },
+     {
+      "value": {
+       "resolution": [
+        640,
+        480
+       ],
+       "fps": [
+        5,
+        15,
+        30,
+        60,
+        90
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-4, YUY2",
+      "quote": "640 x 480 5, 15, 30, 60, 90"
+     },
+     {
+      "value": {
+       "resolution": [
+        640,
+        360
+       ],
+       "fps": [
+        5,
+        15,
+        30,
+        60,
+        90
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-4, YUY2",
+      "quote": "640 x 360 5, 15, 30, 60, 90"
+     },
+     {
+      "value": {
+       "resolution": [
+        480,
+        270
+       ],
+       "fps": [
+        5,
+        15,
+        30,
+        60,
+        90
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-4, YUY2",
+      "quote": "480 x 270 5, 15, 30, 60, 90"
+     },
+     {
+      "value": {
+       "resolution": [
+        424,
+        240
+       ],
+       "fps": [
+        5,
+        15,
+        30,
+        60,
+        90
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-4, YUY2",
+      "quote": "424 x 240 5, 15, 30, 60, 90"
+     }
+    ],
+    "usb2": [
+     {
+      "value": {
+       "resolution": [
+        1280,
+        720
+       ],
+       "fps": [
+        5,
+        10,
+        15
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-10, YUY2",
+      "quote": "1280 x 720 5, 10, 15"
+     },
+     {
+      "value": {
+       "resolution": [
+        848,
+        480
+       ],
+       "fps": [
+        5,
+        10
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-10, YUY2",
+      "quote": "848 x 480 5, 10"
+     },
+     {
+      "value": {
+       "resolution": [
+        640,
+        480
+       ],
+       "fps": [
+        5,
+        15,
+        30
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-10, YUY2",
+      "quote": "640 x 480 5, 15, 30"
+     },
+     {
+      "value": {
+       "resolution": [
+        480,
+        270
+       ],
+       "fps": [
+        5,
+        15,
+        30
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-10, YUY2",
+      "quote": "480 x 270 5, 15, 30"
+     },
+     {
+      "value": {
+       "resolution": [
+        424,
+        240
+       ],
+       "fps": [
+        5,
+        15,
+        30,
+        60
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-10, YUY2",
+      "quote": "424 x 240 5, 15, 30, 60"
+     }
+    ]
+   },
+   "shutter": {
+    "value": "global",
+    "unit": null,
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 3-20, Shutter Type",
+    "quote": "Global Shutter"
+   },
+   "product_page_fov": {
+    "value": [
+     87,
+     58
+    ],
+    "unit": "deg",
+    "source": "https://www.realsenseai.com/products/stereo-depth-camera-d405/",
+    "where": "Matched RGB and depth",
+    "quote": "87° × 58°"
+   },
+   "sensor": {
+    "value": "OV9782",
+    "unit": null,
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 3-49, D405, Color Sensor",
+    "quote": "OV9782"
+   }
+  },
+  "depth": {
+   "fov": {
+    "value": [
+     84,
+     58
+    ],
+    "unit": "deg",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 3-49, D405, depth HD",
+    "quote": "H:84 / V:58"
+   },
+   "modes": {
+    "usb3": [
+     {
+      "value": {
+       "resolution": [
+        1280,
+        720
+       ],
+       "fps": [
+        5,
+        15,
+        30
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-4, Z",
+      "quote": "1280 x 720 5, 15, 30"
+     },
+     {
+      "value": {
+       "resolution": [
+        848,
+        480
+       ],
+       "fps": [
+        5,
+        15,
+        30,
+        60,
+        90
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-4, Z",
+      "quote": "848 x 480 5, 15, 30, 60, 90"
+     },
+     {
+      "value": {
+       "resolution": [
+        640,
+        480
+       ],
+       "fps": [
+        5,
+        15,
+        30,
+        60,
+        90
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-4, Z",
+      "quote": "640 x 480 5, 15, 30, 60, 90"
+     },
+     {
+      "value": {
+       "resolution": [
+        640,
+        360
+       ],
+       "fps": [
+        5,
+        15,
+        30,
+        60,
+        90
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-4, Z",
+      "quote": "640 x 360 5, 15, 30, 60, 90"
+     },
+     {
+      "value": {
+       "resolution": [
+        480,
+        270
+       ],
+       "fps": [
+        5,
+        15,
+        30,
+        60,
+        90
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-4, Z",
+      "quote": "480 x 270 5, 15, 30, 60, 90"
+     },
+     {
+      "value": {
+       "resolution": [
+        424,
+        240
+       ],
+       "fps": [
+        5,
+        15,
+        30,
+        60,
+        90
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-4, Z",
+      "quote": "424 x 240 5, 15, 30, 60, 90"
+     }
+    ],
+    "usb2": [
+     {
+      "value": {
+       "resolution": [
+        1280,
+        720
+       ],
+       "fps": [
+        5
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-10, Z",
+      "quote": "1280 x 720 5"
+     },
+     {
+      "value": {
+       "resolution": [
+        848,
+        480
+       ],
+       "fps": [
+        5,
+        10
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-10, Z",
+      "quote": "848 x 480 5, 10"
+     },
+     {
+      "value": {
+       "resolution": [
+        640,
+        480
+       ],
+       "fps": [
+        5,
+        15,
+        30
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-10, Z",
+      "quote": "640 x 480 5, 15, 30"
+     },
+     {
+      "value": {
+       "resolution": [
+        640,
+        360
+       ],
+       "fps": [
+        30
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-10, Z",
+      "quote": "640 x 360 30"
+     },
+     {
+      "value": {
+       "resolution": [
+        480,
+        270
+       ],
+       "fps": [
+        5,
+        15,
+        30,
+        60
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-10, Z",
+      "quote": "480 x 270 5, 15, 30, 60"
+     }
+    ]
+   },
+   "baseline": {
+    "value": 18,
+    "unit": "mm",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 3-49, D405, baseline",
+    "quote": "18mm"
+   },
+   "minimum_distance": {
+    "value": 100,
+    "unit": "mm",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 4-12, D405, 1280x720",
+    "quote": "100"
+   },
+   "minimum_by_mode": {
+    "1280x720": {
+     "value": 100,
+     "unit": "mm",
+     "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+     "where": "Table 4-12, D405, 1280x720",
+     "quote": "100"
+    },
+    "848x480": {
+     "value": 70,
+     "unit": "mm",
+     "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+     "where": "Table 4-12, D405, 848X480",
+     "quote": "70"
+    },
+    "640x480": {
+     "value": null,
+     "unit": "mm",
+     "missing": "Table 4-12, D405, 640x480 shows a dash despite the mode in Table 4-4."
+    },
+    "640x360": {
+     "value": 55,
+     "unit": "mm",
+     "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+     "where": "Table 4-12, D405, 640x360",
+     "quote": "55"
+    },
+    "480x270": {
+     "value": 45,
+     "unit": "mm",
+     "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+     "where": "Table 4-12, D405, 480x270",
+     "quote": "45"
+    },
+    "424x240": {
+     "value": 40,
+     "unit": "mm",
+     "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+     "where": "Table 4-12, D405, 424x240",
+     "quote": "40"
+    }
+   },
+   "ideal_range": {
+    "value": [
+     7,
+     50
+    ],
+    "unit": "cm",
+    "source": "https://www.realsenseai.com/products/stereo-depth-camera-d405/",
+    "where": "Ideal Range",
+    "quote": "7 cm to 50 cm"
+   },
+   "accuracy": {
+    "value": 2,
+    "unit": "%",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 4-15, D405, HD Z-accuracy",
+    "quote": "± 2%",
+    "operator": "±"
+   },
+   "rms_error": {
+    "value": 1,
+    "unit": "%",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 4-15, D405, HD spatial noise",
+    "quote": "≤ 1%",
+    "operator": "≤"
+   },
+   "test_distance": {
+    "value": 0.5,
+    "unit": "m",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 4-15, D405, HD",
+    "quote": "<= 0.5 Meters",
+    "operator": "<="
+   },
+   "test_roi": {
+    "value": 80,
+    "unit": "%",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 4-15, D405, HD",
+    "quote": "80%"
+   },
+   "product_page_fov": {
+    "value": [
+     87,
+     58
+    ],
+    "unit": "deg",
+    "source": "https://www.realsenseai.com/products/stereo-depth-camera-d405/",
+    "where": "Matched RGB and depth",
+    "quote": "87° × 58°"
+   },
+   "shutter": {
+    "value": "global",
+    "unit": null,
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "p. 16, D405 features",
+    "quote": "Dual global shutter"
+   },
+   "fov_distance": {
+    "value": 20,
+    "unit": "cm",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 3-49, note 2",
+    "quote": "20 cm for D401"
+   }
+  },
+  "weight": {
+   "value": 58,
+   "unit": "g",
+   "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+   "where": "Table 3-54, nominal weight",
+   "quote": "58(1)"
+  },
+  "size": {
+   "width": {
+    "value": 42,
+    "unit": "mm",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 3-54, nominal width",
+    "quote": "42"
+   },
+   "height": {
+    "value": 42,
+    "unit": "mm",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 3-54, nominal height",
+    "quote": "42"
+   },
+   "depth": {
+    "value": 23,
+    "unit": "mm",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 3-54, nominal depth",
+    "quote": "23"
+   }
+  },
+  "connector": {
+   "value": "USB Micro-B",
+   "unit": null,
+   "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+   "where": "§3.7.6",
+   "quote": "USB Micro-B"
+  },
+  "mounting_thread": [
+   {
+    "value": "1/4-20",
+    "unit": null,
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 4-22, note 1",
+    "quote": "1/4-20"
+   },
+   {
+    "value": "M3",
+    "unit": null,
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "§3.8.2.2, rear mounting surface",
+    "quote": "2X M3 screws"
+   }
+  ],
+  "imu": {
+   "value": false,
+   "unit": null,
+   "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+   "where": "Table 3-49, D405, IMU",
+   "quote": "None"
+  },
+  "weight_tolerance": {
+   "value": 10,
+   "unit": "%",
+   "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+   "where": "§3.8.1, note 1",
+   "quote": "+/- 10%",
+   "operator": "±"
+  }
+ },
+ {
+  "key": "realsense_d435i",
+  "sort": "camera",
+  "jig": {
+   "nearest_mm": 195,
+   "fov_v_colour": 42,
+   "fov_v_depth": 58,
+   "rms_pct": 2,
+   "tested_m": 2,
+   "weight_g": 75,
+   "columns": 848,
+   "rows": 480,
+   "fps": 30,
+   "from": {
+    "nearest_mm": [
+     "depth",
+     "minimum_by_mode",
+     "848x480"
+    ],
+    "fov_v_colour": [
+     "colour",
+     "fov"
+    ],
+    "fov_v_depth": [
+     "depth",
+     "fov"
+    ],
+    "rms_pct": [
+     "depth",
+     "rms_error"
+    ],
+    "tested_m": [
+     "depth",
+     "test_distance"
+    ],
+    "weight_g": [
+     "weight"
+    ]
+   }
+  },
+  "maker": "Intel RealSense",
+  "model": "D435i",
+  "kind": "depth, active stereo",
+  "kind_evidence": {
+   "value": "active",
+   "unit": null,
+   "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+   "where": "Table 4-15, note 4",
+   "quote": "All other models are active"
+  },
+  "colour": {
+   "fov": {
+    "value": [
+     69,
+     42
+    ],
+    "unit": "deg",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 3-49, D435i, colour",
+    "quote": "H:69 /V:42"
+   },
+   "modes": {
+    "usb3": [
+     {
+      "value": {
+       "resolution": [
+        1920,
+        1080
+       ],
+       "fps": [
+        6,
+        15,
+        30
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-2, YUY2",
+      "quote": "1920 x 1080 6, 15, 30"
+     },
+     {
+      "value": {
+       "resolution": [
+        1280,
+        720
+       ],
+       "fps": [
+        6,
+        15,
+        30
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-2, YUY2",
+      "quote": "1280 x 720 6, 15, 30"
+     },
+     {
+      "value": {
+       "resolution": [
+        960,
+        540
+       ],
+       "fps": [
+        6,
+        15,
+        30,
+        60
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-2, YUY2",
+      "quote": "960 x 540 6, 15, 30, 60"
+     },
+     {
+      "value": {
+       "resolution": [
+        848,
+        480
+       ],
+       "fps": [
+        6,
+        15,
+        30,
+        60
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-2, YUY2",
+      "quote": "848 x 480 6, 15, 30, 60"
+     },
+     {
+      "value": {
+       "resolution": [
+        640,
+        480
+       ],
+       "fps": [
+        6,
+        15,
+        30,
+        60
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-2, YUY2",
+      "quote": "640 x 480 6, 15, 30, 60"
+     },
+     {
+      "value": {
+       "resolution": [
+        640,
+        360
+       ],
+       "fps": [
+        6,
+        15,
+        30,
+        60
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-2, YUY2",
+      "quote": "640 x 360 6, 15, 30, 60"
+     },
+     {
+      "value": {
+       "resolution": [
+        424,
+        240
+       ],
+       "fps": [
+        6,
+        15,
+        30,
+        60
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-2, YUY2",
+      "quote": "424 x 240 6, 15, 30, 60"
+     },
+     {
+      "value": {
+       "resolution": [
+        320,
+        240
+       ],
+       "fps": [
+        6,
+        30,
+        60
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-2, YUY2",
+      "quote": "320 x 240 6, 30, 60"
+     },
+     {
+      "value": {
+       "resolution": [
+        320,
+        180
+       ],
+       "fps": [
+        6,
+        30,
+        60
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-2, YUY2",
+      "quote": "320 x 180 6, 30, 60"
+     }
+    ],
+    "usb2": [
+     {
+      "value": {
+       "resolution": [
+        1280,
+        720
+       ],
+       "fps": [
+        6,
+        15
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-8, YUY2",
+      "quote": "1280 x 720 6, 15"
+     },
+     {
+      "value": {
+       "resolution": [
+        640,
+        480
+       ],
+       "fps": [
+        6,
+        15,
+        30
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-8, YUY2",
+      "quote": "640 x 480 6, 15, 30"
+     },
+     {
+      "value": {
+       "resolution": [
+        424,
+        240
+       ],
+       "fps": [
+        6,
+        15,
+        30,
+        60
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-8, YUY2",
+      "quote": "424 x 240 6, 15, 30, 60"
+     }
+    ]
+   },
+   "shutter": {
+    "value": "rolling",
+    "unit": null,
+    "source": "https://www.ovt.com/products/ov2740/",
+    "where": "OV2740 Shutter Type (sensor in D400 Table 3-49)",
+    "quote": "Rolling Shutter"
+   },
+   "sensor": {
+    "value": "OV2740",
+    "unit": null,
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 3-49, D435i, Color Sensor",
+    "quote": "OV2740"
+   }
+  },
+  "depth": {
+   "fov": {
+    "value": [
+     87,
+     58
+    ],
+    "unit": "deg",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 3-49, D435i, depth HD",
+    "quote": "H:87 / V:58"
+   },
+   "modes": {
+    "usb3": [
+     {
+      "value": {
+       "resolution": [
+        1280,
+        720
+       ],
+       "fps": [
+        6,
+        15,
+        30
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-2, Z",
+      "quote": "1280 x 720 6, 15, 30"
+     },
+     {
+      "value": {
+       "resolution": [
+        848,
+        480
+       ],
+       "fps": [
+        6,
+        15,
+        30,
+        60,
+        90
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-2, Z",
+      "quote": "848 x 480 6, 15, 30, 60, 90"
+     },
+     {
+      "value": {
+       "resolution": [
+        640,
+        480
+       ],
+       "fps": [
+        6,
+        15,
+        30,
+        60,
+        90
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-2, Z",
+      "quote": "640 x 480 6, 15, 30, 60, 90"
+     },
+     {
+      "value": {
+       "resolution": [
+        640,
+        360
+       ],
+       "fps": [
+        6,
+        15,
+        30,
+        60,
+        90
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-2, Z",
+      "quote": "640 x 360 6, 15, 30, 60, 90"
+     },
+     {
+      "value": {
+       "resolution": [
+        480,
+        270
+       ],
+       "fps": [
+        6,
+        15,
+        30,
+        60,
+        90
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-2, Z",
+      "quote": "480 x 270 6, 15, 30, 60, 90"
+     },
+     {
+      "value": {
+       "resolution": [
+        424,
+        240
+       ],
+       "fps": [
+        6,
+        15,
+        30,
+        60,
+        90
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-2, Z",
+      "quote": "424 x 240 6, 15, 30, 60, 90"
+     }
+    ],
+    "usb2": [
+     {
+      "value": {
+       "resolution": [
+        1280,
+        720
+       ],
+       "fps": [
+        6
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-8, Z",
+      "quote": "1280 x 720 6"
+     },
+     {
+      "value": {
+       "resolution": [
+        848,
+        480
+       ],
+       "fps": [
+        6,
+        10
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-8, Z",
+      "quote": "848 x 480 6, 10"
+     },
+     {
+      "value": {
+       "resolution": [
+        640,
+        480
+       ],
+       "fps": [
+        6,
+        15,
+        30
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-8, Z",
+      "quote": "640 x 480 6, 15, 30"
+     },
+     {
+      "value": {
+       "resolution": [
+        640,
+        360
+       ],
+       "fps": [
+        30
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-8, Z",
+      "quote": "640 x 360 30"
+     },
+     {
+      "value": {
+       "resolution": [
+        480,
+        270
+       ],
+       "fps": [
+        6,
+        15,
+        30,
+        60
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-8, Z",
+      "quote": "480 x 270 6, 15, 30, 60"
+     }
+    ]
+   },
+   "baseline": {
+    "value": 50,
+    "unit": "mm",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 3-49, D435i, baseline",
+    "quote": "50mm"
+   },
+   "minimum_distance": {
+    "value": 280,
+    "unit": "mm",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 4-12, D435i, 1280x720",
+    "quote": "280"
+   },
+   "minimum_by_mode": {
+    "1280x720": {
+     "value": 280,
+     "unit": "mm",
+     "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+     "where": "Table 4-12, D435i, 1280x720",
+     "quote": "280"
+    },
+    "848x480": {
+     "value": 195,
+     "unit": "mm",
+     "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+     "where": "Table 4-12, D435i, 848X480",
+     "quote": "195"
+    },
+    "640x480": {
+     "value": 175,
+     "unit": "mm",
+     "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+     "where": "Table 4-12, D435i, 640x480",
+     "quote": "175"
+    },
+    "640x360": {
+     "value": 150,
+     "unit": "mm",
+     "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+     "where": "Table 4-12, D435i, 640x360",
+     "quote": "150"
+    },
+    "480x270": {
+     "value": 120,
+     "unit": "mm",
+     "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+     "where": "Table 4-12, D435i, 480x270",
+     "quote": "120"
+    },
+    "424x240": {
+     "value": 105,
+     "unit": "mm",
+     "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+     "where": "Table 4-12, D435i, 424x240",
+     "quote": "105"
+    }
+   },
+   "ideal_range": {
+    "value": [
+     0.3,
+     3
+    ],
+    "unit": "m",
+    "source": "https://www.realsenseai.com/products/depth-camera-d435i/",
+    "where": "Ideal Range",
+    "quote": "0.3 m to 3 m"
+   },
+   "accuracy": {
+    "value": 2,
+    "unit": "%",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 4-15, D435i, HD Z-accuracy",
+    "quote": "± 2%",
+    "operator": "±"
+   },
+   "rms_error": {
+    "value": 2,
+    "unit": "%",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 4-15, D435i, HD spatial noise",
+    "quote": "≤ 2%",
+    "operator": "≤"
+   },
+   "test_distance": {
+    "value": 2,
+    "unit": "m",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 4-15, D435i, HD",
+    "quote": "<= 2 Meters",
+    "operator": "<="
+   },
+   "test_roi": {
+    "value": 80,
+    "unit": "%",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 4-15, D435i, HD",
+    "quote": "80%"
+   },
+   "fov_vga": {
+    "value": [
+     75,
+     62
+    ],
+    "unit": "deg",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 3-49, D435i, depth VGA",
+    "quote": "H:75 / V:62"
+   },
+   "shutter": {
+    "value": "global",
+    "unit": null,
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "p. 16, D435i features",
+    "quote": "Dual global shutter"
+   },
+   "fov_distance": {
+    "value": 2,
+    "unit": "m",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 3-49, note 2",
+    "quote": "2 m for other modules"
+   }
+  },
+  "weight": {
+   "value": 75,
+   "unit": "g",
+   "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+   "where": "Table 3-52, nominal weight",
+   "quote": "75(1)"
+  },
+  "size": {
+   "width": {
+    "value": 90,
+    "unit": "mm",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 3-52, nominal width",
+    "quote": "90"
+   },
+   "height": {
+    "value": 25,
+    "unit": "mm",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 3-52, nominal height",
+    "quote": "25"
+   },
+   "depth": {
+    "value": 25,
+    "unit": "mm",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 3-52, nominal depth",
+    "quote": "25"
+   }
+  },
+  "connector": {
+   "value": "USB Type-C",
+   "unit": null,
+   "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+   "where": "§3.7.5",
+   "quote": "USB Type-C"
+  },
+  "mounting_thread": [
+   {
+    "value": "1/4-20",
+    "unit": null,
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 4-20, note 1",
+    "quote": "1/4-20"
+   },
+   {
+    "value": "M3",
+    "unit": null,
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "§3.8.2.2, rear mounting surface",
+    "quote": "2X M3 screws"
+   }
+  ],
+  "imu": {
+   "value": true,
+   "unit": null,
+   "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+   "where": "Table 3-49, D435i, IMU",
+   "quote": "None/6DoF/None/6DoF/6DoF"
+  },
+  "weight_tolerance": {
+   "value": 10,
+   "unit": "%",
+   "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+   "where": "§3.8.1, note 1",
+   "quote": "+/- 10%",
+   "operator": "±"
+  }
+ },
+ {
+  "key": "realsense_d435i_small",
+  "sort": "camera",
+  "jig": {
+   "nearest_mm": 105,
+   "fov_v_colour": 42,
+   "fov_v_depth": 58,
+   "rms_pct": 2,
+   "tested_m": 2,
+   "weight_g": 75,
+   "columns": 424,
+   "rows": 240,
+   "fps": 30,
+   "from": {
+    "nearest_mm": [
+     "depth",
+     "minimum_by_mode",
+     "424x240"
+    ],
+    "fov_v_colour": [
+     "colour",
+     "fov"
+    ],
+    "fov_v_depth": [
+     "depth",
+     "fov"
+    ],
+    "rms_pct": [
+     "depth",
+     "rms_error"
+    ],
+    "tested_m": [
+     "depth",
+     "test_distance"
+    ],
+    "weight_g": [
+     "weight"
+    ]
+   }
+  },
+  "maker": "Intel RealSense",
+  "model": "D435i",
+  "kind": "depth, active stereo",
+  "kind_evidence": {
+   "value": "active",
+   "unit": null,
+   "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+   "where": "Table 4-15, note 4",
+   "quote": "All other models are active"
+  },
+  "colour": {
+   "fov": {
+    "value": [
+     69,
+     42
+    ],
+    "unit": "deg",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 3-49, D435i, colour",
+    "quote": "H:69 /V:42"
+   },
+   "modes": {
+    "usb3": [
+     {
+      "value": {
+       "resolution": [
+        1920,
+        1080
+       ],
+       "fps": [
+        6,
+        15,
+        30
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-2, YUY2",
+      "quote": "1920 x 1080 6, 15, 30"
+     },
+     {
+      "value": {
+       "resolution": [
+        1280,
+        720
+       ],
+       "fps": [
+        6,
+        15,
+        30
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-2, YUY2",
+      "quote": "1280 x 720 6, 15, 30"
+     },
+     {
+      "value": {
+       "resolution": [
+        960,
+        540
+       ],
+       "fps": [
+        6,
+        15,
+        30,
+        60
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-2, YUY2",
+      "quote": "960 x 540 6, 15, 30, 60"
+     },
+     {
+      "value": {
+       "resolution": [
+        848,
+        480
+       ],
+       "fps": [
+        6,
+        15,
+        30,
+        60
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-2, YUY2",
+      "quote": "848 x 480 6, 15, 30, 60"
+     },
+     {
+      "value": {
+       "resolution": [
+        640,
+        480
+       ],
+       "fps": [
+        6,
+        15,
+        30,
+        60
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-2, YUY2",
+      "quote": "640 x 480 6, 15, 30, 60"
+     },
+     {
+      "value": {
+       "resolution": [
+        640,
+        360
+       ],
+       "fps": [
+        6,
+        15,
+        30,
+        60
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-2, YUY2",
+      "quote": "640 x 360 6, 15, 30, 60"
+     },
+     {
+      "value": {
+       "resolution": [
+        424,
+        240
+       ],
+       "fps": [
+        6,
+        15,
+        30,
+        60
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-2, YUY2",
+      "quote": "424 x 240 6, 15, 30, 60"
+     },
+     {
+      "value": {
+       "resolution": [
+        320,
+        240
+       ],
+       "fps": [
+        6,
+        30,
+        60
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-2, YUY2",
+      "quote": "320 x 240 6, 30, 60"
+     },
+     {
+      "value": {
+       "resolution": [
+        320,
+        180
+       ],
+       "fps": [
+        6,
+        30,
+        60
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-2, YUY2",
+      "quote": "320 x 180 6, 30, 60"
+     }
+    ],
+    "usb2": [
+     {
+      "value": {
+       "resolution": [
+        1280,
+        720
+       ],
+       "fps": [
+        6,
+        15
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-8, YUY2",
+      "quote": "1280 x 720 6, 15"
+     },
+     {
+      "value": {
+       "resolution": [
+        640,
+        480
+       ],
+       "fps": [
+        6,
+        15,
+        30
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-8, YUY2",
+      "quote": "640 x 480 6, 15, 30"
+     },
+     {
+      "value": {
+       "resolution": [
+        424,
+        240
+       ],
+       "fps": [
+        6,
+        15,
+        30,
+        60
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-8, YUY2",
+      "quote": "424 x 240 6, 15, 30, 60"
+     }
+    ]
+   },
+   "shutter": {
+    "value": "rolling",
+    "unit": null,
+    "source": "https://www.ovt.com/products/ov2740/",
+    "where": "OV2740 Shutter Type (sensor in D400 Table 3-49)",
+    "quote": "Rolling Shutter"
+   },
+   "sensor": {
+    "value": "OV2740",
+    "unit": null,
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 3-49, D435i, Color Sensor",
+    "quote": "OV2740"
+   }
+  },
+  "depth": {
+   "fov": {
+    "value": [
+     87,
+     58
+    ],
+    "unit": "deg",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 3-49, D435i, depth HD",
+    "quote": "H:87 / V:58"
+   },
+   "modes": {
+    "usb3": [
+     {
+      "value": {
+       "resolution": [
+        1280,
+        720
+       ],
+       "fps": [
+        6,
+        15,
+        30
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-2, Z",
+      "quote": "1280 x 720 6, 15, 30"
+     },
+     {
+      "value": {
+       "resolution": [
+        848,
+        480
+       ],
+       "fps": [
+        6,
+        15,
+        30,
+        60,
+        90
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-2, Z",
+      "quote": "848 x 480 6, 15, 30, 60, 90"
+     },
+     {
+      "value": {
+       "resolution": [
+        640,
+        480
+       ],
+       "fps": [
+        6,
+        15,
+        30,
+        60,
+        90
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-2, Z",
+      "quote": "640 x 480 6, 15, 30, 60, 90"
+     },
+     {
+      "value": {
+       "resolution": [
+        640,
+        360
+       ],
+       "fps": [
+        6,
+        15,
+        30,
+        60,
+        90
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-2, Z",
+      "quote": "640 x 360 6, 15, 30, 60, 90"
+     },
+     {
+      "value": {
+       "resolution": [
+        480,
+        270
+       ],
+       "fps": [
+        6,
+        15,
+        30,
+        60,
+        90
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-2, Z",
+      "quote": "480 x 270 6, 15, 30, 60, 90"
+     },
+     {
+      "value": {
+       "resolution": [
+        424,
+        240
+       ],
+       "fps": [
+        6,
+        15,
+        30,
+        60,
+        90
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-2, Z",
+      "quote": "424 x 240 6, 15, 30, 60, 90"
+     }
+    ],
+    "usb2": [
+     {
+      "value": {
+       "resolution": [
+        1280,
+        720
+       ],
+       "fps": [
+        6
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-8, Z",
+      "quote": "1280 x 720 6"
+     },
+     {
+      "value": {
+       "resolution": [
+        848,
+        480
+       ],
+       "fps": [
+        6,
+        10
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-8, Z",
+      "quote": "848 x 480 6, 10"
+     },
+     {
+      "value": {
+       "resolution": [
+        640,
+        480
+       ],
+       "fps": [
+        6,
+        15,
+        30
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-8, Z",
+      "quote": "640 x 480 6, 15, 30"
+     },
+     {
+      "value": {
+       "resolution": [
+        640,
+        360
+       ],
+       "fps": [
+        30
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-8, Z",
+      "quote": "640 x 360 30"
+     },
+     {
+      "value": {
+       "resolution": [
+        480,
+        270
+       ],
+       "fps": [
+        6,
+        15,
+        30,
+        60
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-8, Z",
+      "quote": "480 x 270 6, 15, 30, 60"
+     }
+    ]
+   },
+   "baseline": {
+    "value": 50,
+    "unit": "mm",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 3-49, D435i, baseline",
+    "quote": "50mm"
+   },
+   "minimum_distance": {
+    "value": 280,
+    "unit": "mm",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 4-12, D435i, 1280x720",
+    "quote": "280"
+   },
+   "minimum_by_mode": {
+    "1280x720": {
+     "value": 280,
+     "unit": "mm",
+     "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+     "where": "Table 4-12, D435i, 1280x720",
+     "quote": "280"
+    },
+    "848x480": {
+     "value": 195,
+     "unit": "mm",
+     "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+     "where": "Table 4-12, D435i, 848X480",
+     "quote": "195"
+    },
+    "640x480": {
+     "value": 175,
+     "unit": "mm",
+     "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+     "where": "Table 4-12, D435i, 640x480",
+     "quote": "175"
+    },
+    "640x360": {
+     "value": 150,
+     "unit": "mm",
+     "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+     "where": "Table 4-12, D435i, 640x360",
+     "quote": "150"
+    },
+    "480x270": {
+     "value": 120,
+     "unit": "mm",
+     "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+     "where": "Table 4-12, D435i, 480x270",
+     "quote": "120"
+    },
+    "424x240": {
+     "value": 105,
+     "unit": "mm",
+     "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+     "where": "Table 4-12, D435i, 424x240",
+     "quote": "105"
+    }
+   },
+   "ideal_range": {
+    "value": [
+     0.3,
+     3
+    ],
+    "unit": "m",
+    "source": "https://www.realsenseai.com/products/depth-camera-d435i/",
+    "where": "Ideal Range",
+    "quote": "0.3 m to 3 m"
+   },
+   "accuracy": {
+    "value": 2,
+    "unit": "%",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 4-15, D435i, HD Z-accuracy",
+    "quote": "± 2%",
+    "operator": "±"
+   },
+   "rms_error": {
+    "value": 2,
+    "unit": "%",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 4-15, D435i, HD spatial noise",
+    "quote": "≤ 2%",
+    "operator": "≤"
+   },
+   "test_distance": {
+    "value": 2,
+    "unit": "m",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 4-15, D435i, HD",
+    "quote": "<= 2 Meters",
+    "operator": "<="
+   },
+   "test_roi": {
+    "value": 80,
+    "unit": "%",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 4-15, D435i, HD",
+    "quote": "80%"
+   },
+   "fov_vga": {
+    "value": [
+     75,
+     62
+    ],
+    "unit": "deg",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 3-49, D435i, depth VGA",
+    "quote": "H:75 / V:62"
+   },
+   "shutter": {
+    "value": "global",
+    "unit": null,
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "p. 16, D435i features",
+    "quote": "Dual global shutter"
+   },
+   "fov_distance": {
+    "value": 2,
+    "unit": "m",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 3-49, note 2",
+    "quote": "2 m for other modules"
+   }
+  },
+  "weight": {
+   "value": 75,
+   "unit": "g",
+   "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+   "where": "Table 3-52, nominal weight",
+   "quote": "75(1)"
+  },
+  "size": {
+   "width": {
+    "value": 90,
+    "unit": "mm",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 3-52, nominal width",
+    "quote": "90"
+   },
+   "height": {
+    "value": 25,
+    "unit": "mm",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 3-52, nominal height",
+    "quote": "25"
+   },
+   "depth": {
+    "value": 25,
+    "unit": "mm",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 3-52, nominal depth",
+    "quote": "25"
+   }
+  },
+  "connector": {
+   "value": "USB Type-C",
+   "unit": null,
+   "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+   "where": "§3.7.5",
+   "quote": "USB Type-C"
+  },
+  "mounting_thread": [
+   {
+    "value": "1/4-20",
+    "unit": null,
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 4-20, note 1",
+    "quote": "1/4-20"
+   },
+   {
+    "value": "M3",
+    "unit": null,
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "§3.8.2.2, rear mounting surface",
+    "quote": "2X M3 screws"
+   }
+  ],
+  "imu": {
+   "value": true,
+   "unit": null,
+   "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+   "where": "Table 3-49, D435i, IMU",
+   "quote": "None/6DoF/None/6DoF/6DoF"
+  },
+  "weight_tolerance": {
+   "value": 10,
+   "unit": "%",
+   "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+   "where": "§3.8.1, note 1",
+   "quote": "+/- 10%",
+   "operator": "±"
+  }
+ },
+ {
+  "key": "realsense_d455",
+  "sort": "camera",
+  "jig": {
+   "nearest_mm": 350,
+   "fov_v_colour": 65,
+   "fov_v_depth": 58,
+   "rms_pct": 2,
+   "tested_m": 4,
+   "weight_g": 116,
+   "columns": 848,
+   "rows": 480,
+   "fps": 30,
+   "from": {
+    "nearest_mm": [
+     "depth",
+     "minimum_by_mode",
+     "848x480"
+    ],
+    "fov_v_colour": [
+     "colour",
+     "fov"
+    ],
+    "fov_v_depth": [
+     "depth",
+     "fov"
+    ],
+    "rms_pct": [
+     "depth",
+     "rms_error"
+    ],
+    "tested_m": [
+     "depth",
+     "test_distance"
+    ],
+    "weight_g": [
+     "weight"
+    ]
+   }
+  },
+  "maker": "Intel RealSense",
+  "model": "D455",
+  "kind": "depth, active stereo",
+  "kind_evidence": {
+   "value": "active",
+   "unit": null,
+   "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+   "where": "Table 4-15, note 4",
+   "quote": "All other models are active"
+  },
+  "colour": {
+   "fov": {
+    "value": [
+     90,
+     65
+    ],
+    "unit": "deg",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 3-49, D455, colour",
+    "quote": "H:90 /V:65"
+   },
+   "modes": {
+    "usb3": [
+     {
+      "value": {
+       "resolution": [
+        1280,
+        800
+       ],
+       "fps": [
+        5,
+        15,
+        30
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-3, YUY2",
+      "quote": "1280 x 800 5, 15, 30"
+     },
+     {
+      "value": {
+       "resolution": [
+        848,
+        480
+       ],
+       "fps": [
+        5,
+        15,
+        30,
+        60
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-3, YUY2",
+      "quote": "848 x 480 5, 15, 30, 60"
+     },
+     {
+      "value": {
+       "resolution": [
+        640,
+        480
+       ],
+       "fps": [
+        5,
+        15,
+        30,
+        60
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-3, YUY2",
+      "quote": "640 x 480 5, 15, 30, 60"
+     },
+     {
+      "value": {
+       "resolution": [
+        640,
+        360
+       ],
+       "fps": [
+        5,
+        15,
+        30,
+        60,
+        90
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-3, YUY2",
+      "quote": "640 x 360 5, 15, 30, 60, 90"
+     },
+     {
+      "value": {
+       "resolution": [
+        480,
+        270
+       ],
+       "fps": [
+        5,
+        15,
+        30,
+        60,
+        90
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-3, YUY2",
+      "quote": "480 x 270 5, 15, 30, 60, 90"
+     },
+     {
+      "value": {
+       "resolution": [
+        424,
+        240
+       ],
+       "fps": [
+        5,
+        15,
+        30,
+        60,
+        90
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-3, YUY2",
+      "quote": "424 x 240 5, 15, 30, 60, 90"
+     }
+    ],
+    "usb2": [
+     {
+      "value": {
+       "resolution": [
+        1280,
+        800
+       ],
+       "fps": [
+        15
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-9, YUY2",
+      "quote": "1280 x 800 15"
+     },
+     {
+      "value": {
+       "resolution": [
+        1280,
+        720
+       ],
+       "fps": [
+        5,
+        10,
+        15
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-9, YUY2",
+      "quote": "1280 x 720 5, 10, 15"
+     },
+     {
+      "value": {
+       "resolution": [
+        640,
+        480
+       ],
+       "fps": [
+        5,
+        15,
+        30
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-9, YUY2",
+      "quote": "640 x 480 5, 15, 30"
+     },
+     {
+      "value": {
+       "resolution": [
+        424,
+        240
+       ],
+       "fps": [
+        5,
+        15,
+        30,
+        60
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-9, YUY2",
+      "quote": "424 x 240 5, 15, 30, 60"
+     }
+    ]
+   },
+   "shutter": {
+    "value": "global",
+    "unit": null,
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 3-19, Shutter Type",
+    "quote": "Global Shutter"
+   },
+   "sensor": {
+    "value": "OV9782",
+    "unit": null,
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 3-49, D455, Color Sensor",
+    "quote": "OV9782"
+   }
+  },
+  "depth": {
+   "fov": {
+    "value": [
+     87,
+     58
+    ],
+    "unit": "deg",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 3-49, D455, depth HD",
+    "quote": "H:87 / V:58"
+   },
+   "modes": {
+    "usb3": [
+     {
+      "value": {
+       "resolution": [
+        1280,
+        720
+       ],
+       "fps": [
+        5,
+        15,
+        30
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-3, Z",
+      "quote": "1280 x 720 5, 15, 30"
+     },
+     {
+      "value": {
+       "resolution": [
+        848,
+        480
+       ],
+       "fps": [
+        5,
+        15,
+        30,
+        60,
+        90
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-3, Z",
+      "quote": "848 x 480 5, 15, 30, 60, 90"
+     },
+     {
+      "value": {
+       "resolution": [
+        640,
+        480
+       ],
+       "fps": [
+        5,
+        15,
+        30,
+        60,
+        90
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-3, Z",
+      "quote": "640 x 480 5, 15, 30, 60, 90"
+     },
+     {
+      "value": {
+       "resolution": [
+        640,
+        360
+       ],
+       "fps": [
+        5,
+        15,
+        30,
+        60,
+        90
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-3, Z",
+      "quote": "640 x 360 5, 15, 30, 60, 90"
+     },
+     {
+      "value": {
+       "resolution": [
+        480,
+        270
+       ],
+       "fps": [
+        5,
+        15,
+        30,
+        60,
+        90
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-3, Z",
+      "quote": "480 x 270 5, 15, 30, 60, 90"
+     },
+     {
+      "value": {
+       "resolution": [
+        424,
+        240
+       ],
+       "fps": [
+        5,
+        15,
+        30,
+        60,
+        90
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-3, Z",
+      "quote": "424 x 240 5, 15, 30, 60, 90"
+     }
+    ],
+    "usb2": [
+     {
+      "value": {
+       "resolution": [
+        1280,
+        720
+       ],
+       "fps": [
+        5
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-9, Z",
+      "quote": "1280 x 720 5"
+     },
+     {
+      "value": {
+       "resolution": [
+        848,
+        480
+       ],
+       "fps": [
+        5,
+        10
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-9, Z",
+      "quote": "848 x 480 5, 10"
+     },
+     {
+      "value": {
+       "resolution": [
+        640,
+        480
+       ],
+       "fps": [
+        5,
+        15,
+        30
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-9, Z",
+      "quote": "640 x 480 5, 15, 30"
+     },
+     {
+      "value": {
+       "resolution": [
+        640,
+        360
+       ],
+       "fps": [
+        30
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-9, Z",
+      "quote": "640 x 360 30"
+     },
+     {
+      "value": {
+       "resolution": [
+        480,
+        270
+       ],
+       "fps": [
+        5,
+        15,
+        30,
+        60
+       ]
+      },
+      "unit": {
+       "resolution": "px",
+       "fps": "frames/s"
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "where": "Table 4-9, Z",
+      "quote": "480 x 270 5, 15, 30, 60"
+     }
+    ]
+   },
+   "baseline": {
+    "value": 95,
+    "unit": "mm",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 3-49, D455, baseline",
+    "quote": "95mm"
+   },
+   "minimum_distance": {
+    "value": 520,
+    "unit": "mm",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 4-12, D455, 1280x720",
+    "quote": "520"
+   },
+   "minimum_by_mode": {
+    "1280x720": {
+     "value": 520,
+     "unit": "mm",
+     "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+     "where": "Table 4-12, D455, 1280x720",
+     "quote": "520"
+    },
+    "848x480": {
+     "value": 350,
+     "unit": "mm",
+     "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+     "where": "Table 4-12, D455, 848X480",
+     "quote": "350"
+    },
+    "640x480": {
+     "value": 320,
+     "unit": "mm",
+     "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+     "where": "Table 4-12, D455, 640x480",
+     "quote": "320"
+    },
+    "640x360": {
+     "value": 260,
+     "unit": "mm",
+     "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+     "where": "Table 4-12, D455, 640x360",
+     "quote": "260"
+    },
+    "480x270": {
+     "value": 200,
+     "unit": "mm",
+     "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+     "where": "Table 4-12, D455, 480x270",
+     "quote": "200"
+    },
+    "424x240": {
+     "value": 180,
+     "unit": "mm",
+     "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+     "where": "Table 4-12, D455, 424x240",
+     "quote": "180"
+    }
+   },
+   "ideal_range": {
+    "value": [
+     0.6,
+     6
+    ],
+    "unit": "m",
+    "source": "https://www.realsenseai.com/products/depth-camera-d455/",
+    "where": "Ideal operating range",
+    "quote": "0.6 m to 6 m"
+   },
+   "accuracy": {
+    "value": 2,
+    "unit": "%",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 4-15, D455, HD Z-accuracy",
+    "quote": "± 2%",
+    "operator": "±"
+   },
+   "rms_error": {
+    "value": 2,
+    "unit": "%",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 4-15, D455, HD spatial noise",
+    "quote": "≤ 2%",
+    "operator": "≤"
+   },
+   "test_distance": {
+    "value": 4,
+    "unit": "m",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 4-15, D455, HD",
+    "quote": "<= 4 Meters",
+    "operator": "<="
+   },
+   "test_roi": {
+    "value": 80,
+    "unit": "%",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 4-15, D455, HD",
+    "quote": "80%"
+   },
+   "fov_vga": {
+    "value": [
+     75,
+     62
+    ],
+    "unit": "deg",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 3-49, D455, depth VGA",
+    "quote": "H:75 / V:62"
+   },
+   "shutter": {
+    "value": "global",
+    "unit": null,
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "p. 16, D455 features",
+    "quote": "Dual global shutter"
+   },
+   "fov_distance": {
+    "value": 2,
+    "unit": "m",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 3-49, note 2",
+    "quote": "2 m for other modules"
+   }
+  },
+  "weight": {
+   "value": 116,
+   "unit": "g",
+   "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+   "where": "Table 3-53, nominal weight",
+   "quote": "116(1)"
+  },
+  "size": {
+   "width": {
+    "value": 124,
+    "unit": "mm",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 3-53, nominal width",
+    "quote": "124"
+   },
+   "height": {
+    "value": 29,
+    "unit": "mm",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 3-53, nominal height",
+    "quote": "29"
+   },
+   "depth": {
+    "value": 26,
+    "unit": "mm",
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 3-53, nominal depth",
+    "quote": "26"
+   }
+  },
+  "connector": {
+   "value": "USB Type-C",
+   "unit": null,
+   "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+   "where": "§3.7.5",
+   "quote": "USB Type-C"
+  },
+  "mounting_thread": [
+   {
+    "value": "1/4-20",
+    "unit": null,
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "Table 4-21, note 1",
+    "quote": "1/4-20"
+   },
+   {
+    "value": "M3",
+    "unit": null,
+    "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "where": "§3.8.2.2, rear mounting surface",
+    "quote": "2X M3 screws"
+   }
+  ],
+  "imu": {
+   "value": true,
+   "unit": null,
+   "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+   "where": "Table 3-49, D455, IMU",
+   "quote": "6DoF"
+  },
+  "weight_tolerance": {
+   "value": 10,
+   "unit": "%",
+   "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+   "where": "§3.8.1, note 1",
+   "quote": "+/- 10%",
+   "operator": "±"
+  }
+ }
+]

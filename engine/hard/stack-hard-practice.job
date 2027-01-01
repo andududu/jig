@@ -1,0 +1,143 @@
+# Stack two blocks. Franka Panda, brain: Script, live tracking.
+job: stack-hard-practice
+
+body: panda
+force: 50 N   # Grip force per side on a 40 mm block. Usual 50 N. Franka Hand manual, p. 12: 30 to 70 N
+brain: watch
+task: stack
+seed: 668
+
+settings:
+  shape: 0            # Shape: 0 is a box, 1 a cylinder
+  size: 45 mm         # Width or diameter
+  depth: 0 mm         # Depth: 0 is the same as the width
+  height: 0 mm        # Height: 0 is the same as the width
+  offset: 0 mm        # Weight off centre, along the longer side
+  mass: 100 g         # Block weight
+  tol: 12 mm          # Allowed offset
+  shift: -63.35 mm    # Moved from its usual spot
+  knock: 11.9559 mm   # Knocked while the arm is on its way
+  knock_at: 6 s       # Time of the knock
+  look: 1             # Vary the light, colours and cameras
+  blur: 0 mm          # Camera error, the same on every look
+  shake: 0 mm         # Camera error, new on every look
+
+done:
+  # the job's usual checks. Write your own lines here to replace them.
+  # off <= 12 mm            Orange block is centred on the blue one
+  # from_place <= 3 mm      It rests on top
+  # speed <= 10 mm/s        Speed of the faster block
+  # stacked >= 1 stack      Stack stands with the hand clear
+
+never:
+  # nothing listed. For example:   drop    (dropping the thing and picking it up again then counts as failed)
+
+survive:
+  # nothing listed. For example:   shift: -60 to 60 mm
+  seeds: 1   # attempts. The seed only changes a run where chance comes in: camera errors, a model that samples
+
+cases:
+  # late | Inside filmed ranges: no | Scripts only: no
+  late 1: size=45 mm, height=0 mm, shift=-63.35 mm, knock=11.9559 mm, knock_at=6 s, blur=0 mm, seed=668
+  late 2: size=45 mm, height=0 mm, shift=-80.65 mm, knock=11.9448 mm, knock_at=6 s, blur=0 mm, seed=716
+  late 3: size=45 mm, height=0 mm, shift=78.35 mm, knock=11.9347 mm, knock_at=6 s, blur=0 mm, seed=560
+  late 4: size=45 mm, height=0 mm, shift=-63.15 mm, knock=11.9586 mm, knock_at=6 s, blur=0 mm, seed=561
+  late 5: size=45 mm, height=0 mm, shift=-66.05 mm, knock=11.9417 mm, knock_at=6 s, blur=0 mm, seed=526
+  late 6: size=45 mm, height=0 mm, shift=-1.75 mm, knock=11.9176 mm, knock_at=6 s, blur=0 mm, seed=645
+  late 7: size=45 mm, height=0 mm, shift=-40.45 mm, knock=11.9746 mm, knock_at=6 s, blur=0 mm, seed=742
+  late 8: size=45 mm, height=0 mm, shift=17.05 mm, knock=11.9243 mm, knock_at=6 s, blur=0 mm, seed=540
+  late 9: size=45 mm, height=0 mm, shift=-82.55 mm, knock=11.9088 mm, knock_at=6 s, blur=0 mm, seed=552
+  late 10: size=45 mm, height=0 mm, shift=-75.25 mm, knock=11.951 mm, knock_at=6 s, blur=0 mm, seed=651
+  late 11: size=45 mm, height=0 mm, shift=23.95 mm, knock=11.977 mm, knock_at=6 s, blur=0 mm, seed=665
+  late 12: size=45 mm, height=0 mm, shift=-67.45 mm, knock=11.9819 mm, knock_at=6 s, blur=0 mm, seed=603
+  late 13: size=45 mm, height=0 mm, shift=3.25 mm, knock=11.9908 mm, knock_at=6 s, blur=0 mm, seed=584
+  late 14: size=45 mm, height=0 mm, shift=-12.05 mm, knock=11.9287 mm, knock_at=6 s, blur=0 mm, seed=674
+  late 15: size=45 mm, height=0 mm, shift=-64.35 mm, knock=11.9121 mm, knock_at=6 s, blur=0 mm, seed=632
+  late 16: size=45 mm, height=0 mm, shift=4.95 mm, knock=11.9622 mm, knock_at=6 s, blur=0 mm, seed=667
+  late 17: size=45 mm, height=0 mm, shift=-41.15 mm, knock=11.9649 mm, knock_at=6 s, blur=0 mm, seed=723
+  late 18: size=45 mm, height=0 mm, shift=-64.05 mm, knock=11.9017 mm, knock_at=6 s, blur=0 mm, seed=692
+  late 19: size=45 mm, height=0 mm, shift=56.75 mm, knock=11.9949 mm, knock_at=6 s, blur=0 mm, seed=641
+  late 20: size=45 mm, height=0 mm, shift=14.75 mm, knock=11.9711 mm, knock_at=6 s, blur=0 mm, seed=566
+  late 21: size=45 mm, height=0 mm, shift=64.75 mm, knock=11.9879 mm, knock_at=6 s, blur=0 mm, seed=509
+  late 22: size=45 mm, height=0 mm, shift=-19.95 mm, knock=11.94 mm, knock_at=6 s, blur=0 mm, seed=707
+  late 23: size=45 mm, height=0 mm, shift=-33.65 mm, knock=11.9239 mm, knock_at=6 s, blur=0 mm, seed=570
+  late 24: size=45 mm, height=0 mm, shift=-67.85 mm, knock=11.9043 mm, knock_at=6 s, blur=0 mm, seed=504
+  late 25: size=45 mm, height=0 mm, shift=-16.15 mm, knock=11.9993 mm, knock_at=6 s, blur=0 mm, seed=601
+  # bias | Inside filmed ranges: no | Scripts only: yes
+  bias 26: size=45 mm, height=0 mm, shift=38.15 mm, knock=0 mm, knock_at=0.6 s, blur=12.547 mm, seed=602
+  bias 27: size=45 mm, height=0 mm, shift=42.65 mm, knock=0 mm, knock_at=0.6 s, blur=24.5978 mm, seed=680
+  bias 28: size=45 mm, height=0 mm, shift=67.35 mm, knock=0 mm, knock_at=0.6 s, blur=22.2848 mm, seed=672
+  bias 29: size=45 mm, height=0 mm, shift=-60.85 mm, knock=0 mm, knock_at=0.6 s, blur=6.1073 mm, seed=631
+  bias 30: size=45 mm, height=0 mm, shift=-63.05 mm, knock=0 mm, knock_at=0.6 s, blur=14.5608 mm, seed=533
+  bias 31: size=45 mm, height=0 mm, shift=30.65 mm, knock=0 mm, knock_at=0.6 s, blur=11.5367 mm, seed=572
+  bias 32: size=45 mm, height=0 mm, shift=60.15 mm, knock=0 mm, knock_at=0.6 s, blur=28.1795 mm, seed=642
+  bias 33: size=45 mm, height=0 mm, shift=51.25 mm, knock=0 mm, knock_at=0.6 s, blur=15.8437 mm, seed=577
+  bias 34: size=45 mm, height=0 mm, shift=91.95 mm, knock=0 mm, knock_at=0.6 s, blur=9.7828 mm, seed=749
+  bias 35: size=45 mm, height=0 mm, shift=-14.05 mm, knock=0 mm, knock_at=0.6 s, blur=18.406 mm, seed=636
+  bias 36: size=45 mm, height=0 mm, shift=-85.05 mm, knock=0 mm, knock_at=0.6 s, blur=27.2473 mm, seed=578
+  bias 37: size=45 mm, height=0 mm, shift=-5.65 mm, knock=0 mm, knock_at=0.6 s, blur=7.4001 mm, seed=614
+  bias 38: size=45 mm, height=0 mm, shift=-61.95 mm, knock=0 mm, knock_at=0.6 s, blur=8.7306 mm, seed=594
+  bias 39: size=45 mm, height=0 mm, shift=-38.15 mm, knock=0 mm, knock_at=0.6 s, blur=25.7538 mm, seed=696
+  bias 40: size=45 mm, height=0 mm, shift=75.35 mm, knock=0 mm, knock_at=0.6 s, blur=16.8478 mm, seed=629
+  bias 41: size=45 mm, height=0 mm, shift=-3.15 mm, knock=0 mm, knock_at=0.6 s, blur=14.7616 mm, seed=646
+  bias 42: size=45 mm, height=0 mm, shift=32.25 mm, knock=0 mm, knock_at=0.6 s, blur=27.0158 mm, seed=710
+  bias 43: size=45 mm, height=0 mm, shift=5.45 mm, knock=0 mm, knock_at=0.6 s, blur=19.1372 mm, seed=730
+  bias 44: size=45 mm, height=0 mm, shift=92.95 mm, knock=0 mm, knock_at=0.6 s, blur=20.8573 mm, seed=736
+  bias 45: size=45 mm, height=0 mm, shift=-4.45 mm, knock=0 mm, knock_at=0.6 s, blur=23.6299 mm, seed=597
+  bias 46: size=45 mm, height=0 mm, shift=-27.65 mm, knock=0 mm, knock_at=0.6 s, blur=29.6556 mm, seed=530
+  bias 47: size=45 mm, height=0 mm, shift=-38.35 mm, knock=0 mm, knock_at=0.6 s, blur=20.3704 mm, seed=617
+  bias 48: size=45 mm, height=0 mm, shift=1.05 mm, knock=0 mm, knock_at=0.6 s, blur=22.7931 mm, seed=605
+  bias 49: size=45 mm, height=0 mm, shift=-57.25 mm, knock=0 mm, knock_at=0.6 s, blur=13.4678 mm, seed=611
+  bias 50: size=45 mm, height=0 mm, shift=-61.55 mm, knock=0 mm, knock_at=0.6 s, blur=9.9161 mm, seed=522
+  # wide | Inside filmed ranges: no | Scripts only: yes
+  wide 51: size=79.4864 mm, height=0 mm, shift=-75.55 mm, knock=0 mm, knock_at=0.6 s, blur=5 mm, seed=679
+  wide 52: size=73.9008 mm, height=0 mm, shift=-52.95 mm, knock=0 mm, knock_at=0.6 s, blur=5 mm, seed=536
+  wide 53: size=71.8345 mm, height=0 mm, shift=62.55 mm, knock=0 mm, knock_at=0.6 s, blur=5 mm, seed=521
+  wide 54: size=74.6143 mm, height=0 mm, shift=27.45 mm, knock=0 mm, knock_at=0.6 s, blur=5 mm, seed=682
+  wide 55: size=70.8826 mm, height=0 mm, shift=-6.55 mm, knock=0 mm, knock_at=0.6 s, blur=5 mm, seed=653
+  wide 56: size=67.0003 mm, height=0 mm, shift=-97.85 mm, knock=0 mm, knock_at=0.6 s, blur=5 mm, seed=516
+  wide 57: size=75.3685 mm, height=0 mm, shift=-11.85 mm, knock=0 mm, knock_at=0.6 s, blur=5 mm, seed=732
+  wide 58: size=65.8172 mm, height=0 mm, shift=23.45 mm, knock=0 mm, knock_at=0.6 s, blur=5 mm, seed=514
+  wide 59: size=72.5994 mm, height=0 mm, shift=6.85 mm, knock=0 mm, knock_at=0.6 s, blur=5 mm, seed=625
+  wide 60: size=68.6834 mm, height=0 mm, shift=-49.05 mm, knock=0 mm, knock_at=0.6 s, blur=5 mm, seed=517
+  wide 61: size=77.8006 mm, height=0 mm, shift=-90.75 mm, knock=0 mm, knock_at=0.6 s, blur=5 mm, seed=535
+  wide 62: size=76.5425 mm, height=0 mm, shift=12.15 mm, knock=0 mm, knock_at=0.6 s, blur=5 mm, seed=687
+  wide 63: size=76.8538 mm, height=0 mm, shift=-62.55 mm, knock=0 mm, knock_at=0.6 s, blur=5 mm, seed=500
+  wide 64: size=65.4883 mm, height=0 mm, shift=33.95 mm, knock=0 mm, knock_at=0.6 s, blur=5 mm, seed=655
+  wide 65: size=66.4035 mm, height=0 mm, shift=-24.35 mm, knock=0 mm, knock_at=0.6 s, blur=5 mm, seed=709
+  wide 66: size=78.3742 mm, height=0 mm, shift=84.55 mm, knock=0 mm, knock_at=0.6 s, blur=5 mm, seed=715
+  wide 67: size=70.1234 mm, height=0 mm, shift=-35.05 mm, knock=0 mm, knock_at=0.6 s, blur=5 mm, seed=582
+  wide 68: size=75.6001 mm, height=0 mm, shift=-15.45 mm, knock=0 mm, knock_at=0.6 s, blur=5 mm, seed=712
+  wide 69: size=69.1196 mm, height=0 mm, shift=83.95 mm, knock=0 mm, knock_at=0.6 s, blur=5 mm, seed=508
+  wide 70: size=72.1379 mm, height=0 mm, shift=-10.85 mm, knock=0 mm, knock_at=0.6 s, blur=5 mm, seed=703
+  wide 71: size=73.1799 mm, height=0 mm, shift=46.35 mm, knock=0 mm, knock_at=0.6 s, blur=5 mm, seed=699
+  wide 72: size=68.219 mm, height=0 mm, shift=-23.15 mm, knock=0 mm, knock_at=0.6 s, blur=5 mm, seed=654
+  wide 73: size=70.5099 mm, height=0 mm, shift=-31.05 mm, knock=0 mm, knock_at=0.6 s, blur=5 mm, seed=618
+  wide 74: size=67.3254 mm, height=0 mm, shift=-44.75 mm, knock=0 mm, knock_at=0.6 s, blur=5 mm, seed=721
+  wide 75: size=77.4715 mm, height=0 mm, shift=52.85 mm, knock=0 mm, knock_at=0.6 s, blur=5 mm, seed=562
+  # tall | Inside filmed ranges: no | Scripts only: no
+  tall 76: size=35 mm, height=87.2286 mm, shift=-6.65 mm, knock=0 mm, knock_at=0.6 s, blur=0 mm, seed=729
+  tall 77: size=35 mm, height=84.0105 mm, shift=-8.15 mm, knock=0 mm, knock_at=0.6 s, blur=0 mm, seed=726
+  tall 78: size=35 mm, height=91.2483 mm, shift=-3.45 mm, knock=0 mm, knock_at=0.6 s, blur=0 mm, seed=593
+  tall 79: size=35 mm, height=86.5129 mm, shift=-78.75 mm, knock=0 mm, knock_at=0.6 s, blur=0 mm, seed=695
+  tall 80: size=35 mm, height=88.0403 mm, shift=-67.75 mm, knock=0 mm, knock_at=0.6 s, blur=0 mm, seed=567
+  tall 81: size=35 mm, height=83.1447 mm, shift=41.55 mm, knock=0 mm, knock_at=0.6 s, blur=0 mm, seed=633
+  tall 82: size=35 mm, height=81.518 mm, shift=81.05 mm, knock=0 mm, knock_at=0.6 s, blur=0 mm, seed=637
+  tall 83: size=35 mm, height=88.9864 mm, shift=32.95 mm, knock=0 mm, knock_at=0.6 s, blur=0 mm, seed=686
+  tall 84: size=35 mm, height=80.2209 mm, shift=93.15 mm, knock=0 mm, knock_at=0.6 s, blur=0 mm, seed=592
+  tall 85: size=35 mm, height=94.1627 mm, shift=-85.65 mm, knock=0 mm, knock_at=0.6 s, blur=0 mm, seed=717
+  tall 86: size=35 mm, height=91.5528 mm, shift=-66.85 mm, knock=0 mm, knock_at=0.6 s, blur=0 mm, seed=628
+  tall 87: size=35 mm, height=93.3712 mm, shift=51.85 mm, knock=0 mm, knock_at=0.6 s, blur=0 mm, seed=706
+  tall 88: size=35 mm, height=92.6291 mm, shift=48.55 mm, knock=0 mm, knock_at=0.6 s, blur=0 mm, seed=520
+  tall 89: size=35 mm, height=90.739 mm, shift=-45.45 mm, knock=0 mm, knock_at=0.6 s, blur=0 mm, seed=735
+  tall 90: size=35 mm, height=86.6881 mm, shift=84.95 mm, knock=0 mm, knock_at=0.6 s, blur=0 mm, seed=718
+  tall 91: size=35 mm, height=94.5281 mm, shift=-74.45 mm, knock=0 mm, knock_at=0.6 s, blur=0 mm, seed=606
+  tall 92: size=35 mm, height=82.5187 mm, shift=68.95 mm, knock=0 mm, knock_at=0.6 s, blur=0 mm, seed=701
+  tall 93: size=35 mm, height=85.516 mm, shift=53.05 mm, knock=0 mm, knock_at=0.6 s, blur=0 mm, seed=743
+  tall 94: size=35 mm, height=84.41 mm, shift=8.85 mm, knock=0 mm, knock_at=0.6 s, blur=0 mm, seed=648
+  tall 95: size=35 mm, height=89.9899 mm, shift=-9.45 mm, knock=0 mm, knock_at=0.6 s, blur=0 mm, seed=740
+  tall 96: size=35 mm, height=82.1638 mm, shift=59.25 mm, knock=0 mm, knock_at=0.6 s, blur=0 mm, seed=546
+  tall 97: size=35 mm, height=85.3219 mm, shift=-58.75 mm, knock=0 mm, knock_at=0.6 s, blur=0 mm, seed=604
+  tall 98: size=35 mm, height=80.8833 mm, shift=-46.75 mm, knock=0 mm, knock_at=0.6 s, blur=0 mm, seed=503
+  tall 99: size=35 mm, height=89.4948 mm, shift=21.95 mm, knock=0 mm, knock_at=0.6 s, blur=0 mm, seed=650
+  tall 100: size=35 mm, height=92.5348 mm, shift=74.95 mm, knock=0 mm, knock_at=0.6 s, blur=0 mm, seed=598

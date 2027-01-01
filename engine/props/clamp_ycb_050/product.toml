@@ -1,0 +1,86 @@
+# Origin in the middle of the hinge pin. X points to the jaws, Z along the pin. SI units.
+# Each inertia is about its own centre in product axes, xx yy zz xy xz yz.
+thing = "scan of a real spring clamp from the YCB set"
+maker = "Maker unknown"
+product = "YCB 050 spring clamp"
+part_number = ""
+page = "https://www.ycbbenchmarks.com/object-models/"
+mass_g = 59
+built = "a scan of the real object"
+source = "YCB Object and Model Set, 050_medium_clamp, google_16k. Weight from Calli et al., IJRR 36(3), 2017, Table 1."
+source_url = "https://www.eng.yale.edu/grablab/pubs/calli_ijrr2017.pdf"
+scan_url = "http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/google/050_medium_clamp_google_16k.tgz"
+licence_url = "http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/"
+date = "2027-01-01"
+licence = "CC BY 4.0"
+credit = "YCB Object and Model Set, 050_medium_clamp, Calli et al. (2015, 2017), https://www.ycbbenchmarks.com/object-models/ · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · Cut in two at the hinge, reoriented, simplified and recoloured for simulation."
+may_be_shared = true
+
+[basis]
+here = ["The scan shows the clamp closed and in one piece. We cut it in two at its hinge pin, and the pin and the spring are ours.", "Nobody has measured how strong its spring is, so the 20 N are an estimate. BESSEY gives 20 N for its plastic clamp XC1 and 40 N for the XC2."]
+measured = ["The YCB team weighed the clamp at 59 g."]
+maker = []
+standard = []
+derived = [
+  "The scan spans 88.9 by 76.8 by 26.1 mm.",
+  "The pin's two ends show on both flat sides, in the same place to within 0.5 mm. The two halves mirror each other to 0.4 mm on average.",
+  "The 59 g is spread evenly over the surface, as for a hollow plastic part. The steel spring inside is heavier and sits at the pin, so the real balance is a little nearer to it.",
+]
+guess = ["how strong the spring is", "how the weight is spread", "how much grip the plastic has", "the shine", "that the jaws' pads don't swivel"]
+note = "YCB names no maker and no part number, so there is no number to give. The board and its foot are Jig fixtures."
+
+[use]
+# Seen from the pin, in metres.
+handle = [-0.032, 0.0385]      # where the handles are widest: x, and half their width when closed
+jaw = 0.045                    # from the pin to the tips of the jaws
+half_height = 0.013            # of the pin's heads, on which it lies
+handle_half_height = 0.0083
+
+[whole]
+com = [0.000557354, 0.000480985, -0.000140014]
+inertia = [2.26001e-05, 2.93975e-05, 4.742e-05, -1.33018e-07, 1.77786e-07, -1.60963e-07]
+
+[[part]]
+name = "near"
+mass = 0.023979603490255866
+com = [-0.00351226, -0.017566953, -0.000212487]
+inertia = [3.04015e-06, 1.0113e-05, 1.17342e-05, -3.66848e-06, 1.57278e-08, -9.6574e-09]
+colour = [0.13, 0.14, 0.15]
+shine = 0.35
+touch = ["near_handle", "near_middle", "near_arm"]
+
+[[part]]
+name = "far"
+mass = 0.025422719467321234
+com = [-0.002827654, 0.017672586, -7.0114e-05]
+inertia = [3.12484e-06, 1.05415e-05, 1.21377e-05, 3.74712e-06, 1.53763e-07, -8.9068e-08]
+colour = [0.13, 0.14, 0.15]
+shine = 0.35
+touch = ["far_handle", "far_middle", "far_arm"]
+
+[[part]]
+name = "near_jaw"
+mass = 0.002438184881854428
+com = [0.038904682, -0.004472995, -0.000136953]
+inertia = [1.1298e-07, 1.26729e-07, 4.98704e-08, -1.35027e-08, 2.24868e-11, -2.39923e-10]
+colour = [0.86, 0.22, 0.11]
+shine = 0.3
+touch = ["near_pad"]
+
+[[part]]
+name = "far_jaw"
+mass = 0.002362249942162856
+com = [0.039009484, 0.004836503, -0.000288977]
+inertia = [1.18109e-07, 1.25129e-07, 4.78444e-08, 1.46245e-08, -8.558e-10, -1.05688e-09]
+colour = [0.86, 0.22, 0.11]
+shine = 0.3
+touch = ["far_pad"]
+
+[[part]]
+name = "pin"
+mass = 0.004797242218405607
+com = [0.000414029, -3.7004e-05, -7.6383e-05]
+inertia = [7.73214e-07, 7.24133e-07, 2.53262e-07, 1.83151e-09, -3.10323e-09, -7.53206e-10]
+colour = [0.10, 0.10, 0.11]
+shine = 0.4
+touch = ["pin"]

@@ -1,0 +1,206 @@
+<!doctype html>
+<!-- From OWN-BRAIN.md (4c428b69846c454ae7e03243da5d639597277c2aa8fad86e050a965bf3a2c4ac). Run python -m engine.guide_pages. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your own brain · Jig</title>
+<meta name="color-scheme" content="light dark">
+<script>try { const l = localStorage.getItem("jig-look"); if (l) document.documentElement.dataset.look = l; } catch {}</script>
+<link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="guide.css">
+<header><a class="home" href="./" aria-label="Jig"><svg class="mark" aria-hidden="true"><use href="logo/word.svg#word"/></svg></a><nav><a href="./#/new">New job</a><a href="add-your-own.html">Add your own</a></nav></header>
+<main>
+<h1>Your own brain</h1>
+<h2>What Jig sends</h2>
+<p>Jig asks your program where to move the hand <strong>10 times per simulated second</strong>. It sends an HTTP POST with <code>Content-Type: application/json</code> and waits for your reply. Here’s the first request from a Franka Panda run.</p>
+<pre><code class="language-json">{
+  &quot;t&quot;: 0.0,
+  &quot;hand&quot;: [0.4200142321917853, -1.5147214416642811e-05, 0.2800152727781551],
+  &quot;seen&quot;: {
+    &quot;block&quot;: [0.48, -0.12, 0.02],
+    &quot;tray&quot;: [0.48, 0.2, 0.004]
+  },
+  &quot;grip&quot;: 1.0,
+  &quot;yaw&quot;: 7.497761014718662e-06,
+  &quot;joints&quot;: [
+    -0.22708701943398427, -0.3333767799506401, 0.2233451327076781,
+    -2.549960448540993, 0.09128423110452158, 2.222264144984901,
+    0.7142767189953665
+  ],
+  &quot;joint_names&quot;: [
+    &quot;r_joint1&quot;, &quot;r_joint2&quot;, &quot;r_joint3&quot;, &quot;r_joint4&quot;,
+    &quot;r_joint5&quot;, &quot;r_joint6&quot;, &quot;r_joint7&quot;
+  ],
+  &quot;fingers&quot;: 0.0,
+  &quot;touch&quot;: 0,
+  &quot;body&quot;: &quot;panda&quot;,
+  &quot;task&quot;: &quot;tray&quot;,
+  &quot;job&quot;: {
+    &quot;name&quot;: &quot;Put the block in the tray&quot;,
+    &quot;about&quot;: &quot;Pick up the block, carry it over and let go of it inside the tray.&quot;
+  }
+}
+</code></pre>
+<p>Positions are <strong>[x, y, z] in metres</strong>. On the Panda, the origin is the robot’s base. Positive x points forward, y left and z up. The tabletop is at z = 0.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it tells you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>t</code></td>
+<td>Simulated seconds since the start, rounded to the nearest millisecond.</td>
+</tr>
+<tr>
+<td><code>hand</code></td>
+<td>Position of the point between the fingers.</td>
+</tr>
+<tr>
+<td><code>seen</code></td>
+<td>Position of each object by name. Here you get the centre of the block and the centre of the tray floor. Camera error and shake affect x and y.</td>
+</tr>
+<tr>
+<td><code>grip</code></td>
+<td>How far the gripper has closed, on a scale from 0 (open) to 1 (shut).</td>
+</tr>
+<tr>
+<td><code>yaw</code></td>
+<td>Hand rotation about the vertical axis in radians, from −π up to but excluding π.</td>
+</tr>
+<tr>
+<td><code>joints</code>, <code>joint_names</code></td>
+<td>Joint angles in radians from base to wrist. Each name matches the angle at the same place in the list.</td>
+</tr>
+<tr>
+<td><code>fingers</code></td>
+<td>Gripper drive position in the model’s own units. On the Panda it’s the average distance each finger has opened in metres.</td>
+</tr>
+<tr>
+<td><code>touch</code></td>
+<td>Number of contact points between the robot and job objects. The table doesn’t count.</td>
+</tr>
+<tr>
+<td><code>body</code>, <code>task</code></td>
+<td>Short names for the robot and job.</td>
+</tr>
+<tr>
+<td><code>job.name</code>, <code>job.about</code></td>
+<td>Job title and instructions in words.</td>
+</tr>
+<tr>
+<td><code>png</code></td>
+<td>Only present if you enter <code>top</code>, <code>front</code> or <code>both</code> in <strong>Optional photos</strong>. Each view (<code>png.top</code> or <code>png.front</code>) is a 320 × 240 colour PNG encoded as a string starting with <code>data:image/png;base64,</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>On a robot with two hands, <code>hand</code> starts with the first hand and follows the last one you commanded. Joint angles, yaw and gripper readings stay with the first arm.</p>
+<h2>What to send back</h2>
+<p>This first reply asks the hand to open and move 20 cm above the table, directly over the block.</p>
+<pre><code class="language-json">{&quot;pos&quot;: [0.48, -0.12, 0.2], &quot;grip&quot;: 0, &quot;done&quot;: false}
+</code></pre>
+<p>Return <strong>HTTP 200</strong> with one JSON object of at most <strong>4096 bytes</strong>. Only <code>pos</code> is required. Jig uses your command for five steps, then asks again. Omitted fields take their defaults each time.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Default</th>
+<th>What to send</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pos</code></td>
+<td>Required</td>
+<td>Target [x, y, z] in metres from the same origin. Each number can be −100 to 100. Keep the target within reach.</td>
+</tr>
+<tr>
+<td><code>yaw</code></td>
+<td>0</td>
+<td>Target turn around the vertical axis, −100 to 100 radians.</td>
+</tr>
+<tr>
+<td><code>grip</code></td>
+<td>0</td>
+<td>How far to close, from 0 (open) to 1 (shut).</td>
+</tr>
+<tr>
+<td><code>speed</code></td>
+<td>0.35</td>
+<td>Maximum speed of the target, 0 to 100 m/s. At 0 the target stays put.</td>
+</tr>
+<tr>
+<td><code>tilt</code></td>
+<td>0</td>
+<td>Lean from straight down. HTTP accepts only 0 radians.</td>
+</tr>
+<tr>
+<td><code>hand</code></td>
+<td>0</td>
+<td>Integer 0 for the first hand or 1 for the second. The Panda has only hand 0.</td>
+</tr>
+<tr>
+<td><code>done</code></td>
+<td><code>false</code></td>
+<td>Use <code>false</code> to continue or <code>true</code> on the last move. Jig stops asking and keeps that command while the scene settles.</td>
+</tr>
+<tr>
+<td><code>notes</code></td>
+<td><code>[]</code></td>
+<td>Up to 12 <code>[title, text]</code> pairs. Both values must be strings. The text can’t start with <code>data:image/</code>. Jig shows the last nonempty list with the result.</td>
+</tr>
+</tbody>
+</table>
+<p>Jig rejects extra fields. Send finite numbers without quotes. Both ends of each range count. Without a finish signal, Jig runs for up to 40 simulated seconds.</p>
+<h2>Try it with the Panda</h2>
+<p>Save this as <code>brain.py</code> on the computer running Jig, which may be different from the one running your browser. It needs only Python 3 and its standard library.</p>
+<pre><code class="language-python">import json
+import sys
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
+def act(now):
+    t = now[&quot;t&quot;]
+    x, y, _ = now[&quot;seen&quot;][&quot;block&quot; if t &lt; 3 else &quot;tray&quot;]
+    z = 0.20
+    if 1 &lt;= t &lt; 2.4:
+        z = 0.022  # Lower the fingers around the block.
+    if 4.5 &lt;= t &lt; 5.7:
+        z = 0.05   # Lower the block into the tray.
+    return dict(pos=[x, y, z], grip=int(1.8 &lt;= t &lt; 5.2), done=t &gt;= 6.5)
+
+class Brain(BaseHTTPRequestHandler):
+    def do_POST(self):
+        now = json.loads(self.rfile.read(int(self.headers[&quot;Content-Length&quot;])))
+        self.send_response(200)
+        self.send_header(&quot;Content-Type&quot;, &quot;application/json&quot;)
+        self.end_headers()
+        self.wfile.write(json.dumps(act(now)).encode())
+
+port = int(sys.argv[1]) if len(sys.argv) &gt; 1 else 0
+with HTTPServer((&quot;127.0.0.1&quot;, port), Brain) as server:
+    print(f&quot;http://127.0.0.1:{server.server_port}/act&quot;, flush=True)
+    server.serve_forever()
+</code></pre>
+<ol>
+<li>Run <code>python3 brain.py</code> in the folder where you saved it. Copy the address it prints. Leave the program running.</li>
+<li>In Jig choose <strong>Franka Panda</strong>, <strong>Put the block in the tray</strong>, <strong>MuJoCo</strong> and <strong>Your own brain</strong>. Press <strong>Reset</strong> for the default settings.</li>
+<li>Paste the address into <strong>Brain address</strong>, leave <strong>Optional photos</strong> blank and press <strong>Run</strong>. Each box takes up to 300 characters.</li>
+</ol>
+<p>Watch the Panda pick up the block, lower it into the tray and pull its hand clear. Jig should show <strong>Passed</strong>. To try your own program, replace <code>act</code> and restart the script. Copy the new address into Jig.</p>
+<h2>If the run stops</h2>
+<ul>
+<li><strong>Address</strong> — Use <code>http://host:port/path</code> with a port from 1 to 65535. Leave out logins, queries and fragments.</li>
+<li><strong>Wrong path</strong> — Jig posts to <code>/</code> if you omit the path. Use only letters, digits, dots, underscores, slashes and hyphens. Jig follows no redirects.</li>
+<li><strong>Another computer</strong> — Jig only reaches addresses on its own computer. To let it reach another one, start Jig with the environment variable <code>ENGINE_BRAIN_HOSTS</code>, for example <code>ENGINE_BRAIN_HOSTS=192.168.1.20:8000</code>. Separate several with commas. It takes effect when Jig starts. Both <code>localhost</code> and <code>127.0.0.1</code> mean Jig’s computer.</li>
+<li><strong>Firewall</strong> — Check that the program is listening and the firewall lets Jig reach its port.</li>
+<li><strong>Too slow</strong> — Jig waits up to 2 real seconds per reply and 15 real seconds in total per run, whichever runs out first.</li>
+<li><strong>Invalid JSON</strong> — Return one JSON object, even on the last move. If the reply starts with <code>&lt;</code>, Jig says <code>The reply was not valid JSON at line 1, column 1. Found '&lt;'. Send a JSON object with a pos field.</code></li>
+<li><strong>Out of range</strong> — Check the field Jig names, for example <code>grip was 1.4. It must be a number between 0 and 1.</code></li>
+</ul>
+<p>For developers, <code>engine/README.md</code> explains how to start Jig and load a Python file.</p>
+</main>
+</html>

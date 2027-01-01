@@ -1,0 +1,591 @@
+[
+  {
+    "key": "coffee_can",
+    "name": "Coffee can",
+    "shape": "cylinder",
+    "ycb": "002_master_chef_can",
+    "source": "http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/google/002_master_chef_can_google_16k.tgz",
+    "sha256": {
+      "textured.obj": "2d179b0ae197312e8868a8eb08de11231b79c9aaa0e289799b6b56b2cf4ecd56",
+      "nontextured.stl": "dd5a833d47cb70181df26095cdeb3e0b899659c908f85e4de171d5298113a6d4",
+      "texture_map.png": "32509400a987734820265ee42f376d1bbdf5385bfd8fd172060120767035dfc4"
+    },
+    "licence": "CC-BY-4.0",
+    "attribution": "002_master_chef_can (google_16k), YCB Object and Model Set, B. Calli, A. Singh, A. Walsman, S. Srinivasa, P. Abbeel and A. M. Dollar. https://ycb-benchmarks.s3.amazonaws.com/index.html — CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "fields": {
+      "size": {
+        "value": 102,
+        "low": 100,
+        "high": 104,
+        "basis": "published",
+        "source": "YCB 002 Master Chef coffee can, diameter. Calli et al., ICAR 2015, Table I. Allow 2 mm either way in simulation."
+      },
+      "height": {
+        "value": 139,
+        "low": 137,
+        "high": 141,
+        "basis": "published",
+        "source": "YCB 002 Master Chef coffee can, 102 x 139 mm, the height. Standing, which is our choice of how it sits. Calli et al., ICAR 2015, Table I. Allow 2 mm either way in simulation."
+      },
+      "mass": {
+        "value": 414,
+        "low": 404,
+        "high": 424,
+        "basis": "published",
+        "source": "YCB 002 Master Chef coffee can, including contents. Calli et al., IJRR 2017, Table 1. Allow 10 g either way in simulation."
+      },
+      "grip": {
+        "value": 0.45,
+        "low": 0.3,
+        "high": 0.8,
+        "basis": "guessed",
+        "source": "Our guess. Assumes a paper label covers the can where the fingers close."
+      }
+    },
+    "notes": "Coffee grounds can settle and shift inside the can."
+  },
+  {
+    "key": "cracker_box",
+    "name": "Cracker box",
+    "shape": "box",
+    "ycb": "003_cracker_box",
+    "source": "http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/google/003_cracker_box_google_16k.tgz",
+    "sha256": {
+      "textured.obj": "387d3c0e36330051e7e24a5c2859bd5651a739b1b1bad1f536d56227ed2d002a",
+      "nontextured.stl": "f444854086ce333fa75ddafe378abb51c20572df9818a94aabbc99b461d9d5a0",
+      "texture_map.png": "da2226ae7ad287df691ccbfb4643bceeb3b29331a11c746cce7cac6a2177ada2"
+    },
+    "licence": "CC-BY-4.0",
+    "attribution": "003_cracker_box (google_16k), YCB Object and Model Set, B. Calli, A. Singh, A. Walsman, S. Srinivasa, P. Abbeel and A. M. Dollar. https://ycb-benchmarks.s3.amazonaws.com/index.html — CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "fields": {
+      "size": {
+        "value": 60,
+        "low": 58,
+        "high": 62,
+        "basis": "published",
+        "source": "YCB 003 Cheez-It cracker box, short side. Calli et al., ICAR 2015, Table I. Allow 2 mm either way in simulation."
+      },
+      "depth": {
+        "value": 158,
+        "low": 156,
+        "high": 160,
+        "basis": "published",
+        "source": "YCB 003 Cheez-It cracker box, 60 x 158 x 210 mm, the middle side. Calli et al., ICAR 2015, Table I. Allow 2 mm either way in simulation."
+      },
+      "height": {
+        "value": 210,
+        "low": 208,
+        "high": 212,
+        "basis": "published",
+        "source": "YCB 003 Cheez-It cracker box, 60 x 158 x 210 mm, the long side, standing, which is our choice of how it sits. Calli et al., ICAR 2015, Table I. Allow 2 mm either way in simulation."
+      },
+      "mass": {
+        "value": 411,
+        "low": 401,
+        "high": 421,
+        "basis": "published",
+        "source": "YCB 003 Cheez-It cracker box, including contents. Calli et al., IJRR 2017, Table 1. Allow 10 g either way in simulation."
+      },
+      "grip": {
+        "value": 0.45,
+        "low": 0.3,
+        "high": 0.8,
+        "basis": "guessed",
+        "source": "Our guess for paperboard on rubber pads."
+      }
+    },
+    "notes": "The carton has air space and loose crackers that can move."
+  },
+  {
+    "key": "sugar_box",
+    "name": "Sugar box",
+    "shape": "box",
+    "ycb": "004_sugar_box",
+    "source": "http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/google/004_sugar_box_google_16k.tgz",
+    "sha256": {
+      "textured.obj": "b7333f94bf81703ea5d58b1403544cf5565a8e301f4c52791454c1391bab0be9",
+      "nontextured.stl": "ab38a368a2de500f57b005ed6b2a8e0ef00193c70f1945638e68f46f8a96615c",
+      "texture_map.png": "c91695e7efdf219dbf6310f827a329bd2f1e0b15524fce82ca41f27394ae77d9"
+    },
+    "licence": "CC-BY-4.0",
+    "attribution": "004_sugar_box (google_16k), YCB Object and Model Set, B. Calli, A. Singh, A. Walsman, S. Srinivasa, P. Abbeel and A. M. Dollar. https://ycb-benchmarks.s3.amazonaws.com/index.html — CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "fields": {
+      "size": {
+        "value": 38,
+        "low": 36,
+        "high": 40,
+        "basis": "published",
+        "source": "YCB 004 Domino sugar box, short side. Calli et al., ICAR 2015, Table I. Allow 2 mm either way in simulation."
+      },
+      "depth": {
+        "value": 89,
+        "low": 87,
+        "high": 91,
+        "basis": "published",
+        "source": "YCB 004 Domino sugar box, 38 x 89 x 175 mm, the middle side. Calli et al., ICAR 2015, Table I. Allow 2 mm either way in simulation."
+      },
+      "height": {
+        "value": 175,
+        "low": 173,
+        "high": 177,
+        "basis": "published",
+        "source": "YCB 004 Domino sugar box, 38 x 89 x 175 mm, the long side, standing, which is our choice of how it sits. Calli et al., ICAR 2015, Table I. Allow 2 mm either way in simulation."
+      },
+      "mass": {
+        "value": 514,
+        "low": 504,
+        "high": 524,
+        "basis": "published",
+        "source": "YCB 004 Domino sugar box, including contents. Calli et al., IJRR 2017, Table 1. Allow 10 g either way in simulation."
+      },
+      "grip": {
+        "value": 0.45,
+        "low": 0.3,
+        "high": 0.8,
+        "basis": "guessed",
+        "source": "Our guess for paperboard on rubber pads."
+      }
+    },
+    "notes": "Granulated sugar can settle and slide as the box tips."
+  },
+  {
+    "key": "tomato_soup_can",
+    "name": "Tomato soup can",
+    "shape": "cylinder",
+    "ycb": "005_tomato_soup_can",
+    "source": "http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/google/005_tomato_soup_can_google_16k.tgz",
+    "sha256": {
+      "textured.obj": "0da7d8ca01caefa1e85d1aad5eb198aa2298eca5c2a903dfb4c9d2fb0814c39d",
+      "nontextured.stl": "20a064af917028f8875a08a10000eeec057c08f6334531af24ab9988aece6249",
+      "texture_map.png": "221306ee224fa52e7d768999179c2442354ed8afd0475b89b463261dc6fc7990"
+    },
+    "licence": "CC-BY-4.0",
+    "attribution": "005_tomato_soup_can (google_16k), YCB Object and Model Set, B. Calli, A. Singh, A. Walsman, S. Srinivasa, P. Abbeel and A. M. Dollar. https://ycb-benchmarks.s3.amazonaws.com/index.html — CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "fields": {
+      "size": {
+        "value": 67.4,
+        "low": 65.4,
+        "high": 69.4,
+        "basis": "measured",
+        "source": "YCB 005 google_16k textured.obj, short side of the minimum-area footprint used as diameter. Allow 2 mm either way in simulation."
+      },
+      "height": {
+        "value": 101.9,
+        "low": 99.9,
+        "high": 103.9,
+        "basis": "measured",
+        "source": "YCB 005 google_16k textured.obj, bottom to top. Allow 2 mm either way in simulation."
+      },
+      "mass": {
+        "value": 349,
+        "low": 339,
+        "high": 359,
+        "basis": "published",
+        "source": "YCB 005 tomato soup can. Calli et al., IJRR 2017, Table 1, p. 263. Allow 10 g either way in simulation."
+      },
+      "grip": {
+        "value": 0.45,
+        "low": 0.3,
+        "high": 0.8,
+        "basis": "guessed",
+        "source": "Our guess. Assumes a paper label covers the can where the fingers close."
+      }
+    },
+    "notes": "The metal shell encloses soup that can move if there is headspace."
+  },
+  {
+    "key": "mustard_bottle",
+    "name": "Mustard bottle",
+    "shape": "box",
+    "ycb": "006_mustard_bottle",
+    "source": "http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/google/006_mustard_bottle_google_16k.tgz",
+    "sha256": {
+      "textured.obj": "aa81d47a5c37431c7c0b602e78982091af97219bff03ad5a63dc0f7e94153b19",
+      "nontextured.stl": "a4a0742635cf53dd55c19a4808dca2e121493bf37209d522c3a674812a7ca58e",
+      "texture_map.png": "1e0114f5ce3c98fbf7e14f7bd8c46a995b992d0a92b7370cb5fbd046e0e2c63d"
+    },
+    "licence": "CC-BY-4.0",
+    "attribution": "006_mustard_bottle (google_16k), YCB Object and Model Set, B. Calli, A. Singh, A. Walsman, S. Srinivasa, P. Abbeel and A. M. Dollar. https://ycb-benchmarks.s3.amazonaws.com/index.html — CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "fields": {
+      "size": {
+        "value": 58.2,
+        "low": 56.2,
+        "high": 60.2,
+        "basis": "measured",
+        "source": "YCB 006 google_16k textured.obj, short side of the minimum-area footprint. Allow 2 mm either way in simulation."
+      },
+      "depth": {
+        "value": 95.9,
+        "low": 93.9,
+        "high": 97.9,
+        "basis": "measured",
+        "source": "YCB 006 google_16k textured.obj, long side of the minimum-area footprint. Allow 2 mm either way in simulation."
+      },
+      "height": {
+        "value": 191.3,
+        "low": 189.3,
+        "high": 193.3,
+        "basis": "measured",
+        "source": "YCB 006 google_16k textured.obj, bottom to top. Allow 2 mm either way in simulation."
+      },
+      "mass": {
+        "value": 603,
+        "low": 593,
+        "high": 613,
+        "basis": "published",
+        "source": "YCB 006 mustard bottle. Calli et al., IJRR 2017, Table 1, p. 263. Allow 10 g either way in simulation."
+      },
+      "grip": {
+        "value": 0.55,
+        "low": 0.3,
+        "high": 0.9,
+        "basis": "guessed",
+        "source": "Our guess for dry rubber pads on moulded plastic."
+      }
+    },
+    "notes": "The plastic bottle can flex and thick mustard can shift slowly. Fill level is unknown."
+  },
+  {
+    "key": "tuna_fish_can",
+    "name": "Tuna fish can",
+    "shape": "cylinder",
+    "ycb": "007_tuna_fish_can",
+    "source": "http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/google/007_tuna_fish_can_google_16k.tgz",
+    "sha256": {
+      "textured.obj": "b1c1e69b902d29b7b5a9c056fdd7f6daee6e1b9a116bcadbdb98c92999571076",
+      "nontextured.stl": "65de0676f2c9492aacb76c093632c51686fe5881310e34af6e5d567e4f35c822",
+      "texture_map.png": "47cf7c530087b86b6e7822e48234ef34af98b5c6bad4cff2a5a7055340d3c6dc"
+    },
+    "licence": "CC-BY-4.0",
+    "attribution": "007_tuna_fish_can (google_16k), YCB Object and Model Set, B. Calli, A. Singh, A. Walsman, S. Srinivasa, P. Abbeel and A. M. Dollar. https://ycb-benchmarks.s3.amazonaws.com/index.html — CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "fields": {
+      "size": {
+        "value": 85.3,
+        "low": 83.3,
+        "high": 87.3,
+        "basis": "measured",
+        "source": "YCB 007 google_16k textured.obj, short side of the minimum-area footprint used as diameter. Allow 2 mm either way in simulation."
+      },
+      "height": {
+        "value": 33.5,
+        "low": 31.5,
+        "high": 35.5,
+        "basis": "measured",
+        "source": "YCB 007 google_16k textured.obj, bottom to top. Allow 2 mm either way in simulation."
+      },
+      "mass": {
+        "value": 171,
+        "low": 161,
+        "high": 181,
+        "basis": "published",
+        "source": "YCB 007 tuna fish can. Calli et al., IJRR 2017, Table 1, p. 263. Allow 10 g either way in simulation."
+      },
+      "grip": {
+        "value": 0.45,
+        "low": 0.3,
+        "high": 0.8,
+        "basis": "guessed",
+        "source": "Our guess. Assumes a paper label covers the can where the fingers close."
+      }
+    },
+    "notes": "The thin tin holds packed fish and possibly free liquid."
+  },
+  {
+    "key": "potted_meat_can",
+    "name": "Potted meat can",
+    "shape": "box",
+    "ycb": "010_potted_meat_can",
+    "source": "http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/google/010_potted_meat_can_google_16k.tgz",
+    "sha256": {
+      "textured.obj": "07c0d2c0dcc12c5e0e7ce7284c438c8077651aeec8ba1938f676aadfddc4f5ff",
+      "nontextured.stl": "c7bfe7c5dc29eb0a9e84134dc684c077c3dbdc9d1cd95fa0addc356692e2714c",
+      "texture_map.png": "f5f3957a6ed349a75b7e257dab544188bad4fcb85ecfe09d12cb16e2ec628337"
+    },
+    "licence": "CC-BY-4.0",
+    "attribution": "010_potted_meat_can (google_16k), YCB Object and Model Set, B. Calli, A. Singh, A. Walsman, S. Srinivasa, P. Abbeel and A. M. Dollar. https://ycb-benchmarks.s3.amazonaws.com/index.html — CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "fields": {
+      "size": {
+        "value": 57.3,
+        "low": 55.3,
+        "high": 59.3,
+        "basis": "measured",
+        "source": "YCB 010 google_16k textured.obj, short side of the minimum-area footprint. Allow 2 mm either way in simulation."
+      },
+      "depth": {
+        "value": 101.5,
+        "low": 99.5,
+        "high": 103.5,
+        "basis": "measured",
+        "source": "YCB 010 google_16k textured.obj, long side of the minimum-area footprint. Allow 2 mm either way in simulation."
+      },
+      "height": {
+        "value": 83.5,
+        "low": 81.5,
+        "high": 85.5,
+        "basis": "measured",
+        "source": "YCB 010 google_16k textured.obj, bottom to top. Allow 2 mm either way in simulation."
+      },
+      "mass": {
+        "value": 370,
+        "low": 360,
+        "high": 380,
+        "basis": "published",
+        "source": "YCB 010 potted meat can. Calli et al., IJRR 2017, Table 1, p. 263. Allow 10 g either way in simulation."
+      },
+      "grip": {
+        "value": 0.45,
+        "low": 0.25,
+        "high": 0.75,
+        "basis": "guessed",
+        "source": "Our guess for dry rubber pads on coated tin."
+      }
+    },
+    "notes": "The thin tin holds tightly packed meat that should move little."
+  },
+  {
+    "key": "banana",
+    "name": "Banana",
+    "shape": "box",
+    "ycb": "011_banana",
+    "source": "http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/google/011_banana_google_16k.tgz",
+    "sha256": {
+      "textured.obj": "6f9bc2218bf6ff483e8397c664ddb6c25603a37d9ffb7f4127ea66ee99e61619",
+      "nontextured.stl": "6566c0077e31aaa7f5c915020cefc9393675cd3eabac8ac7c71327507324ae19",
+      "texture_map.png": "a5d70629ee8cff461e25f5c0aa87651746e3c9e405674dc6a20446f824d9d97a"
+    },
+    "licence": "CC-BY-4.0",
+    "attribution": "011_banana (google_16k), YCB Object and Model Set, B. Calli, A. Singh, A. Walsman, S. Srinivasa, P. Abbeel and A. M. Dollar. https://ycb-benchmarks.s3.amazonaws.com/index.html — CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "fields": {
+      "size": {
+        "value": 68.8,
+        "low": 66.8,
+        "high": 70.8,
+        "basis": "measured",
+        "source": "YCB 011 google_16k textured.obj, short side of the minimum-area footprint. Allow 2 mm either way in simulation."
+      },
+      "depth": {
+        "value": 197.6,
+        "low": 195.6,
+        "high": 199.6,
+        "basis": "measured",
+        "source": "YCB 011 google_16k textured.obj, long side of the minimum-area footprint. Allow 2 mm either way in simulation."
+      },
+      "height": {
+        "value": 36.7,
+        "low": 34.7,
+        "high": 38.7,
+        "basis": "measured",
+        "source": "YCB 011 google_16k textured.obj, bottom to top. Allow 2 mm either way in simulation."
+      },
+      "mass": {
+        "value": 66,
+        "low": 56,
+        "high": 76,
+        "basis": "published",
+        "source": "YCB 011 banana. Calli et al., IJRR 2017, Table 1, p. 263. Allow 10 g either way in simulation."
+      },
+      "grip": {
+        "value": 0.55,
+        "low": 0.3,
+        "high": 0.9,
+        "basis": "guessed",
+        "source": "Our guess for dry rubber pads on moulded plastic."
+      }
+    },
+    "notes": "This is a curved plastic replica. The scan cannot show whether it is hollow."
+  },
+  {
+    "key": "pitcher_base",
+    "name": "Pitcher base",
+    "shape": "cylinder",
+    "ycb": "019_pitcher_base",
+    "source": "http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/google/019_pitcher_base_google_16k.tgz",
+    "sha256": {
+      "textured.obj": "0642b636f2e7e80d8f0f8f573754e7347dfaec28f4bfb936fb6531db70873c20",
+      "nontextured.stl": "d188a4150a4bf038922878ed697df40e87300cca6302f53e1d6248336eb9e36c",
+      "texture_map.png": "12759d1be4f0c045e77e67702f337746c9fac0260d6d5c01a1bad5eee448b52b"
+    },
+    "licence": "CC-BY-4.0",
+    "attribution": "019_pitcher_base (google_16k), YCB Object and Model Set, B. Calli, A. Singh, A. Walsman, S. Srinivasa, P. Abbeel and A. M. Dollar. https://ycb-benchmarks.s3.amazonaws.com/index.html — CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "fields": {
+      "size": {
+        "value": 143.9,
+        "low": 141.9,
+        "high": 145.9,
+        "basis": "measured",
+        "source": "YCB 019 google_16k textured.obj, short side of the minimum-area footprint used as diameter. Allow 2 mm either way in simulation."
+      },
+      "height": {
+        "value": 242.4,
+        "low": 240.4,
+        "high": 244.4,
+        "basis": "measured",
+        "source": "YCB 019 google_16k textured.obj, bottom to top. Allow 2 mm either way in simulation."
+      },
+      "mass": {
+        "value": 178,
+        "low": 168,
+        "high": 188,
+        "basis": "published",
+        "source": "YCB 019 pitcher base. Calli et al., IJRR 2017, Table 1, p. 263. Allow 10 g either way in simulation."
+      },
+      "grip": {
+        "value": 0.55,
+        "low": 0.3,
+        "high": 0.9,
+        "basis": "guessed",
+        "source": "Our guess for dry rubber pads on moulded plastic."
+      }
+    },
+    "notes": "The open pitcher is hollow and has a side handle. The lid is a separate object."
+  },
+  {
+    "key": "bleach_cleanser",
+    "name": "Bleach cleanser",
+    "shape": "box",
+    "ycb": "021_bleach_cleanser",
+    "source": "http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/google/021_bleach_cleanser_google_16k.tgz",
+    "sha256": {
+      "textured.obj": "79c290ba3a53067082d3fcfd439c2085869a7fa0d77f5c075817ad4d8310fad0",
+      "nontextured.stl": "bcf3e108a19c20f636dec8580dc32eaed4b6a87ac994ee2112e7fafd5052a78b",
+      "texture_map.png": "c019fd56f1cf4f9de680d427b00e311194923c1477845cb9c118cb7bb020a2db"
+    },
+    "licence": "CC-BY-4.0",
+    "attribution": "021_bleach_cleanser (google_16k), YCB Object and Model Set, B. Calli, A. Singh, A. Walsman, S. Srinivasa, P. Abbeel and A. M. Dollar. https://ycb-benchmarks.s3.amazonaws.com/index.html — CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "fields": {
+      "size": {
+        "value": 67.7,
+        "low": 65.7,
+        "high": 69.7,
+        "basis": "measured",
+        "source": "YCB 021 google_16k textured.obj, short side of the minimum-area footprint. Allow 2 mm either way in simulation."
+      },
+      "depth": {
+        "value": 102.4,
+        "low": 100.4,
+        "high": 104.4,
+        "basis": "measured",
+        "source": "YCB 021 google_16k textured.obj, long side of the minimum-area footprint. Allow 2 mm either way in simulation."
+      },
+      "height": {
+        "value": 250.6,
+        "low": 248.6,
+        "high": 252.6,
+        "basis": "measured",
+        "source": "YCB 021 google_16k textured.obj, bottom to top. Allow 2 mm either way in simulation."
+      },
+      "mass": {
+        "value": 1131,
+        "low": 1121,
+        "high": 1141,
+        "basis": "published",
+        "source": "YCB 021 bleach cleanser. Calli et al., IJRR 2017, Table 1, p. 263. Allow 10 g either way in simulation."
+      },
+      "grip": {
+        "value": 0.55,
+        "low": 0.3,
+        "high": 0.9,
+        "basis": "guessed",
+        "source": "Our guess for dry rubber pads on moulded plastic."
+      }
+    },
+    "notes": "Liquid can move inside the plastic bottle. The scan gives no fill level."
+  },
+  {
+    "key": "mug",
+    "name": "Mug",
+    "shape": "cylinder",
+    "ycb": "025_mug",
+    "source": "http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/google/025_mug_google_16k.tgz",
+    "sha256": {
+      "textured.obj": "2d40b407e9e97402de788bebaa703ff03d682da95318db5ff9bfa1aa083b3a57",
+      "nontextured.stl": "0372292ea626695a7a1cfe9b98ebd1fac89dc2ac8542eeb839d97d7e928a1082",
+      "texture_map.png": "1131a0ee591d59e0a77e55ff9d72aeac07af76a0f9ed09cbd01489498649ef1f"
+    },
+    "licence": "CC-BY-4.0",
+    "attribution": "025_mug (google_16k), YCB Object and Model Set, B. Calli, A. Singh, A. Walsman, S. Srinivasa, P. Abbeel and A. M. Dollar. https://ycb-benchmarks.s3.amazonaws.com/index.html — CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "fields": {
+      "size": {
+        "value": 93.0,
+        "low": 91.0,
+        "high": 95.0,
+        "basis": "measured",
+        "source": "YCB 025 google_16k textured.obj, short side of the minimum-area footprint used as diameter. Allow 2 mm either way in simulation."
+      },
+      "height": {
+        "value": 81.3,
+        "low": 79.3,
+        "high": 83.3,
+        "basis": "measured",
+        "source": "YCB 025 google_16k textured.obj, bottom to top. Allow 2 mm either way in simulation."
+      },
+      "mass": {
+        "value": 118,
+        "low": 108,
+        "high": 128,
+        "basis": "published",
+        "source": "YCB 025 mug. Calli et al., IJRR 2017, Table 1, p. 263. Allow 10 g either way in simulation."
+      },
+      "grip": {
+        "value": 0.45,
+        "low": 0.25,
+        "high": 0.75,
+        "basis": "guessed",
+        "source": "Our guess for dry rubber pads on smooth painted metal."
+      }
+    },
+    "notes": "The mug is hollow, with most of its mass in the walls, base and handle."
+  },
+  {
+    "key": "power_drill",
+    "name": "Power drill",
+    "shape": "box",
+    "ycb": "035_power_drill",
+    "source": "http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/google/035_power_drill_google_16k.tgz",
+    "sha256": {
+      "textured.obj": "35d0cc4e55366c363f1fe9da2339895ee1e513f053e1525126db00538b729732",
+      "nontextured.stl": "a9ed5adcf223a459722568592d74e184ec43285112bee3a17a290d72ef44ea83",
+      "texture_map.png": "560a86feabd78ff435980d7a545fd8c3f1445ea95148ed37a174e49a6b9718f3"
+    },
+    "licence": "CC-BY-4.0",
+    "attribution": "035_power_drill (google_16k), YCB Object and Model Set, B. Calli, A. Singh, A. Walsman, S. Srinivasa, P. Abbeel and A. M. Dollar. https://ycb-benchmarks.s3.amazonaws.com/index.html — CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "fields": {
+      "size": {
+        "value": 57.3,
+        "low": 55.3,
+        "high": 59.3,
+        "basis": "measured",
+        "source": "YCB 035 google_16k textured.obj on its battery, short side of the minimum-area footprint. Allow 2 mm either way in simulation."
+      },
+      "depth": {
+        "value": 184.2,
+        "low": 182.2,
+        "high": 186.2,
+        "basis": "measured",
+        "source": "YCB 035 google_16k textured.obj on its battery, long side of the minimum-area footprint. Allow 2 mm either way in simulation."
+      },
+      "height": {
+        "value": 187.0,
+        "low": 185.0,
+        "high": 189.0,
+        "basis": "measured",
+        "source": "YCB 035 google_16k textured.obj on its battery, bottom to top. Allow 2 mm either way in simulation."
+      },
+      "mass": {
+        "value": 895,
+        "low": 885,
+        "high": 905,
+        "basis": "published",
+        "source": "YCB 035 power drill. Calli et al., IJRR 2017, Table 1, p. 264. Allow 10 g either way in simulation."
+      },
+      "grip": {
+        "value": 0.55,
+        "low": 0.3,
+        "high": 0.9,
+        "basis": "guessed",
+        "source": "Our guess for dry rubber pads on moulded plastic."
+      }
+    },
+    "notes": "The motor and chuck sit high and the battery sits low, so the weight is uneven."
+  }
+]

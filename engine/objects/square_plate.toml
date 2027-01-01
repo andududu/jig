@@ -1,0 +1,30 @@
+# Grasp width in mm, weight in g, friction against rubber (unitless).
+# name: what people call it. shape: box or cylinder. depth and height are there when somebody has given them.
+name = "Square plate"
+
+[size]
+value = 271
+low = 269
+high = 275
+sure = "medium"
+measured = false
+kind = "published"
+source = "Google Scanned Objects, Threshold Dinner Plate Square Rim White Porcelain. The scan is 271.0 by 273.5 mm across the rim. Allow about 2 mm for the scan. Google, CC BY 4.0."
+
+[mass]
+value = 1000
+low = 700
+high = 1290
+sure = "low"
+measured = false
+kind = "guess"
+source = "Our guess. Similar plates start around 700 g. The scan's volume times the density of porcelain gives 1290 g."
+
+[grip]
+value = 0.8
+low = 0.1
+high = 1.5
+sure = "low"
+measured = false
+kind = "guess"
+source = "Jig's usual value, a guess. Nobody has measured it for this part."

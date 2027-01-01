@@ -1,0 +1,8 @@
+models/
+runs/
+scans/
+!engine/scans/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,12 @@
+# Put the block in the tray. UR5e, brain: script, live tracking.
+# Wrong on purpose: the weight is set 30 mm off centre in a block whose edge is 20 mm from its centre.
+job: weight-outside
+
+body: ur5e
+brain: watch
+task: tray
+seed: 0
+
+settings:
+  mass: 300 g     # Block weight
+  offset: 30 mm   # Weight off centre, along the longer side

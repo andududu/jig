@@ -1,0 +1,29 @@
+# Put the peg in the hole. Franka Panda, brain: script, live tracking.
+job: peg
+
+body: panda
+brain: watch
+task: peg
+seed: 0
+
+settings:
+  gap: 4 mm      # Hole is wider by
+  depth: 25 mm   # Push it in by
+  shift: 60 mm   # Moved from its usual spot
+  knock: 0 mm    # Knocked while the arm is on its way
+  blur: 0 mm     # Camera error, the same on every look
+  shake: 0 mm    # Camera error, new on every look
+
+done:
+  # the job's usual checks. Write your own lines here to replace them.
+  # off <= 6 mm             Peg is over the hole
+  # depth >= 25 mm          Peg is in far enough
+  # lean <= 15 degrees      Peg is standing up
+  # touch <= 0              Gripper has let go
+
+never:
+  # nothing listed
+
+survive:
+  shift: -60 to 60 mm   # Moved from its usual spot
+  seeds: 5              # attempts. The seed only changes a run where chance comes in

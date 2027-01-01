@@ -1,0 +1,22 @@
+.job-host { min-width: 0; order: 3 }
+.job-file { min-width: 0; margin-bottom: 16px }
+.job-file summary { cursor: pointer; font-weight: 600 }
+.job-file.dropping { outline: 2px dashed var(--focus); outline-offset: 2px }
+.job-file .job-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 12px 0 }
+.job-file .job-tools span { flex: 1 1 230px }
+.job-file textarea { display: block; width: 100%; max-width: 100%; resize: vertical;
+  font: 13px/1.5 ui-monospace, Menlo, monospace; padding: 10px; color: var(--ink);
+  border: 1px solid var(--line); border-radius: 6px; background: var(--soft) }
+.job-file .job-messages { font-size: 13px; overflow-wrap: anywhere; color: var(--bad) }
+.job-file .job-messages:not(:empty), .job-file .job-messages > div { margin-top: 10px }
+.job-file .job-messages > div { border-left: 3px solid currentColor; padding-left: 10px }
+.job-file .job-messages code { display: block; white-space: pre-wrap; color: var(--ink) }
+.job-file .job-warning { color: var(--warn) }
+.job-file .job-note { color: var(--ink) }
+@media (max-width: 900px) {
+  .job-file textarea { height: 15rem }
+  .job-file button { min-height: 42px }
+}
+
+.job-blocks { margin: 0 0 8px; color: var(--bad); font-size: 13px; }
+button[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }

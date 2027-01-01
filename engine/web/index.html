@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jig</title>
+<meta name="color-scheme" content="light dark">
+<script>try { const l = localStorage.getItem("jig-look"); if (l) document.documentElement.dataset.look = l; } catch {}</script>
+<link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="job.css">
+<link rel="stylesheet" href="cards.css">
+<link rel="stylesheet" href="hall.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<!-- The browser fetches six things at a time, so the data comes first. -->
+<script>if (location.hash.length < 2) document.write('<link rel="preload" href="/api/hall" as="fetch" crossorigin>')</script>
+<link rel="preload" href="/api/catalog" as="fetch" crossorigin>
+<link rel="preload" href="/api/runs" as="fetch" crossorigin>
+<link rel="preload" href="/api/objects" as="fetch" crossorigin>
+<!-- Everything the page needs, asked for at once instead of one file finding the next. -->
+<link rel="modulepreload" href="app.js">
+<link rel="modulepreload" href="ui.js">
+<link rel="modulepreload" href="vendor/three.module.min.js">
+<link rel="modulepreload" href="vendor/OrbitControls.js">
+<link rel="modulepreload" href="batch.js">
+<link rel="modulepreload" href="chart.js">
+<link rel="modulepreload" href="dots.js">
+<link rel="modulepreload" href="hall.js">
+<link rel="modulepreload" href="icons.js">
+<link rel="modulepreload" href="info.js">
+<link rel="modulepreload" href="job.js">
+<link rel="modulepreload" href="load.js">
+<link rel="modulepreload" href="look.js">
+<link rel="modulepreload" href="menu.js">
+<link rel="modulepreload" href="oak.js">
+<link rel="modulepreload" href="own.js">
+<link rel="modulepreload" href="pair.js">
+<link rel="modulepreload" href="picker.js">
+<link rel="modulepreload" href="player.js">
+<link rel="modulepreload" href="report.js">
+<link rel="modulepreload" href="runs.js">
+<link rel="modulepreload" href="sensors.js">
+<link rel="modulepreload" href="sims.js">
+<link rel="modulepreload" href="skeleton.js">
+<link rel="modulepreload" href="vary.js">
+<link rel="modulepreload" href="versus.js">
+<link rel="modulepreload" href="why.js">
+<link rel="modulepreload" href="wrist.js">
+<link rel="modulepreload" href="file-notes.js">
+<header>
+  <a href="#" class="home" aria-label="Jig"><svg class="mark" aria-hidden="true"><use href="logo/word.svg#word"/></svg></a>
+  <nav><a href="#" data-page="hall">Hall</a><a href="#/new" data-page="run">New job</a><a href="#/runs" data-page="runs">Runs <span id="total" class="count" hidden></span></a><a href="#/batches" data-page="batch">Batches</a><a href="#/training" data-page="training">Training</a><a href="#/simulators" data-page="sims">Simulators</a></nav>
+  <span id="load" hidden></span>
+  <button id="look" type="button"></button>
+</header>
+<main id="hall"></main>
+<main id="run">
+  <h1 id="what" hidden></h1>
+  <section>
+    <div id="player"></div>
+    <div id="verdict" class="box" hidden></div>
+    <div id="sense" class="box" hidden></div>
+    <div id="checks" class="box" hidden></div>
+    <div id="notes" class="box" hidden></div>
+    <div id="charts" class="box" hidden></div>
+    <div id="job"></div>
+  </section>
+  <aside>
+    <form id="form" class="box">
+      <section class="group"><h2>Robot and brain</h2>
+        <div class="field"><select id="body"></select></div><div class="field" id="hand" hidden><select id="gripper"></select></div><p class="warns" id="never" hidden>Hasn't passed this task yet.</p>
+        <div class="field"><select id="brain"></select></div><p class="warns" id="absent" role="status" hidden></p><p id="score" hidden></p><p id="outside" hidden></p><div id="told"></div>
+        <div id="force"></div>
+        <div id="sensors"></div>
+        <div id="eye"></div>
+        <p id="also" hidden></p>
+      </section>
+      <section class="group"><h2>Task</h2>
+        <div class="field"><select id="task"></select></div>
+        <div class="field"><select id="preset"></select></div>
+      </section>
+      <div id="settings"></div>
+      <section class="group" id="where"><h2>Where it runs</h2><select id="sim"></select><p class="dim" id="sim-why" hidden></p></section>
+      <div id="go-row"><div id="problems" aria-live="polite"></div><div class="row"><button id="go" class="main" type="submit" title="R">Run</button><button id="many" type="button">Run 20 variations</button><span id="many-i"></span></div></div>
+      <p id="error" role="alert"></p>
+      <p class="dim" id="single"></p>
+      <div class="row dim" id="comparison"></div>
+      <div class="row"><button id="compare" type="button" aria-describedby="comparison">Compare</button><button id="reset" type="button" class="link">Reset</button></div>
+    </form>
+    <div class="box" id="recent"></div>
+  </aside>
+</main>
+<main id="runs" hidden></main>
+<main id="pair" hidden></main>
+<main id="film" hidden></main>
+<main id="batch" hidden></main>
+<main id="training" hidden></main>
+<main id="sims" hidden></main>
+<main id="missing" hidden>
+  <h1>Run not found</h1>
+  <p>Check the address or look for the run in the list.</p>
+  <a class="btn main" href="#/runs">See runs</a>
+</main>
+<script>
+// Until app.js is there: the page somebody asked for, as placeholders. page() in app.js takes data-start away.
+(() => { const h = location.hash.slice(1).split("?")[0], name = !h ? "hall" : { "/runs": "runs", "/simulators": "sims" }[h] ?? (h.startsWith("/batch") ? "batch" : h.startsWith("/training") ? "training" : h.startsWith("/compare") ? "pair" : h.startsWith("/film/") ? "film" : "run");
+  const shape = { runs: ["rows", 10], batch: ["cards", 6], training: ["cards", 4], sims: ["cards", 4], pair: ["rows", 6] }[name]; document.documentElement.dataset.start = document.documentElement.dataset.page = name;
+  for (const m of document.querySelectorAll("main")) m.hidden = m.id !== name;
+  document.querySelector(`nav [data-page=${h && name === "run" && h !== "/new" || name === "pair" || name === "film" ? "runs" : name}]`).setAttribute("aria-current", "page");
+  if (shape) document.getElementById(name).innerHTML = `<div class="bones ${shape[0]}">${'<i class="bone"></i>'.repeat(shape[1])}</div>`; })();
+</script>
+<script type="module" src="app.js" onerror="setTimeout(() => location.reload(), 1500)"></script>
+</html>

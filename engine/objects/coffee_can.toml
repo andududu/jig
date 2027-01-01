@@ -1,0 +1,40 @@
+# Grasp width in mm, weight in g, friction against rubber (unitless).
+# name: what people call it. shape: box or cylinder. depth and height are there when somebody has given them.
+name = "Coffee can"
+shape = "cylinder"
+
+[size]
+value = 102
+low = 100
+high = 104
+sure = "medium"
+measured = false
+kind = "published"
+source = "YCB 002 Master Chef coffee can, diameter. Calli et al., ICAR 2015, Table I. Allow 2 mm either way in simulation."
+
+[mass]
+value = 414
+low = 404
+high = 424
+sure = "high"
+measured = false
+kind = "published"
+source = "YCB 002 Master Chef coffee can, including contents. Calli et al., IJRR 2017, Table 1. Allow 10 g either way in simulation."
+
+[grip]
+value = 0.45
+low = 0.3
+high = 0.8
+sure = "low"
+measured = false
+kind = "guess"
+source = "Our guess. Assumes a paper label covers the can where the fingers close."
+
+[height]
+value = 139
+low = 137
+high = 141
+sure = "medium"
+measured = false
+kind = "published"
+source = "YCB 002 Master Chef coffee can, 102 x 139 mm, the height. Standing, which is our choice of how it sits. Calli et al., ICAR 2015, Table I. Allow 2 mm either way in simulation."

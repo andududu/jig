@@ -1,0 +1,49 @@
+# Grasp width in mm, weight in g, friction against rubber (unitless).
+# name: what people call it. shape: box or cylinder. depth and height are there when somebody has given them.
+name = "Sugar box"
+shape = "box"
+
+[size]
+value = 38
+low = 36
+high = 40
+sure = "medium"
+measured = false
+kind = "published"
+source = "YCB 004 Domino sugar box, short side. Calli et al., ICAR 2015, Table I. Allow 2 mm either way in simulation."
+
+[mass]
+value = 514
+low = 504
+high = 524
+sure = "high"
+measured = false
+kind = "published"
+source = "YCB 004 Domino sugar box, including contents. Calli et al., IJRR 2017, Table 1. Allow 10 g either way in simulation."
+
+[grip]
+value = 0.45
+low = 0.3
+high = 0.8
+sure = "low"
+measured = false
+kind = "guess"
+source = "Our guess for paperboard on rubber pads."
+
+[depth]
+value = 89
+low = 87
+high = 91
+sure = "medium"
+measured = false
+kind = "published"
+source = "YCB 004 Domino sugar box, 38 x 89 x 175 mm, the middle side. Calli et al., ICAR 2015, Table I. Allow 2 mm either way in simulation."
+
+[height]
+value = 175
+low = 173
+high = 177
+sure = "medium"
+measured = false
+kind = "published"
+source = "YCB 004 Domino sugar box, 38 x 89 x 175 mm, the long side, standing, which is our choice of how it sits. Calli et al., ICAR 2015, Table I. Allow 2 mm either way in simulation."

@@ -1,0 +1,17 @@
+{
+ "recordings": {
+  "tray-panda-knocks": {"runs": 400, "cameras": ["top", "front", "wrist", "top_close"], "seconds_per_run": 2.0},
+  "stack-panda": {"runs": 200, "cameras": ["top", "front", "wrist", "top_close"], "seconds_per_run": 1.4},
+  "drawer-panda": {"runs": 200, "cameras": ["top", "front", "wrist", "top_close"], "seconds_per_run": 0.82},
+  "drawer-panda-bar-more": {"runs": 400, "cameras": ["top", "front", "wrist", "top_close"], "seconds_per_run": 1.3},
+  "tray-ur5e-late": {"runs": 400, "cameras": ["top", "front", "wrist", "top_close"], "seconds_per_run": 1.5},
+  "tray1000": {"runs": 1000, "cameras": ["top", "front"], "seconds_per_run": 1.2},
+  "tray200": {"runs": 200, "cameras": ["top", "front"], "seconds_per_run": 1.4}
+ },
+ "recipes": {
+  "tray-panda": {"diffusion": {"name": "Diffusion Policy", "dataset": "tray-panda-knocks", "views": ["top", "front", "wrist"], "updates": 10000, "card": "NVIDIA A100-SXM4-80GB", "training_hours": 0.91}, "act": {"name": "ACT", "dataset": "tray1000", "views": ["top", "front"], "updates": 30000, "card": "NVIDIA A100-SXM4-80GB", "training_hours": 2.3, "note": "This older recipe used fixed lighting and the earlier gripper settings. The logged training shared its card with other work."}, "smolvla": {"name": "SmolVLA", "dataset": "tray-panda-knocks", "views": ["top", "front", "wrist"], "updates": 16000, "card": "NVIDIA A100-SXM4-80GB", "training_hours": null}, "xvla": {"name": "X-VLA", "dataset": "tray-panda-knocks", "views": ["top", "front", "wrist"], "updates": 10000, "card": "NVIDIA A100-SXM4-80GB", "training_hours": null, "note": "Include the fixed task text alongside the camera views and arm readings."}, "smolvla_legacy": {"name": "SmolVLA (earlier recipe)", "dataset": "tray200", "views": ["top", "front"], "updates": 10000, "card": "NVIDIA A100-SXM4-80GB", "training_hours": null}},
+  "stack-panda": {"diffusion": {"name": "Diffusion Policy", "dataset": "stack-panda", "views": ["top", "front"], "updates": 10000, "card": "NVIDIA GeForce RTX 5090", "training_hours": 0.9}},
+  "drawer-panda": {"diffusion": {"name": "Diffusion Policy", "dataset": "drawer-panda-bar-more", "views": ["top", "front"], "updates": 20000, "card": "NVIDIA A100-SXM4-80GB", "training_hours": 1.1, "note": "Add the opening requested for each recording with engine.picture_told before training."}},
+  "tray-ur5e": {"diffusion": {"name": "Diffusion Policy", "dataset": "tray-ur5e-late", "views": ["top", "front", "wrist"], "updates": 10000, "card": "NVIDIA A100-SXM4-80GB", "training_hours": 1.3}}
+ }
+}

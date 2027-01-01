@@ -1,0 +1,119 @@
+thing = "scan of a real mug from the YCB set"
+maker = "Maker unknown"
+product = "YCB 025 mug"
+part_number = ""
+page = "https://www.ycbbenchmarks.com/object-models/"
+mass_g = 118
+built = "a scan of the real object"
+source = "YCB Object and Model Set, 025_mug, google_16k. Weight from Calli et al., IJRR 36(3), 2017, Table 1."
+source_url = "https://www.eng.yale.edu/grablab/pubs/calli_ijrr2017.pdf#page=3"
+scan_url = "http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/google/025_mug_google_16k.tgz"
+date = "2026-12-30"
+licence = "CC BY 4.0"
+credit = "YCB Object and Model Set, 025_mug, Calli et al. (2015, 2017), https://www.ycbbenchmarks.com/object-models/ · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · Reoriented, simplified and recoloured for simulation."
+may_be_shared = true
+
+[basis]
+measured = ["The YCB team weighed the mug at 118 g."]
+maker = []
+standard = []
+material = "metal"
+material_source = "Calli et al., IEEE Robotics and Automation Magazine, 2015, Figure 2 caption"
+material_url = "https://www.eng.yale.edu/grablab/pubs/calli_ram2015.pdf"
+# Pad data from the published excerpts read on 30 December 2026.
+friction_sources = ["https://www.pfa-inc.com/gripper-pads-overview/", "https://schunk.com/sg/en/greiftechnik/zubehoer/hki/c/PGR_572"]
+friction_basis = "PFA used a clean, dry ground sheet between rubber pads. Values on steel ranged from 0.48 to 0.53. These figures are an approximation for the simulation."
+derived = [
+  "The 118 g is spread over a sheet of uniform thickness. The base, side and rolled rim follow a surface of revolution. Half the two-sided handle area counts once. Integrating the triangles gives the balance and rotational inertia.",
+  "The default friction of 0.5 approximates rubber pads on clean, dry steel in PFA’s tests. It was not measured on this object.",
+  "The lower and higher trials use 0.3 and 0.8. Schunk reports 0.3 to 0.4 for soft plastic pads without naming the surface. PFA measured 0.76 to 0.87 on aluminium.",
+  "The scan spans 117.0 × 93.1 × 81.3 mm. The handle points along +x. The centre of the cup is the origin.",
+  "The contact surfaces follow the hollow cup, rolled lip and handle. The scan fills much of the lower cup, so its solid volume would put too much weight near the bottom.",
+  "The loop is the handle opening viewed along the peg axis. Coordinates are x and z in metres."
+]
+guess = ["whether the sheet has uniform thickness", "how much grip the surface gives", "where to pinch the rim", "the colour and shine", "the size and grip of Jig’s own peg"]
+note = "YCB gives no maker or part number. The peg and stand are Jig fixtures."
+
+[[part]]
+name = "mug"
+mass = 0.118
+com = [0.0032809658, -4.5782e-06, -0.0050849151]
+inertia = [0.0001628429082, 0.0001842630742, 0.0001844589012, 3.0436e-08, -2.8915308e-06, -1.21481e-08]
+colour = [0.91, 0.37, 0.095]
+shine = 0.28
+touch = ["wall", "base", "lip", "handle"]
+
+[use]
+base = 0.0406515
+diameter = 0.0931
+pinch_radius = 0.040
+pinch_z = 0.028
+friction = 0.5
+peg_target = [0.051552, 0.000193]
+lower = 0.009
+loop = [
+  [0.061875, -0.000107],
+  [0.061832, 0.000960],
+  [0.061790, 0.002040],
+  [0.061746, 0.003153],
+  [0.061700, 0.004326],
+  [0.061650, 0.005586],
+  [0.061596, 0.006973],
+  [0.061521, 0.008528],
+  [0.061398, 0.010292],
+  [0.061272, 0.012410],
+  [0.061397, 0.015454],
+  [0.060666, 0.017977],
+  [0.059100, 0.019448],
+  [0.057276, 0.020582],
+  [0.055255, 0.021286],
+  [0.053163, 0.021857],
+  [0.051000, 0.022191],
+  [0.048795, 0.022286],
+  [0.046516, 0.022436],
+  [0.044081, 0.022702],
+  [0.041931, 0.021789],
+  [0.041311, 0.018021],
+  [0.041250, 0.014485],
+  [0.041250, 0.011774],
+  [0.041250, 0.009643],
+  [0.041250, 0.007895],
+  [0.041250, 0.006408],
+  [0.041250, 0.005105],
+  [0.041250, 0.003932],
+  [0.041250, 0.002851],
+  [0.041250, 0.001833],
+  [0.041250, 0.000854],
+  [0.041250, -0.000107],
+  [0.041250, -0.001067],
+  [0.041250, -0.002046],
+  [0.041250, -0.003064],
+  [0.041250, -0.004145],
+  [0.041250, -0.005318],
+  [0.041250, -0.006621],
+  [0.041250, -0.008108],
+  [0.041250, -0.009857],
+  [0.041250, -0.011987],
+  [0.041250, -0.014698],
+  [0.041250, -0.018347],
+  [0.041542, -0.022940],
+  [0.044084, -0.022905],
+  [0.046704, -0.021702],
+  [0.048919, -0.021236],
+  [0.051000, -0.020728],
+  [0.052935, -0.019750],
+  [0.054722, -0.018819],
+  [0.056343, -0.017719],
+  [0.057797, -0.016517],
+  [0.059082, -0.015227],
+  [0.060096, -0.013720],
+  [0.060756, -0.011994],
+  [0.061029, -0.010135],
+  [0.061057, -0.008360],
+  [0.061199, -0.006922],
+  [0.061328, -0.005627],
+  [0.061447, -0.004434],
+  [0.061558, -0.003309],
+  [0.061666, -0.002228],
+  [0.061771, -0.001167],
+]

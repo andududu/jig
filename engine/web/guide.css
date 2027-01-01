@@ -1,0 +1,33 @@
+main{max-width:880px;font-size:16px;margin:0 auto 3rem}
+main h1{font-size:1.8em;line-height:1.15;margin:.5em 0}
+h2{font-size:1.35em;margin-top:1.8em;border-top:1px solid var(--line);padding-top:1em}
+h1+h2{border:0;margin-top:1em;padding:0}
+p,li,td,th{overflow-wrap:anywhere}li{margin-bottom:.5em}
+pre{overflow:auto;padding:14px;border-radius:6px;background:var(--soft);font-size:14px}
+.language-json{white-space:pre-wrap;overflow-wrap:anywhere}
+p code,li code,td code{font-size:.91em;background:var(--soft);border-radius:3px;padding:1px 3px}
+table{font-size:15px}td,th{padding:8px 10px 8px 0}th:first-child{width:22%}
+table:last-of-type th:nth-child(2){width:14%}
+@media(max-width:600px){pre{white-space:pre-wrap;overflow-wrap:anywhere}main{padding:14px}table,tbody,td{display:block}table{font-size:14px}thead{display:none}
+tr{display:grid;grid-template-columns:auto 1fr;border-top:1px solid var(--line);padding:8px 0}
+td{border:0;padding:2px 0}td:first-child{font-weight:600;padding-right:10px}td:last-child{grid-column:1/-1}
+table:last-of-type td:nth-child(2)::before{content:"Default ";color:var(--dim)}}
+
+.add{margin-bottom:0}
+.add ul{list-style:none;padding:0;border-top:1px solid var(--line)}
+.add li{margin:0;border-bottom:1px solid var(--line)}
+.add li a:first-child{display:grid;grid-template-columns:1fr 8em 9em 10px;gap:14px;align-items:center;padding:18px 16px;color:var(--ink);scroll-margin-top:6rem}
+.add li strong{display:block;color:var(--link);font-size:18px;margin-bottom:2px}
+.add li a:first-child::after{content:"";width:7px;height:7px;border:solid var(--link);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.add li a:first-child:hover{background:var(--hover);text-decoration:none}
+.add li a:first-child:hover strong{text-decoration:underline}
+.add li a:first-child:target{background:var(--chosen);box-shadow:inset 3px 0 var(--link)}
+.add p{color:var(--dim);font-size:14px;margin-bottom:6px}
+.add #robot-guide{margin-left:16px;font-size:15px}
+.add>a,.add #robot-guide{display:block;width:fit-content;padding:8px 0}
+@media(max-width:760px){
+  .add li a:first-child{grid-template-columns:1fr 10px;gap:0 8px;padding:9px 12px;font-size:15px}
+  .add li a:first-child::after{grid-area:1/2/4/3}
+  .add li span:first-child{margin-bottom:4px}
+  .add li span+span{color:var(--dim);font-size:14px}
+}

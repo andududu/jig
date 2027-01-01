@@ -1,0 +1,20 @@
+# Put the block in the tray. xArm 7, brain: script, live tracking.
+# Wrong on purpose: fine as written, but it is asked to survive blocks it cannot hold.
+job: too-wide-a-range
+
+body: xarm7
+brain: watch
+task: tray
+seed: 0
+
+settings:
+  size: 40 mm    # Block width
+  mass: 100 g    # Block weight
+  grip: 0.8      # Block friction
+  shift: 60 mm   # Moved from its usual spot
+
+survive:
+  mass: 100 to 1500 g    # Block weight
+  grip: 0.1 to 0.8       # Block friction
+  shift: -60 to 60 mm    # Moved from its usual spot
+  seeds: 3               # attempts. The seed only changes a run where chance comes in

@@ -1,0 +1,52 @@
+thing = "scan of a real table fork from the YCB set"
+maker = "Maker unknown"
+product = "YCB 030 fork"
+part_number = ""
+page = "https://www.ycbbenchmarks.com/object-models/"
+mass_g = 34
+built = "a scan of the real object"
+source = "YCB Object and Model Set, 030_fork, google_16k. Weight from Calli et al., IJRR 36(3), 2017, Table 1."
+source_url = "https://www.eng.yale.edu/grablab/pubs/calli_ijrr2017.pdf#page=3"
+scan_url = "http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/google/030_fork_google_16k.tgz"
+date = "2026-12-30"
+licence = "CC BY 4.0"
+credit = "YCB Object and Model Set, 030_fork, Calli et al. (2015, 2017), https://www.ycbbenchmarks.com/object-models/ · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · Reoriented, simplified and recoloured for simulation."
+may_be_shared = true
+
+[basis]
+measured = ["The YCB team weighed this fork at 34 g."]
+maker = []
+standard = []
+# Pad data from the published excerpts read on 30 December 2026.
+friction_sources = ["https://www.pfa-inc.com/gripper-pads-overview/", "https://schunk.com/sg/en/greiftechnik/zubehoer/hki/c/PGR_572"]
+friction_basis = "PFA used a clean, dry ground sheet between rubber pads. Values on steel ranged from 0.48 to 0.53. These figures are an approximation for the simulation."
+derived = [
+  "At assumed handle densities of 0.9 and 1.3 g per cubic centimetre the balance lies 33.9 and 13.6 mm ahead of the grip. At the central estimate it is 23.7 mm ahead.",
+  "The default friction of 0.5 approximates rubber pads on clean, dry steel in PFA’s tests. It was not measured on this object.",
+  "The lower and higher trials use 0.3 and 0.8. Schunk reports 0.3 to 0.4 for soft plastic pads without naming the surface. PFA measured 0.76 to 0.87 on aluminium.",
+  "The scan spans 197.6 × 27.1 × 15.9 mm in its original axes. No scaling.",
+  "Each tine has its own contact surface. The lengths of the gaps follow the scan.",
+  "The handle volume comes from the scan up to the bolster. A light plastic handle is an assumption. At 1.1 g per cubic centimetre the remainder of the measured weight belongs to the working end."
+]
+guess = ["the handle material and the balance point", "how much grip the surface gives", "the colour and shine"]
+note = "YCB gives no maker or part number. The handle material is unknown. The origin is on the handle, with the tines facing forwards."
+
+[use]
+ends = [-0.0733663, 0.1241828]
+grip_height = 0.00690434
+friction = 0.5
+handle_cm3 = 16.157574
+
+[[part]]
+name = "handle"
+mass = 0.0177733
+colour = [0.16, 0.44, 0.80]
+shine = 0.28
+touch = ["handle"]
+
+[[part]]
+name = "head"
+mass = 0.0162267
+colour = [0.61, 0.65, 0.70]
+shine = 0.55
+touch = ["head"]

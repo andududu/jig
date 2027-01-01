@@ -1,0 +1,49 @@
+# Grasp width in mm, weight in g, friction against rubber (unitless).
+# name: what people call it. shape: box or cylinder. depth and height are there when somebody has given them.
+name = "Stepper, 57 mm"
+shape = "box"
+
+[size]
+value = 56.4
+low = 55.4
+high = 57.4
+sure = "high"
+measured = false
+kind = "maker's sheet"
+source = "SOYO SY57STH76-1006A, drawing 080076145. Square flange width and tolerance."
+
+[mass]
+value = 1000
+low = 950
+high = 1050
+sure = "medium"
+measured = false
+kind = "maker's sheet"
+source = "Pololu product 1477, SOYO SY57STH76-1006A. Allow 50 g either way in simulation."
+
+[grip]
+value = 0.8
+low = 0.1
+high = 1.5
+sure = "low"
+measured = false
+kind = "guess"
+source = "Jig's usual value, a guess. Nobody has measured it for this part."
+
+[depth]
+value = 56.4
+low = 55.4
+high = 56.4
+sure = "high"
+measured = false
+kind = "maker's sheet"
+source = "SOYO SY57STH76-1006A: the body is 56.4 mm square (Pololu product 1477). The same as its width."
+
+[height]
+value = 76
+low = 75
+high = 77
+sure = "medium"
+measured = false
+kind = "maker's sheet"
+source = "SOYO SY57STH76-1006A: 76 mm long without the shaft (Pololu product 1477). Standing on its end, which is our choice of how it sits."

@@ -1,0 +1,40 @@
+/* Batches and Runs: cards, dots and small pictures. Colours come from style.css only. */
+.cards,.wide-plot,.key,.grid,.matrix,#table{--g:var(--good-fill,var(--good));--gs:var(--good-soft,color-mix(in srgb,var(--good) 18%,Canvas));--f:var(--bad-fill,var(--bad));--no:var(--none,var(--line));--w:var(--warn-soft,Mark);--wl:var(--warn-line,var(--dim));--bl:var(--bad-line,var(--bad))}
+
+/* Dots */
+.dots{display:block;width:100%;height:auto;overflow:visible}
+.dots .rail{stroke:var(--line);stroke-width:1}.dots .frame{fill:var(--soft);stroke:var(--line);stroke-width:1}
+.dot{stroke-width:1.5;stroke:transparent}.dot.good{fill:var(--g)}.dot.rough{fill:var(--gs);stroke:var(--g)}.dot.bad{fill:var(--f)}.dot.silent{fill:var(--w);stroke:var(--wl)}.dot.broke{fill:var(--panel,Canvas);stroke:var(--bl);stroke-dasharray:2 2}.dot.none{fill:var(--no)}
+.dot.can{cursor:pointer}.dot.can:hover,.dot.can:focus-visible{stroke:var(--ink);stroke-width:2;outline:none}
+.ends{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums;margin:2px 0 6px}.ends b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plot.two{display:grid;grid-template-columns:auto 1fr;gap:6px}.plot .up{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums;padding-bottom:22px;max-width:76px;text-align:right}.plot .up b{font-weight:400}
+.bead{display:inline-block;width:10px;height:10px;border-radius:50%;border:1.5px solid transparent;padding:0;background:var(--no);vertical-align:middle}
+.bead.good{background:var(--g)}.bead.rough{background:var(--gs);border-color:var(--g)}.bead.bad{background:var(--f)}.bead.silent{background:var(--w);border-color:var(--wl)}.bead.broke{background:none;border:1.5px dashed var(--bl)}
+button.bead{width:16px;height:16px;cursor:pointer}button.bead:disabled{cursor:default}button.bead:not(:disabled):hover,button.bead:focus-visible{border-color:var(--ink);outline:none}
+
+/* The list of batches */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel,Canvas);color:inherit;min-width:0}
+.card:hover{text-decoration:none;border-color:var(--line-strong,var(--dim));box-shadow:var(--lift,none)}
+.card .head{display:flex;gap:10px;align-items:center;min-width:0}.card .head>div{display:flex;flex-direction:column;min-width:0;flex:1}.card .head b,.card .head .dim{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.card time{white-space:nowrap;align-self:flex-start}
+.faces{display:flex;flex:none}.faces img{width:40px;height:40px;border-radius:6px;background:var(--soft);object-fit:contain}.faces img+img{margin-left:-8px;border:2px solid var(--panel,Canvas);box-sizing:content-box}
+.card .score{margin:0;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}.card .score .dim{font-weight:400}
+.card .holder{min-height:44px}.card .set{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.card .silent{margin:0;font-size:12px}
+.matrix{display:grid;gap:5px}.matrix>div{display:grid;grid-template-columns:92px 1fr;gap:8px;align-items:center}.matrix>div>.dim{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.matrix>div>div{display:flex;flex-wrap:wrap;gap:3px 5px}.matrix span span,.matrix>div>div>span{display:inline-flex;gap:1px}
+.matrix .bead{width:6px;height:6px;border-width:1px}
+
+/* One batch, opened */
+.wide-plot{max-width:760px;margin:14px 0 4px}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}.key span{display:inline-flex;gap:6px;align-items:center}.key i.bead{flex:none;width:10px;height:10px;border-radius:50%;margin:0}.key i.bead.good{background:var(--g);border-color:transparent}.key i.bead.bad{background:var(--f);border-color:transparent}.key i.bead.rough{background:var(--gs);border-color:var(--g)}
+details.i{display:inline-block;margin:2px 0 8px}details.i summary{list-style:none;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border:1px solid var(--line-strong,var(--dim));border-radius:50%;font:italic 600 11px/1 Georgia,serif;color:var(--dim);cursor:pointer}details.i summary::-webkit-details-marker{display:none}details.i[open] summary{background:var(--soft)}details.i p{margin:6px 0 0;max-width:640px}
+.grid th[scope] img{width:24px;height:24px;vertical-align:middle;margin-right:8px;border-radius:4px;background:var(--soft)}
+.grid .cells{gap:5px}.cells button.bead{min-width:0;width:16px;height:16px;padding:0;border-radius:50%;border-width:1.5px}.cells button.bead.good,.cells button.bead.bad{border-color:transparent}.cells button.bead:not(:disabled):hover,.cells button.bead:focus-visible{border-color:var(--ink)}
+
+/* Runs */
+#table td.c-task{max-width:0}.c-face{width:66px;white-space:nowrap}.c-face img{width:28px;height:28px;border-radius:5px;background:var(--soft);object-fit:contain;vertical-align:middle}.c-face img+img{margin-left:3px}
+.why1{display:block;max-width:100%;border:0;background:none;padding:0;text-align:left;font:inherit;font-size:12px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}.why1[aria-expanded=true]{white-space:normal;cursor:default}.why1:hover{color:var(--ink)}
+@media(max-width:760px){.cards{grid-template-columns:1fr}.c-face{display:none}.wide-plot{max-width:none}}
+/* A failed run is a diamond, as in the hall, so nobody has to tell red from green. Here for the round marks in tables, in dots.js for the rows of
+   dots. The shape cuts off a ring, so the one somebody is on turns dark. */
+.bead.bad{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);transform:scale(1.2)}button.bead.bad:not(:disabled):is(:hover,:focus-visible){background:var(--ink)!important}
+.dot.bad{transform-box:fill-box;transform-origin:center}

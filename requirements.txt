@@ -1,0 +1,15 @@
+# What the page, the scripts and the ready-made small networks need. Python 3.12 or newer.
+mujoco==4.2.0
+numpy==2.5.5
+scipy==1.18.1
+pillow==13.0.0
+opencv-python-headless==4.14.0.94
+
+# A second simulator beside MuJoCo, if you want to compare:
+# drake==1.60.0
+# pybullet==3.2.5
+# Films from the command line:
+# imageio-ffmpeg==0.8.1
+# Training a small network on the page:
+# torch==2.15.0
+# Training data as a LeRobot dataset, and larger models: see engine/environment/jig.txt

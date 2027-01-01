@@ -1,0 +1,15 @@
+# Put a small stepper motor in the tray. Its sizes, weight and friction come from the object library.
+job: stepper
+
+body: ur5e
+brain: watch
+task: tray
+object: stepper_17
+seed: 0
+
+settings:
+  shift: 60 mm   # Moved from its usual spot
+
+survive:
+  shift: -60 to 60 mm
+  seeds: 5
