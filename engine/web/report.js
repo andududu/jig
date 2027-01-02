@@ -1,7 +1,7 @@
 // A batch or a comparison as one file for somebody who doesn't have Jig: no links, no scripts, prints on A4.
 import { reportName, differences } from "./file-notes.js";
 import { still } from "./player.js";
-import { happened, batchRows, varying, versions, NONE, api, amount, beside, catalog, couple, download, el, fields, forceOf, got, hasPart, idle, ignored, keep, madeWith, named, old, onOff, PART, part, productFacts, productName, sees, setTo, starts, trouble, yesNo } from "./ui.js";
+import { happened, batchRows, varying, versions, NONE, api, amount, beside, catalog, couple, download, el, fields, forceOf, got, hasPart, idle, ignored, keep, madeWith, named, olds, onOff, PART, part, productFacts, productName, sees, setTo, starts, trouble, yesNo } from "./ui.js";
 import { merged, reasons } from "./why.js";
 
 const STYLE = `@page{size:A4;margin:16mm 15mm}*{box-sizing:border-box}body{font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1f2328;max-width:760px;margin:32px auto;padding:0 20px}
@@ -76,7 +76,7 @@ function made(runs, batches, includeStarts = true) {
   const real = [...new Map(runs.flatMap(madeWith).map((x) => [x.name, x])).values()];
   return [...real.length ? [h2(real.length > 1 ? "The real products" : "The real product"), ...real.map((x) => el("p", {}, ...productName(x), `. ${productFacts(x).map(([k, t]) => `${k}: ${t}.`).join(" ")}`))] : [], h2("Where this comes from"),
     ...(includeStarts ? batches.map(startList) : []),
-    runs.some(old) ? p("These runs used older gripper settings. They may turn out differently now.") : null,
+    ...olds(runs).map((o) => p(`${o.many} They may turn out differently now.`)),
     p(`Run on ${[...new Set(batches.map(day))].join(" and ")} with Jig. ${batches.length > 1 ? "Batches" : "Batch"} ${batches.map((b) => b.id).join(" and ")}.${known.length ? ` ${known.join("; ")}.` : ""}`, "dim")];
 }
 async function save(name, title, parts) {

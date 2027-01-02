@@ -2,7 +2,8 @@
 import numpy as np
 
 from ._finish import left
-from .base import BLUE, CYL, DARK, FIRM, GREEN, GREY, ORANGE, SLIDE, Step, Task, box, fixed
+from ._peak import peak
+from .base import BLUE, CYL, DARK, FIRM, GREEN, GREY, NO_TWIST, ORANGE, SLIDE, Step, Task, box, fixed
 
 
 class PushTurn(Task):
@@ -36,7 +37,7 @@ class PushTurn(Task):
                         limited=True, range=(0, 0.009), damping=1.5, solref_limit=(0.004, 1))
         shell.add_joint(name="spin", axis=(0, 0, 1), damping=0.0005, armature=0.00001)
         shell.add_geom(type=CYL, size=(0.016, 0.014, 0), rgba=ORANGE, mass=0.016, priority=2, condim=4,
-                       friction=(0.9, 0.002, 0.0001), solref=(0.004, 1))
+                       friction=(0.9, NO_TWIST, 0.0001), solref=(0.004, 1))
         box(shell, (0.006, 0.0015, 0.0005), (0.008, 0, 0.0145), GREY, mass=0)
         # At rest the shell teeth end at -24 mm and pass above the disc teeth at -27 mm.
         # The small angular gap lets the teeth enter before the hand starts turning.
@@ -77,8 +78,9 @@ class PushTurn(Task):
             if self.begin is None:
                 self.begin = inner
             self.held = max(self.held, inner - self.begin)
-        return dict(outer=outer, inner=inner, angular_speed=speed, travel=travel, pressed_turn=self.held,
-                    error=abs(inner - 90), force=force, returned=abs(travel), clear=left(self, m, speed <= 2))
+        deepest = peak(self, lambda: 1000 * d.joint("press").qpos[0])
+        return dict(outer=outer, inner=inner, angular_speed=speed, travel=deepest, pressed_turn=self.held,
+                    error=abs(inner - 90), force=deepest * self.s["engage"] / 3, returned=abs(travel), clear=left(self, m, speed <= 2))
 
     def checks(self):
         return [("Inner disc turned in one held press", "pressed_turn", ">=", 80, "degrees"),

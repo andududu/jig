@@ -5,7 +5,7 @@ from pathlib import Path
 
 from . import remarks
 from .check_job import HANGS_ON_MUJOCO, check
-from .run import clean
+from .run import TASKS, clean
 
 HERE = Path(__file__).parent
 
@@ -47,6 +47,18 @@ class Remarks(unittest.TestCase):
         origin = dict(level="note", kind="general", short="From about 50 trial runs.", text="From about 50 trial runs.")
         self.assertIs(remarks.line([origin]), origin)
         self.assertIsNone(remarks.line([origin, dict(level="warning", kind="squeeze", text="It may slip.")]))      # something speaks against it and isn't shown: then the server says so
+
+    def test_tried_but_too_close_to_call_is_not_called_unchecked(self):
+        """the SO-ARM100's switch with the hand 25 mm off said "Not checked", with 46 trial runs behind it."""
+        found = said("so100", "switch", blur=25)
+        self.assertEqual([p["kind"] for p in found if p["level"] != "note"], ["aim"])       # held back for this arm
+        self.assertRegex(remarks.line(found)["short"], r"^\d+ trial runs don't settle this one\.$")
+        self.assertIsNone(remarks.line(said("so100", "peg", shake=5)))      # its warning says what was seen, so the server takes that
+        self.assertRegex(remarks.seen(said("so100", "peg", shake=5), []), r"^Failed with the hole \d+ mm")
+        self.assertRegex(remarks.seen(said("allegro", "tray", mass=300, size=60), []), r"^(Block weight|Width or diameter): passed at \d+ (g|mm) when tried, failed at \d+ \2\.$")      # not the vaguer "Settings tried one at a time" that comes before it
+        heavy = said("g1", "tray", mass=300)
+        self.assertIsNone(remarks.line(heavy))
+        self.assertRegex(remarks.seen(heavy, []), r"^Passed at \d+ g when tried, failed at \d+ g\.$")
 
     def test_a_knock_that_will_not_come_stands_beside_the_count(self):
         line, = remarks.beside(said("panda", "door", knock=40, knock_high=60))

@@ -1,6 +1,6 @@
 # Close the cupboard door (`door`)
 
-Push the orange knob until the door clicks shut, then back away.
+Push the orange knob until the door clicks shut, then lift the hand off and back away.
 
 ## What the controller sees
 

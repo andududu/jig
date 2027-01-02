@@ -41,6 +41,7 @@ from pathlib import Path
 import numpy as np
 
 from .objects import OWN
+from .props import NO_TWIST, SOME_TWIST
 
 FOLDER = Path(os.environ.get("ENGINE_SCANS", OWN.parent / "scans"))
 LIMIT = dict(bytes=60_000_000, corners=400_000, triangles=800_000, picture=40_000_000)      # picture: its pixels
@@ -541,12 +542,12 @@ def _put_down(pieces, centre, inertia):
     import mujoco
     s = mujoco.MjSpec()
     s.option.timestep = 0.001
-    s.worldbody.add_geom(type=mujoco.mjtGeom.mjGEOM_PLANE, size=(1, 1, 0.1), friction=(1, 0.01, 0.001))
+    s.worldbody.add_geom(type=mujoco.mjtGeom.mjGEOM_PLANE, size=(1, 1, 0.1), friction=(1, SOME_TWIST, 0.001))
     body = s.worldbody.add_body(name="it", pos=(0, 0, 0.001 - min(float(p[:, 2].min()) for p in pieces)))
     body.add_joint(type=mujoco.mjtJoint.mjJNT_FREE)
     for i, p in enumerate(pieces):
         s.add_mesh(name=f"p{i}", uservert=p.reshape(-1).astype(float))
-        body.add_geom(type=mujoco.mjtGeom.mjGEOM_MESH, meshname=f"p{i}", friction=(1, 0.01, 0.001))
+        body.add_geom(type=mujoco.mjtGeom.mjGEOM_MESH, meshname=f"p{i}", friction=(1, SOME_TWIST, 0.001))
     moments, axes = np.linalg.eigh(inertia)
     if np.linalg.det(axes) < 0:
         axes[:, 2] *= -1
@@ -863,7 +864,7 @@ def add(spec, body, key, mass, friction, colour=None, rank=2):
     rgba = (*known["colour"], 1) if known.get("colour") else colour or (0.8, 0.8, 0.8, 1)
     shown = body.add_geom(type=mujoco.mjtGeom.mjGEOM_MESH, meshname=name, rgba=rgba, contype=0, conaffinity=0, group=0)
     for i in range(known["pieces"]["count"]):
-        body.add_geom(type=mujoco.mjtGeom.mjGEOM_MESH, meshname=f"{name}_{i}", group=3, rgba=(0, 0, 0, 0), friction=(friction, 0.01, 0.001), condim=4,
+        body.add_geom(type=mujoco.mjtGeom.mjGEOM_MESH, meshname=f"{name}_{i}", group=3, rgba=(0, 0, 0, 0), friction=(friction, SOME_TWIST, 0.001), condim=4,
                       priority=rank, solref=(0.004, 1), solimp=(0.95, 0.99, 0.001, 0.5, 2))
     axes = np.array(known["inertia"]["axes"])
     quat = np.empty(4)
@@ -926,7 +927,7 @@ def _rests(folder, key, stamp):
     s = mujoco.MjSpec()
     s.option.timestep, s.option.integrator = 0.0005, mujoco.mjtIntegrator.mjINT_IMPLICITFAST       # as in a run
     s.option.cone, s.option.impratio = mujoco.mjtCone.mjCONE_ELLIPTIC, 10
-    s.worldbody.add_geom(name="table", type=mujoco.mjtGeom.mjGEOM_BOX, size=(0.55, 0.6, 0.02), pos=(0.4, 0, -0.02), friction=(0.8, 0.01, 0.001))
+    s.worldbody.add_geom(name="table", type=mujoco.mjtGeom.mjGEOM_BOX, size=(0.55, 0.6, 0.02), pos=(0.4, 0, -0.02), friction=(0.8, NO_TWIST, 0.001))
     body = loose(s.worldbody, "it", (0.4, 0, known["size_mm"][2] / 2000))
     add(s, body, key, 0.3, 0.8)
     m = s.compile()

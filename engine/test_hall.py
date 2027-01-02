@@ -147,6 +147,14 @@ def sorted_as(found, kept):
 
 class TestHall(unittest.TestCase):
     """So that `python -m unittest` and the release check find them."""
+    def test_the_first_jobs_fit_the_camera(self):
+        """An empty hall shows jobs to start with. Their pictures were drawn with one camera: after a change to it they have to be drawn again (keep(), then into web/first)."""
+        web = Path(hall.__file__).parent / "web"
+        first = re.search(r'const FIRST = \{ view: (\[[^\]]+\]), .*?tasks: \[([^\]]+)\]', (web / "hall.js").read_text())
+        self.assertEqual(json.loads(first[1]), [*SIZE, VIEW["scale"], *VIEW["middle"], *VIEW["zero"]])
+        for task in re.findall(r'"(\w+)"', first[2]):
+            for side in SIDES:
+                self.assertTrue((web / "first" / f"{task}.{side}.webp").is_file(), f"{task} from side {side}")
 
     test_camera, test_colours = staticmethod(test_camera), staticmethod(test_colours)
     test_four_sides = staticmethod(test_four_sides)

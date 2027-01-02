@@ -41,13 +41,30 @@ def starts(task, brain, body, runs, seed):
         yield clean(dict(task=task, brain=brain, body=body, seed=rng.randrange(10**6), settings=settings))
 
 
-def features(joints, objects, seen=True, cameras=CAMERAS):
+# Jobs whose script leans the hand. Without the lean nobody can copy a pour: the cup is never tipped.
+LEANS = ("pour", "scoop", "loosejar")
+
+
+def extra(task):
+    """What an action of this job needs beyond the six numbers every job has. Most need nothing."""
+    return (("tilt",) if task in LEANS else ()) + (("which_hand",) if TASKS[task].HANDS > 1 else ())
+
+
+def actions(e, more):
+    """(N, 6 or more): the commands of a recording, with the lean and the hand where the job needs them."""
+    for name, got, said in (("tilt", e["tilt"], "leans the hand"), ("which_hand", e["which"], "uses a second hand")):
+        if name not in more and np.any(got):
+            raise ValueError(f"This attempt {said}, and the dataset has no column for that. It would be recorded wrong.")
+    return np.column_stack((e["command"], *({"tilt": e["tilt"], "which_hand": e["which"]}[name] for name in more))).astype("float32")
+
+
+def features(joints, objects, seen=True, cameras=CAMERAS, more=()):
     places = [f"{name}_{axis}" for name in objects for axis in "xyz"]
     names = ["hand_x", "hand_y", "hand_z", "yaw", "grip", *joints]
     return {
         "observation.state": dict(dtype="float32", shape=(len(names),), names=names),
         **({"observation.environment_state": dict(dtype="float32", shape=(len(places),), names=places)} if seen else {}),
-        "action": dict(dtype="float32", shape=(len(COMMAND),), names=list(COMMAND)),
+        "action": dict(dtype="float32", shape=(len(COMMAND) + len(more),), names=[*COMMAND, *more]),
         "success": dict(dtype="int64", shape=(1,), names=None),
         **{f"observation.images.{c}": dict(dtype="video", shape=(*SIZE, 3), names=["height", "width", "channels"])
            for c in cameras},
@@ -99,19 +116,21 @@ def write(root, configs, seed=None, progress=None, seen=True, only_passed=False,
                 dropped.append(dict(config=result["config"], why=result["why"]))
                 continue
             if dataset is None:
+                more = extra(config["task"])
                 dataset = LeRobotDataset.create(
                     REPO, root=root, fps=FPS, robot_type=config["body"],
-                    features=features(e["joint_names"], e["names"], seen, cameras),
+                    features=features(e["joint_names"], e["names"], seen, cameras, more),
                     video_files_size_in_mb=4, streaming_encoding=True, encoder_queue_maxsize=int(LONGEST * FPS) + 2, encoder_threads=1,
                     rgb_encoder=RGBEncoderConfig(vcodec="h264", crf=16, g=5, preset="veryfast", extra_options={"bf": "0"}),
                 )
+            action = actions(e, more)
             state = np.column_stack((e["hand"], e["yaw"], e["grip"], e["joints"])).astype("float32")
             for j, row in enumerate(e["photo_at"]):
                 dataset.add_frame({
                     "task": TASKS[config["task"]].name,
                     "observation.state": state[row],
                     **({"observation.environment_state": e["seen"][row].flatten().astype("float32")} if seen else {}),
-                    "action": e["command"][row].astype("float32"),
+                    "action": action[row],
                     "success": np.array([result["passed"]], dtype=np.int64),
                     **{f"observation.images.{c}": e["photos"][c][j] for c in cameras},
                 })
@@ -137,7 +156,7 @@ def write(root, configs, seed=None, progress=None, seen=True, only_passed=False,
                 basis="Positions and images come from the replay. Actions are commands. Checks are measured "
                       "in simulation. Causes are inferred. Settings are test inputs.",
                 units={"observation.state": ["m", "m", "m", "rad", "closure 0 to 1", "remaining joints in rad"],
-                       "action": ["m", "m", "m", "rad", "closure 0 to 1", "m/s"]})
+                       "action": ["m", "m", "m", "rad", "closure 0 to 1", "m/s", *({"tilt": "rad", "which_hand": "0 or 1"}[name] for name in more)]})
     if seen:
         meta["units"]["observation.environment_state"] = "m"
     (root / "meta/starts.json").write_text(json.dumps(meta, indent=2) + "\n")

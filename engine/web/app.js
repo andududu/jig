@@ -1,4 +1,4 @@
-import { $, amount, api, aside, catalog, changed, couple, download, el, eyes, fields, GONE, gone, got, grip, hasPart, idle, ignored, known, knows, LISTS, madeWith, named, need, needed, NEEDS, noKnock, OLD, old, onOff, PART, part, pushed, readable, ruled, rules, sizes, thinks, trouble, unable, unused, word, happened, setTo } from "./ui.js";
+import { $, amount, api, aside, catalog, changed, couple, download, el, eyes, fields, GONE, gone, got, hasPart, idle, ignored, known, knows, LISTS, madeWith, named, need, needed, NEEDS, noKnock, old, older, onOff, PART, part, pushed, readable, ruled, rules, sizes, thinks, trouble, unable, unused, word, happened, setTo } from "./ui.js";
 import { filmButton, Player } from "./player.js";
 import * as table from "./runs.js";
 import * as pair from "./pair.js";
@@ -29,7 +29,7 @@ function verdict(r) {
   const sees = knows(r.config.brain, r.config.task).replace("the block", r.config.object ? "it" : "the block");      // told the position or seen it: without that, a pass reads as more than it is
   const other = changed(r.config).filter((t) => !hasPart(r.config.task) || t !== part(r.config)).filter((t) => !noKnock(r) || !/^Knocked /.test(t)).map((t, i) => i ? t[0].toLowerCase() + t.slice(1) : t).join(", ");      // the part is named already, and so is a knock that never came
   $("verdict").replaceChildren(el("div", { className: "outcome" }, el("p", { className: "verdict" }, word(r)), r.why && !r.passed ? el("p", { className: "went", textContent: happened(r).say }) : r.why ? el("p", { textContent: r.why }) : trouble(r) ? el("p", { textContent: trouble(r) }) : null, r.beside ? el("p", { textContent: r.beside }) : null, noKnock(r) ? el("p", { textContent: noKnock(r) }) : null, !r.passed ? el("div", { id: "help", hidden: true }) : null, !r.passed && happened(r).more ? el("details", { className: "went-more" }, el("summary", { textContent: "Details" }), el("p", { textContent: happened(r).more })) : null,
-    el("p", { className: "dim", textContent: `${about}. ${other && `${other}. `}${sees ? `${sees}. ` : ""}${r.config.brain !== "watch" && r.passed && r.miss_mm >= 1 ? `It was ${Math.round(r.miss_mm)} mm off about where the thing is. ` : ""}${r.config.sim ? `Simulator: ${named(r.config, "sim")}. ` : ""}The job took ${r.seconds.toFixed(1)} s${r.tries > 1 ? `, ${r.tries} tries` : ""}${r.waited >= 0.05 && !r.still_moving ? `, ${r.waited.toFixed(1)} s of that waiting for everything to come to rest` : ""}.` }), ...products(madeWith(r)), r.still_moving ? el("p", { textContent: "Something was still moving when this was checked." }) : null, old(r) ? el("p", { className: "dim", textContent: OLD }) : null, r.older_collisions ? el("p", { className: "dim", textContent: "The first go broke off, so Jig ran it again with MuJoCo's older contacts." }) : null, r.ghost_contact ? el("p", { textContent: "MuJoCo threw the box here. What follows says nothing about the robot." }) : r.box_as_mesh ? el("p", { className: "dim", textContent: "MuJoCo threw the box the first time. This is the second go, with the box as a mesh." }) : null, ignored(r.config) ? el("p", { className: "dim", textContent: ignored(r.config) }) : null),
+    el("p", { className: "dim", textContent: `${about}. ${other && `${other}. `}${sees ? `${sees}. ` : ""}${r.config.brain !== "watch" && r.passed && r.miss_mm >= 1 ? `It was ${Math.round(r.miss_mm)} mm off about where the thing is. ` : ""}${r.config.sim ? `Simulator: ${named(r.config, "sim")}. ` : ""}The job took ${r.seconds.toFixed(1)} s${r.tries > 1 ? `, ${r.tries} tries` : ""}${r.waited >= 0.05 && !r.still_moving ? `, ${r.waited.toFixed(1)} s of that waiting for everything to come to rest` : ""}.` }), ...products(madeWith(r)), r.still_moving ? el("p", { textContent: "Something was still moving when this was checked." }) : null, old(r) ? el("p", { className: "dim", textContent: `${older(r).run} It may turn out differently now.` }) : null, r.older_collisions ? el("p", { className: "dim", textContent: "The first go broke off, so Jig ran it again with MuJoCo's older contacts." }) : null, r.ghost_contact ? el("p", { textContent: "MuJoCo threw the box here. What follows says nothing about the robot." }) : r.box_as_mesh ? el("p", { className: "dim", textContent: "MuJoCo threw the box the first time. This is the second go, with the box as a mesh." }) : null, ignored(r.config) ? el("p", { className: "dim", textContent: ignored(r.config) }) : null),
     el("div", { className: "files" }, el("a", { className: "btn", href: "#/film/" + r.id, textContent: "Show big", title: "The run alone, to send to somebody" }), filmButton(player, [r], r.title ?? named(r.config, "task")), download("CSV", `/api/runs/${r.id}.csv`, "Every reading, 50 a second"), download("JSON", `/api/runs/${r.id}.json`, "The whole run")));
   const own = r.config.brain.match(/^trained-(\d{8}-\d{6}-[0-9a-f]{4})/)?.[1], line = $("verdict").querySelector(".outcome > p.dim"), [head, ...rest] = own && catalog.brains[r.config.brain] ? line.textContent.split(named(r.config, "brain")) : [];      // trained here: its name leads to its page
   if (rest.length) line.replaceChildren(head, el("a", { href: "#/training/" + own, textContent: named(r.config, "brain") }), rest.join(named(r.config, "brain")));
@@ -56,6 +56,8 @@ async function show(r) { asked3d++; await player.load(r); run = r; still = empty
 // Once the form says something else than the run on the left, the robot and task it says stand there instead, not run yet.
 let still = false, empty = false, asked3d = 0, instead = "", soon;      // empty: there was nothing to show, so whatever is picked can stand there
 function differs() { return run ? apart(run) : empty; }
+// Where the page picks a robot or a task by itself, a pair that failed from all its starts comes last.
+const passes = (list, pair) => list.find((x) => { const { body, task } = pair(x); const b = catalog.bodies[body]; return !b?.never?.includes(task) && !b?.none?.includes(task); }) ?? list[0];
 // This robot can't do this task (any more), or has too few hands for it: the form doesn't offer it.
 const cant = ({ body, task }) => !!catalog.bodies[body]?.lacks?.includes(task) || (catalog.bodies[body]?.hands ?? 1) < (catalog.tasks[task]?.hands ?? 1);
 // Does the form ask for something else than this run was?
@@ -136,7 +138,7 @@ const brain = (key, task = $("task").value, body = $("body").value) => { const b
 const small = (t) => t[0].toLowerCase() + t.slice(1), first = (t) => t[0].toUpperCase() + t.slice(1);
 // What stands on the page about a choice is short: a warning, a score. The rest is behind the "i" beside it.
 function about() {
-  document.querySelectorAll("#settings .names").forEach((n) => n.sync()); $("never").hidden = !catalog.bodies[$("body").value].never?.includes($("task").value); showTask();
+  document.querySelectorAll("#settings .names").forEach((n) => n.sync()); { const none = fails(catalog.bodies[$("body").value], $("task").value); $("never").hidden = !none; $("never").textContent = `${none}.`; } showTask();
   const score = brain($("brain").value)?.card?.score, [, passed, starts] = score?.match(/^(\d+ of \d+) (.+)$/) ?? [, score, ""];
   $("score").hidden = !score; $("score").title = starts ? `Passed ${passed}, from ${starts}` : ""; $("score").replaceChildren(el("b", { textContent: passed ?? "" }), " passed", starts ? el("span", { className: "dim", textContent: " from new starts" }) : "");
 }
@@ -356,7 +358,7 @@ const lock = (on = locked) => { locked = on; const s = thinks({ brain: $("brain"
   // With ranges the twenty are what somebody came for, so that button is the green one.
   $("go").className = wide ? "" : "main"; $("many").className = wide ? "main" : ""; $("go").textContent = on && going ? "Running" : wide ? "Run once" : "Run";
   const { setups, brains, starts, total } = comparison();
-  $("comparison").textContent = `${setups} setups × ${brains} brains × ${starts} starts`;
+  $("comparison").textContent = `${setups} ${setups === 1 ? "robot" : "robots"} × ${brains} ${brains === 1 ? "brain" : "brains"} × ${starts} starts`;
   const button = $("compare");
   if (button.dataset.sure !== String(total)) {
     delete button.dataset.sure;
@@ -422,7 +424,7 @@ $("form").onsubmit = (e) => { e.preventDefault(); if (!nowhere()) running({ ...c
 
 // Same settings, same outcome: if that run is already saved, open it instead of running it again.
 const judged = (r) => JSON.stringify(r.checks.filter((c) => c.own).map((c) => [c.part, c.key, c.need]));
-const same = (a, b) => JSON.stringify(a.config) === JSON.stringify(b.config) && a.passed === b.passed && a.seconds === b.seconds && grip(a) === grip(b) && judged(a) === judged(b);
+const same = (a, b) => JSON.stringify(a.config) === JSON.stringify(b.config) && a.passed === b.passed && a.seconds === b.seconds && older(a) === older(b) && judged(a) === judged(b);
 const play = (r) => {
   const saved = runs.find((x) => same(x, r));
   if (saved) { location.hash = "#" + saved.id; return; }
@@ -474,7 +476,7 @@ function limits() {
       o.dataset.why = o.disabled ? reason(item, hands) : "";
       o.textContent = item.name + (o.disabled ? ` (${o.dataset.why})` : "");
     }
-    if (select.selectedOptions[0]?.disabled) { select.value = { sim: "mujoco", brain: "watch" }[kind] ?? [...select.options].find((o) => !o.disabled && o.value in catalog[LISTS[kind]])?.value; if (kind === "brain") ask(); about(); }
+    if (select.selectedOptions[0]?.disabled) { select.value = { sim: "mujoco", brain: "watch" }[kind] ?? passes([...select.options].filter((o) => !o.disabled && o.value in catalog[LISTS[kind]]).map((o) => o.value), (body) => ({ body, task })); if (kind === "brain") ask(); about(); }
   }
   carries.sync($("body").value, $("sim").value); grippers(); if (hasPart(task)) objects.sync?.();
 }
@@ -578,12 +580,12 @@ function help() {
 }
 function problem(p, _, __, after = false) {      // the short version and the fix; the whole reasoning when opened
   const first = (t) => t.split(/(?<=[.:]) (?=[A-Z])/)[0], short = p.short ?? first(p.text), fix = first(p.fix ?? ""), more = !!p.fix && fix !== p.fix, button = [...p.changes ?? []].sort((a, b) => doable(a) - doable(b)).map(mend).find(Boolean);
-  const fails = p.level === "error" && !p.refused, cut = fails && short.length > 32 && /; (at most \d|how much works is unmeasured|this brain won't see it)/.test(short), brief = cut ? short.split("; ")[0] + "." : short;      // one line in the sidebar; the whole sentence then stands first under "Why". Only these endings: "the job allows 25 N" is half of what is said 
+  const fails = p.level === "error" && !p.refused, cut = fails && short.length > 32 && /; (at most \d|how much works is unmeasured|this brain won't see it)/.test(short), brief = cut ? short.split("; ")[0] + "." : short;      // one line in the sidebar; the whole sentence then stands first under "Why". Only these endings: "the job allows 25 N" is half of what is said
   const why = short === p.text && !more && !button ? null : el("details", {}, el("summary", { textContent: "Why" }), [cut ? short : "", p.text, p.fix].filter(Boolean).join(" "));
   return el("div", { className: p.level }, fails ? el("b", { textContent: after ? "Likely reason. " : "Likely to fail. " }) : null, brief, fix && !button ? el("b", { textContent: " " + fix }) : null, button ? el("div", { className: "act" }, button, why) : why);
 }
 // "Will it work?" in one line above Run. What the count was made with, the runs with exactly these settings and what has no check wait behind the "i".
-// In sight stay another version or simulator than the one chosen, and that nobody has counted this case (31 December).
+// In sight stay another version or simulator than the one chosen, and that nobody has counted this case.
 let mujocoNow = ""; api("/api/simulators").then((s) => { mujocoNow = s.find((x) => x.key === "mujoco")?.version ?? ""; answered = ""; check(); }).catch(() => {});
 function counted(say, tally, score, why = "") {      // why: what the check adds to its line
   const past = /^Past runs in MuJoCo (\S+) · (.+? passed [^.]*)\. ?(.*)$/.exec(say), open = /^Not checked(?:: these settings| yet[^.]*)\. ?(.*)$/.exec(say), mine = /(\d+ of \d+)/.exec(tally)?.[1];
@@ -672,8 +674,8 @@ async function taught(q) {
 // From the hall: the robot or the job somebody had picked there, or both, with the usual settings.
 function asked_(body, task) {
   const now = chosen(), can = (b, t) => (catalog.bodies[b].hands ?? 1) >= (catalog.tasks[t].hands ?? 1) && !catalog.bodies[b].lacks?.includes(t);
-  task = catalog.tasks[task] ? task : body && !can(body, now.task) ? Object.keys(catalog.tasks).find((t) => can(body, t)) : now.task;
-  body = catalog.bodies[body] ? body : can(now.body, task) ? now.body : Object.keys(catalog.bodies).find((b) => can(b, task)); if (!body || !task || !can(body, task)) return;
+  task = catalog.tasks[task] ? task : body && !can(body, now.task) ? passes(Object.keys(catalog.tasks).filter((t) => can(body, t)), (t) => ({ body, task: t })) : now.task;
+  body = catalog.bodies[body] ? body : can(now.body, task) ? now.body : passes(Object.keys(catalog.bodies).filter((b) => can(b, task)), (b) => ({ body: b, task })); if (!body || !task || !can(body, task)) return;
   if (body === now.body && task === now.task) return;
   restored = false; nothing("", "Not run yet", "/new"); const brain = unable(catalog.brains[now.brain] ?? {}, task, body) ? "watch" : now.brain;
   fill_({ body, task, brain, settings: { ...catalog.tasks[task].presets[0]?.settings } }); $("preset").value = "0"; keepDraft(); check();
@@ -764,12 +766,13 @@ for (const k of kinds) if (k === "body") fillRobots(); else fill(k, catalog[LIST
 const left = document.querySelector("#run > section"), stay = () => { left.style.top = `${Math.min(12, innerHeight - left.offsetHeight - 12)}px`; };
 new ResizeObserver(stay).observe(left); addEventListener("resize", stay);
 const field = (id, node) => $(id).closest(".field").append(node);
-// Counted with Script, live tracking; with another brain chosen the line says so, since that one may do better.
-const none = () => `0 of 20${$("brain").value === "watch" ? " passed" : " with live tracking"}`;
+// A robot that passed a job from none of 20 starts reads the same everywhere. never: with none of the three scripts; none: counted with Script, live tracking.
+// With another brain chosen the line says what was counted, since that one may do better.
+const fails = (b, task) => { const now = $("brain").value, never = b.never?.includes(task); return never || b.none?.includes(task) ? `0 of 20 ${now === "watch" || never && ["routine", "glance"].includes(now) ? "passed" : never ? "with any script" : "with live tracking"}` : ""; };
 const OWN = (what) => ({ text: "Add your own", href: `add-your-own.html#${what}` });      // the page with the guides
 showTask = picker($("task"), catalog.tasks, (task) => {
   const b = catalog.bodies[$("body").value];
-  return b.lacks?.includes(task) ? catalog.tasks[task].why_not?.[$("body").value] ? `${b.name}: ${catalog.tasks[task].why_not[$("body").value].toLowerCase()}` : `The ${b.name} can't do this yet` : b.never?.includes(task) && (b.hands ?? 1) >= (catalog.tasks[task].hands ?? 1) ? `The ${b.name} hasn't passed this yet` : b.none?.includes(task) ? `${b.name}: ${none()}` : "";
+  return b.lacks?.includes(task) ? catalog.tasks[task].why_not?.[$("body").value] ? `${b.name}: ${catalog.tasks[task].why_not[$("body").value].toLowerCase()}` : `The ${b.name} can't do this yet` : (b.hands ?? 1) >= (catalog.tasks[task].hands ?? 1) && fails(b, task) ? `${b.name}: ${fails(b, task)}` : "";
 }, (task) => `tasks/${task}.png`, OWN("job"));
 const SIGN = { "Robot model": "model", "Small network": "network", "Language model": "chat", "Your own": "own" };      // which drawing stands for which kind of brain
 // Each line in a menu: the name and a few words. No scores: they come from different tests and would read as a ranking.
@@ -778,7 +781,7 @@ const line = (kind, hand = false) => (o) => {      // hand: a line in the grippe
   if (catalog.away?.[o.value]) return { name: o.textContent, note: "Not downloaded: run python -m engine.get_models", why: "Its model isn't on this computer" };
   const item = kind === "brain" ? brain(o.value) : catalog[LISTS[kind]][o.value], why = o.dataset.why, [about] = item.about.split(/ (?=Passed \d)/);
   const hands = kind === "body" && !hand && pairs(o.value).length > 1 ? pairs(o.value).map((k) => catalog.bodies[k].gripper) : [];
-  const note = kind === "brain" && knows(o.value, $("task").value) || (kind === "body" && item.never?.includes($("task").value) ? "Hasn't passed this task yet" : kind === "body" && item.none?.includes($("task").value) ? none() : hands.length ? `With ${hands.slice(0, -1).join(", ")} or ${hands.at(-1)}` : about);
+  const note = kind === "brain" && knows(o.value, $("task").value) || (kind === "body" && fails(item, $("task").value) ? fails(item, $("task").value) : hands.length ? `With ${hands.slice(0, -1).join(", ")} or ${hands.at(-1)}` : about);
   return { name: kind === "body" && item.arm || item.name, note: why ? why[0].toUpperCase() + why.slice(1) : note, picture: kind === "body" ? `bodies/${o.value}.png` : kind === "brain" ? `logos/brain-${o.value === "camera" ? "camera" : SIGN[item.group] ?? "script"}.svg` : "", why: why && `${item.name}: ${why}` };
 };
 menu($("body"), { foot: OWN("robot"), label: "Body", width: 380, row: line("body"), over: "Robot", skip: (o) => o.value !== ROBOT && !catalog.away?.[o.value] && stands(o.value) !== o.value,

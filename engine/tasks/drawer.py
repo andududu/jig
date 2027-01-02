@@ -4,6 +4,7 @@ import numpy as np
 
 from .. import props
 from ._finish import left
+from ._peak import peak
 from .base import DARK, FIRM, GREY, SLIDE, WOOD, Step, Task, box, fixed
 
 PRODUCT = "handle_ganter_528"     # everything about it is read from its file
@@ -12,6 +13,8 @@ FRONT, HEIGHT = 0.0, 0.090      # the middle of the front board, 16 mm thick, an
 MOST = 30       # N, on the cabinet and the front together. Our own choice: a short brush of a small arm's jaw is 26 N, the Panda's hand on the cabinet's edge was 72 to 104
 RUNNERS = 150   # mm, how far they let the drawer out
 ASIDE, INSIDE, ABOVE_FOOT = 0.012, 0.012, 0.040     # m: how far beside the handle counts as beside it; lower than this over its middle the fingers are around the bar already; at this height they clear its foot
+# m. The SO-101's moving jaw opens towards the drawer's front and knocked on it with 32 to 38 N. With up to 6 mm more room it still did, from 8 mm on not at all (20 starts each).
+ROOM = dict(so101=0.010)
 OWN = ("drawer", "slider", "handle", "pull", "world")
 # What a visitor calls the part of the robot that pressed. The first that fits its name in the model counts.
 PARTS = ((r"thumb|_th_|link_1_\d", "thumb"), (r"index|_ff_|link_2_\d", "index finger"), (r"middle|_mf_|link_3_\d", "middle finger"), (r"(?<![a-z])ring|_rf_|link_4_\d", "ring finger"),
@@ -64,7 +67,8 @@ class Drawer(Task):
         # There is only so much room between the bar and the drawer: open just far enough to pass the bar, with 8 mm on each side.
         width = self.opening[0] if self.opening else 0
         part = max(0.45, 1 - (2 * USE["grip_half_size"][0] + 0.016) / width) if width else 0.45
-        self.pulled = None
+        self.pulled, self.last, self.more = None, None, 0.0
+        back = ROOM.get(self.body, self.spots.get("drawer_free", 0.0))      # m: how far towards the robot the hand goes as it lets go
 
         def holding(v):
             return np.linalg.norm(v.at("handle") - v.tcp) < 0.04
@@ -76,12 +80,18 @@ class Drawer(Task):
                 # Watch the drawer front as the hand finishes its pull.
                 opened = v.at("drawer")[0] - v.at("slider")[0]
                 if opened < goal and holding(v):
-                    self.pulled[0] = min(self.pulled[0], v.tcp[0] - 0.008)
+                    # A weak arm can come to a stop before that: then aim a little farther with every look, until it moves again
+                    # (the Koch stood still with the drawer 117 mm open, 1 January 2027).
+                    still = self.last is not None and abs(v.tcp[0] - self.last) < 0.0001
+                    self.more = min(self.more + 0.001, 0.020) if still else 0.0
+                    self.pulled[0] = min(self.pulled[0], v.tcp[0] - 0.008 - self.more)
+                self.last = v.tcp[0]
             return self.pulled
 
         def reach(v, z):
-            self.pulled = None
+            self.pulled = self.last = self.freed = None
             return v.at("handle") + [0, 0, z] + offset
+
         def down(v):
             # A knock during the way down moves the handle aside. Go no lower until the hand is over it again: it would land on the
             # handle's foot and stick 19 mm too high (31 December 2026). Once the fingers are around the bar they can slide along it.
@@ -89,12 +99,18 @@ class Drawer(Task):
             if v.live and abs(to[1] - v.tcp[1]) > ASIDE and v.tcp[2] - to[2] > INSIDE:
                 to[2] += ABOVE_FOOT
             return to
+
+        def free(v):
+            if self.freed is None:
+                self.freed = v.tcp - [back, 0, 0]
+            return self.freed
+        self.freed = None
         return [
             Step("Reach over the handle", lambda v: reach(v, 0.12), grip=part, yaw=turn),
             Step("Go down around it", down, grip=part, yaw=turn, speed=0.2, tol=0.005),
             Step("Close the gripper", grip=1, yaw=turn, wait=0.6),
             Step("Pull", out, grip=1, yaw=turn, speed=0.15, wait=0.3, limit=1.7, ok=holding),
-            Step("Let go", grip=part, yaw=turn, wait=0.4),
+            Step("Let go", free if back else None, grip=part, yaw=turn, wait=0.4),
             Step("Back away", lambda v: np.array([*v.tcp[:2], 0.22]), grip=part, yaw=turn, tol=0.03),
         ]
 
@@ -104,6 +120,10 @@ class Drawer(Task):
             self._body, self.hardest = [m.body(m.geom_bodyid[g]).name for g in range(m.ngeom)], (0.0, {})
             self.farthest = 0.0
         self.farthest, self.ended = max(self.farthest, travel), travel
+        return dict(open=travel, speed=abs(d.joint("slider").qvel[0]) * 1000, press=peak(self, self._presses),
+                    pulled=left(self, m, travel >= self.s["open"]))
+
+    def _presses(self):
         by = {}         # (part of the robot, cabinet or front): newtons. The handle is there to be pulled and doesn't count
         for a, b, n in self.sim.contacts():
             a, b = self._body[a], self._body[b]
@@ -114,8 +134,7 @@ class Drawer(Task):
         press = sum(by.values())
         if press > self.hardest[0]:
             self.hardest = press, by
-        return dict(open=travel, speed=abs(d.joint("slider").qvel[0]) * 1000, press=press,
-                    pulled=left(self, m, travel >= self.s["open"]))
+        return press
 
     def checks(self):
         return [("Drawer is open far enough", "open", ">=", self.s["open"], "mm"),

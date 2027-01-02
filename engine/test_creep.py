@@ -51,7 +51,7 @@ def creeps(m, start):
 # touches it and left alone, a part goes at most this much farther than by hand. Stopping shorter is no fault.
 NUDGE = 0.2
 AGAIN = ()        # what is hit again and again, where the error adds up: at most 10 percent farther, and less than 0.02 mm doesn't count
-RADIUS = dict(jar=0.025, loosejar=0.025, knob=0.024, key=0.027, nut=0.02, pushturn=0.016, door=0.25, pin=0.009)      # m from the axis
+RADIUS = dict(jar=0.025, loosejar=0.025, knob=0.024, key=0.027, nut=0.015, pushturn=0.016, door=0.25, pin=0.009)      # m from the axis
 
 
 def slides(task, m, start, settings):

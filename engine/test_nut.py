@@ -6,10 +6,31 @@ import unittest
 import mujoco
 import numpy as np
 
+from . import props
 from .run import build, clean, grade
 from .sims import MuJoCo
+from .tasks.nut import BOLT, HALF, NUT, PITCH, SITS
 
 PRACTICE = dict(body="panda", task="nut", brain="watch", seed=77, settings=dict(shift=13.75))
+
+
+def built(**settings):
+    _, m, _ = build(clean(dict(PRACTICE, settings=dict(PRACTICE["settings"], **settings))))
+    return m, mujoco.MjData(m)
+
+
+class TheRealThing(unittest.TestCase):
+    def test_the_sizes_are_the_makers(self):
+        nut, bolt = props.shape(NUT)["nut_v"] * 1000, props.shape(BOLT)["bolt_v"] * 1000
+        across = lambda v, a: np.ptp(v[:, :2] @ [np.cos(a), np.sin(a)])
+        self.assertAlmostEqual(min(across(nut, a) for a in np.radians(range(0, 180, 30))), 30, delta=0.05)      # DIN 6330-M20-B
+        self.assertAlmostEqual(np.ptp(nut[:, 2]), 30, delta=0.05)
+        self.assertAlmostEqual(np.ptp(bolt[:, 2]), 80 + 14, delta=0.05)      # DIN 787-22-M20-80: its length is counted without the head
+        self.assertAlmostEqual(PITCH * 1000, 2.5)
+
+    def test_the_weights_are_steel(self):
+        m, _ = built()
+        self.assertAlmostEqual(float(m.body("nut").mass[0]) * 1000, 113.1, delta=0.1)
 
 
 class NutTest(unittest.TestCase):
@@ -19,12 +40,13 @@ class NutTest(unittest.TestCase):
         self.task.sim = MuJoCo(self.m, self.d)
         self.rows = []
 
-    def pose(self, turn, gap, tilt=0, held=False, guide=None):
+    def pose(self, turn, down, tilt=0, held=False, guide=None):
+        """The nut turned clockwise by so many degrees, so many mm below the place where it only sits on the bolt's end."""
         d, m = self.d, self.m
         d.joint("turn").qpos[0] = -np.radians(turn if guide is None else guide)
-        d.joint("rise").qpos[0] = (gap - 8) / 1000
+        d.joint("rise").qpos[0] = -down / 1000
         p = d.joint("nut").qpos
-        p[:3] = m.body("bolt").pos + [0, 0, self.task.HALF + gap / 1000]
+        p[:3] = m.body("bolt").pos + [0, 0, HALF - SITS - down / 1000]
         mujoco.mju_euler2Quat(p[3:], np.radians([0., tilt, -turn]), "xyz")
         mujoco.mj_forward(m, d)
         if held:
@@ -35,58 +57,63 @@ class NutTest(unittest.TestCase):
     def failed(self):
         return {c["key"] for c in grade(self.rows, self.task.checks(), self.task.HOLD) if not c["passed"]}
 
-    def seated(self):
+    def threaded(self):
         for turn in range(0, 361, 4):
-            self.pose(turn, 8 * (1 - turn / 360))
+            self.pose(turn, 2.5 * turn / 360)
 
     def test_turn_and_release(self):
-        self.seated()
+        self.threaded()
         for _ in range(26):
-            self.pose(360, 0)
+            self.pose(360, 2.5)
         self.assertFalse(self.failed())
 
-    def test_crooked_on_top(self):
+    def test_only_set_on_the_end(self):
         for _ in range(26):
-            self.pose(0, 36, tilt=15)
-        self.assertTrue({"lean", "gap", "angle"} <= self.failed())
+            self.pose(0, 0)
+        self.assertEqual(self.failed(), {"angle", "down"})
 
-    def test_pushed_to_seat_without_turning(self):
-        for turn in range(0, 361, 4):
-            self.pose(0, 8 * (1 - turn / 360), guide=turn)
+    def test_crooked_on_the_end(self):
         for _ in range(26):
-            self.pose(0, 0, guide=360)
+            self.pose(0, 0, tilt=15)
+        self.assertTrue({"lean", "down", "angle", "released"} <= self.failed())
+
+    def test_pushed_down_without_turning(self):
+        for turn in range(0, 361, 4):
+            self.pose(0, 2.5 * turn / 360, guide=turn)
+        for _ in range(26):
+            self.pose(0, 2.5, guide=360)
         self.assertEqual(self.failed(), {"angle"})
 
-    def test_push_on_engaged_nut(self):
-        self.pose(0, 8)
+    def test_a_push_does_not_move_it_along_the_thread(self):
+        self.pose(0, 0)
         # Press straight down with 10 N, no external torque, for one second.
         self.d.xfrc_applied[self.m.body("nut").id, 2] = -10
         for tick in range(50):
             mujoco.mj_step(self.m, self.d, nstep=40)
             self.rows.append(dict(t=(tick + 1) / 50, **self.task.measure(self.m, self.d)))
-        self.assertTrue({"gap", "angle"} <= self.failed())
-        self.assertGreater(self.rows[-1]["gap"], 7)
+        self.assertTrue({"down", "angle"} <= self.failed())
+        self.assertLess(self.rows[-1]["down"], 0.5)
 
-    def test_held_at_end(self):
-        self.seated()
+    def test_held_at_the_end(self):
+        self.threaded()
         for _ in range(26):
-            self.pose(360, 0, held=True)
+            self.pose(360, 2.5, held=True)
         self.assertEqual(self.failed(), {"released"})
 
-    def test_spinning_in_air(self):
+    def test_turned_in_the_air_first(self):
         for turn in range(0, 361, 4):
-            self.pose(turn, 80)
+            self.pose(turn, -80, guide=0)
         for _ in range(26):
-            self.pose(360, 0)
-        self.assertEqual(self.failed(), {"angle"})
+            self.pose(360, 0, guide=0)
+        self.assertEqual(self.failed(), {"angle", "down"})
 
     def test_unwinding_loses_credit(self):
-        self.seated()
+        self.threaded()
         for turn in range(360, 179, -4):
-            self.pose(turn, 8 * (1 - turn / 360))
+            self.pose(turn, 2.5 * turn / 360)
         for _ in range(26):
-            self.pose(180, 4)
-        self.assertEqual(self.failed(), {"angle", "gap"})
+            self.pose(180, 1.25)
+        self.assertEqual(self.failed(), {"angle", "down"})
 
 
 class NutIntegration(unittest.TestCase):
@@ -99,7 +126,7 @@ class NutIntegration(unittest.TestCase):
         item = items["nut"]
         self.assertIn("cannot jam", item["model_limit"])
         self.assertNotIn("model_limit", items["jar"])
-        self.assertEqual([s["key"] for s in item["own"]], ["pitch", "drag", "grip"])
+        self.assertEqual([s["key"] for s in item["own"]], ["drag", "grip"])
         config = clean(PRACTICE)
         self.assertTrue(any(p["kind"] == "unknown" for p in check_job.check(config)))
         self.assertEqual(clean(job.read(job.write(config)).config())["settings"], config["settings"])
@@ -109,7 +136,7 @@ class NutIntegration(unittest.TestCase):
         self.assertTrue(r["passed"], r["why"])
         head, *rows = spreadsheet(dict(r, id="practice"))
         self.assertIn("angle_degrees", head)
-        self.assertIn("gap_mm", head)
+        self.assertIn("down_mm", head)
         self.assertEqual(len(rows), len(e["t"]))
         self.assertEqual(len(rows[-1]), len(head))
         poses = np.frombuffer(base64.b64decode(r["poses"]), np.float32).reshape(r["frames"], -1, 7)
@@ -117,8 +144,13 @@ class NutIntegration(unittest.TestCase):
         self.assertEqual(poses.shape[1], m.nbody)
         self.assertTrue(np.isfinite(poses).all())
         self.assertTrue(json.dumps(r, allow_nan=False))
-        np.testing.assert_allclose(poses[-1, m.body("nut").id, :3] - poses[-1, m.body("bolt").id, :3],
-                                   [0, 0, 0.016], atol=0.0002)
+        at = 1000 * (poses[-1, m.body("nut").id, :3] - poses[-1, m.body("bolt").id, :3])
+        self.assertLess(np.linalg.norm(at[:2]), 1)
+        self.assertAlmostEqual(float(at[2]), 1000 * (HALF - SITS) - 2.5, delta=0.3)      # one turn further down
+
+    def test_it_misses_a_bolt_that_moved_when_it_never_looks(self):
+        from .run import run
+        self.assertFalse(run(clean(dict(PRACTICE, brain="routine", settings=dict(shift=40))), record=False)["passed"])
 
     def test_both_starts_move(self):
         from .run import scene

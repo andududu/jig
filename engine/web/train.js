@@ -231,22 +231,25 @@ function tried(rows) {
   // Both counts, because now and then the second comes out clearly differently, and either number alone would mislead.
   const count = (r, n, script, last) => el("td", { className: "can-n" }, n == null ? "" : `${n} of 20`, last && r.missed ? info("the failures", () => r.missed[0].toUpperCase() + r.missed.slice(1).replace(/\.?$/, ".")) : null, last && r.closed ? info("why it isn't offered", () => r.why) : null,
     n != null && r.script < 18 && script != null ? el("small", { className: "dim", textContent: `script ${script}` }) : null);
-  const passed = (r) => r.network == null ? [el("td", { colSpan: 2 }, el("span", { className: "dim", textContent: r.reason.replace(/\.$/, "") }))] : [count(r, r.network, r.script, r.again?.network == null), count(r, r.again?.network, r.again?.script, true)];
+  const passed = (r) => r.network == null ? [el("td", { colSpan: 2 }, el("span", { className: "dim", textContent: r.reason.replace(/\.$/, "") }))] : [count(r, r.network, r.script, r.again?.network == null), count(r, r.again?.network, r.again?.script, r.again?.network != null)];
   const moved = (r) => r.network == null ? "" : r.moved ?? "", whole = (r) => moved(r) === "The whole thing";      // what lay elsewhere at a new start, read from the simulator (train.py)
   // Which MuJoCo a count is from: the usual one once under the table, another one beside its count.
   const counts = (list) => list.filter((r) => r.network != null && r.mujoco).map((r) => r.mujoco), usual = (list) => { const all = counts(list); return [...new Set(all)].sort((x, y) => all.filter((v) => v === y).length - all.filter((v) => v === x).length)[0]; };
   const version = (list) => { const most = usual(list); return most ? el("p", { className: "dim", textContent: `Counted in MuJoCo ${most}${counts(list).some((v) => v !== most) ? ", unless it says otherwise" : ""}.` }) : null; };
+  // Which kind of runs a count learned from, said in the same way: most rows once under the table, the others in their row.
+  const wide = (list) => { const all = list.filter((r) => r.network != null); return all.filter((r) => r.spread).length > all.length / 2; };
+  const learned = (list) => wide(list) ? el("p", { className: "dim", textContent: `Learned from runs spread over the whole width${list.some((r) => r.network != null && !r.spread) ? ", unless it says otherwise" : ""}.` }) : null;
   // Where a brain can be trained, the line leads to a new job with that robot and that task: the runs to learn from are made there.
   const to = (r, text) => { const [task, ...body] = r.pair.split("-"); return r.works ? el("a", { href: `#/new?body=${body.join("-")}&task=${task}`, textContent: text }) : text; };
-  const table = (list, head, name) => { const most = usual(list), kinds = new Set(list.map(moved).filter(Boolean)), where = kinds.size > 1, fresh = list.some((r) => r.again?.fresh); return el("table", { className: "can" }, el("thead", {}, el("tr", {}, el("th", { textContent: head }), el("th", {}, "1st count", info("the counts", () => `A network learned from 20 runs of the script, then did 20 new starts. That is the first number. The second comes from doing it again. ${fresh ? "The second time with other runs, other starts and other starting weights. A job is offered if the network and the script both passed at least 18 the first time, and the second time the network at least 15 and at most 3 fewer or more than the script." : "A job is offered if the network and the script passed at least 18 both times."}`)), el("th", { textContent: "2nd count" }),
+  const table = (list, head, name) => { const most = usual(list), kinds = new Set(list.map(moved).filter(Boolean)), where = kinds.size > 1, fresh = list.some((r) => r.again?.fresh); return el("table", { className: "can" }, el("thead", {}, el("tr", {}, el("th", { textContent: head }), el("th", {}, "1st count", info("the counts", () => `A network learned from 20 runs of the script, then did 20 new starts. That is the first number. The second comes from doing it again. ${fresh ? "The second time with other runs, other starts and other starting weights. A job is offered if the network and the script both passed at least 18 the first time, and the second time the network at least 15 and at most 3 fewer or more than the script." : "A job is offered if the network and the script passed at least 18 both times."}${list.some((r) => r.held?.[1] > 2) ? " Jobs that pass are trained a third and a fourth time by the rule of the second, and all four have to work." : ""}`)), el("th", { textContent: "2nd count" }),
     where ? el("th", { className: "can-where" }, "What moved", info("what moved", () => "What lay somewhere else at each new start. Where only the target moved, the count doesn't say whether the brain finds the thing it takes elsewhere. Where only what it takes moved, it doesn't say whether it finds the target elsewhere.")) : null)),
-    el("tbody", {}, ...[...list].sort((x, y) => kind(x) - kind(y)).map((r) => { const [sign, word] = says[kind(r)]; return el("tr", {}, el("th", { scope: "row" }, el("i", { className: "can-" + sign, title: word, role: "img", ariaLabel: word }), el("span", {}, name(r), where && moved(r) && !whole(r) ? el("small", { className: "dim can-moved", textContent: `${moved(r)} moved` }) : null, r.closed ? el("small", { className: "dim", textContent: r.closed }) : null, r.network != null && r.mujoco && r.mujoco !== most ? el("small", { className: "dim", textContent: `Counted in MuJoCo ${r.mujoco}` }) : null)), ...passed(r), where ? el("td", { className: whole(r) ? "dim can-where" : "can-where", textContent: moved(r) }) : null); }))); };
+    el("tbody", {}, ...[...list].sort((x, y) => kind(x) - kind(y)).map((r) => { const [sign, word] = says[kind(r)]; return el("tr", {}, el("th", { scope: "row" }, el("i", { className: "can-" + sign, title: word, role: "img", ariaLabel: word }), el("span", {}, name(r), where && moved(r) && !whole(r) ? el("small", { className: "dim can-moved", textContent: `${moved(r)} moved` }) : null, r.closed ? el("small", { className: "dim", textContent: r.closed }) : null, r.held?.[1] > 2 && r.held[0] < r.held[1] ? el("small", { className: "dim", textContent: `Worked in ${r.held[0]} of ${r.held[1]} trainings` }) : null, r.network != null && !!r.spread !== wide(list) ? el("small", { className: "dim", textContent: r.spread ? "Learned from runs spread over the whole width" : "Learned from runs that leave out the edges" }) : null, r.network != null && r.mujoco && r.mujoco !== most ? el("small", { className: "dim", textContent: `Counted in MuJoCo ${r.mujoco}` }) : null)), ...passed(r), where ? el("td", { className: whole(r) ? "dim can-where" : "can-where", textContent: moved(r) }) : null); }))); };
   const same = (list) => { const [one, ...more] = new Set(list.map(moved).filter(Boolean)); return one && !more.length ? el("p", { className: "dim", textContent: `On every robot ${one[0].toLowerCase()}${one.slice(1)} moved. The rest always lay in the same spot.` }) : null; };
   const others = [...per("job")].map(([job, list]) => [job, list.filter((r) => r.robot !== main)]).filter(([, list]) => list.length), mine = rows.filter((r) => r.robot === main);
   return el("details", { className: "box tried", open: unfolded ?? innerWidth >= 700, ontoggle: (e) => { unfolded = e.target.open; } }, el("summary", {}, el("h2", { textContent: "What a brain can be trained for" }), el("span", { className: "dim", textContent: `${mine.filter((r) => r.works).length} jobs on the ${main}` })),
     el("div", { className: "can-key" }, ...[...new Set(rows.map(kind))].sort().map((k) => el("span", {}, el("i", { className: "can-" + says[k][0] }), says[k][1]))),
-    el("div", { className: "can-two" }, el("section", {}, el("h3", { textContent: `On the ${main}` }), table(mine, "Job", (r) => to(r, r.job)), version(mine)),
-      ...others.map(([job, list]) => el("section", {}, el("h3", { textContent: `${job}, on other robots` }), table(list, "Robot", (r) => to(r, r.robot)), same(list), version(list)))));
+    el("div", { className: "can-two" }, el("section", {}, el("h3", { textContent: `On the ${main}` }), table(mine, "Job", (r) => to(r, r.job)), learned(mine), version(mine)),
+      ...others.map(([job, list]) => el("section", {}, el("h3", { textContent: `${job}, on other robots` }), table(list, "Robot", (r) => to(r, r.robot)), same(list), learned(list), version(list)))));
 }
 
 // Does it get better with more runs? What was counted, each size trained twice, and what the rule fixed before the count says.
@@ -255,7 +258,7 @@ function more(m) {
   const sizes = [...new Set(m.curves.flatMap((c) => c.points.map((p) => p.runs)))].sort((a, b) => a - b).reduce((l, n) => { const last = l.at(-1); if (last && n < last[0] * 1.1) last.push(n); else l.push([n]); return l; }, []), near = (c, l) => c.points.find((p) => l.includes(p.runs));      // 196 runs and 200 are one column
   const tidy = (x) => String(Math.round(x * 10) / 10);
   return el("section", { className: "box tried more-runs" }, el("h2", { textContent: "Does it get better with more runs?" }),
-    el("p", { className: "dim", textContent: `Putting the block in the tray with the Franka Panda, on ${m.of} hard cases with a heavy, slippery, wide, tall or narrow part. Each size was trained twice, so there are two numbers. They come from another computer (${m.where.join(", ")}) and can differ from the ones on the cards.` }),
+    el("p", { className: "dim", textContent: `Putting the block in the tray with the Franka Panda, on ${m.of} hard cases with a heavy, slippery, wide, tall or narrow part. Each size was trained twice, so there are two numbers. Counted on 2 January 2027, after the grip was corrected. The brains had learned from runs made before that.` }),
     el("div", { className: "scroll" }, el("table", {}, el("tr", {}, el("th", { textContent: "Runs it learned from" }), ...m.curves.map((c) => el("th", { textContent: c.name }))),
       ...sizes.map((l) => el("tr", {}, el("th", { scope: "row", textContent: l.join(" or ") }), ...m.curves.map((c) => el("td", { textContent: near(c, l) ? near(c, l).passed.join(" and ") : "Not counted" })))))),
     ...m.curves.map((c) => el("p", {}, el("b", { textContent: `${c.name}: ${c.helps ? "yes" : "no clear gain"}. ` }),
@@ -285,14 +288,33 @@ async function index(host) {
 // Train a brain from runs that passed: a whole batch, or runs picked one by one on the Runs page. The button is there only where
 // that can work (one job, one robot, one script, enough passes, a job the network was measured to learn), and says how many runs it takes.
 let works;
-function trainOn(good, ask, fits, where) {
+// What these runs don't show the brain, each only where it is true: test starts farther out than any of them, with a button that runs 20 over the full
+// width, and a thing that always lies in the same spot. The button needs one clear setup: nothing may differ between the runs but the place, and no lines of somebody's own.
+function reach(good, plan, own) {
+  const at = good.map((r) => r.config.settings?.shift ?? 0), low = Math.min(...at), high = Math.max(...at), out = (plan.starts ?? []).filter((x) => x < low || x > high).length, said = [];
+  if (out) {
+    const rest = ({ seed, settings: { shift, ...settings }, ...config }) => JSON.stringify([config, settings]), same = !own && good.every((r) => !r.own && rest(r.config) === rest(good[0].config));
+    const wide = plan.wide, there = low <= 11 - wide && high >= wide - 11;      // 20 starts over the full width lie 10 to 11 mm apart: a batch like that, with its outermost run failed, isn't offered again
+    const where = low === high ? "These runs all start in the same spot." : low === -high ? `These runs start between ${high} mm left and ${high} mm right.` : `These runs start between ${low} and ${high} mm from the usual spot.`;
+    const go = el("button", { type: "button", textContent: `Run 20 from ${wide} mm left to ${wide} mm right`, onclick: async () => {
+      go.disabled = true;
+      try { const { seed, ...config } = good[0].config; location.hash = "#/batch/" + (await api("/api/batch", { ...config, settings: { ...config.settings, shift: wide }, count: 20 })).id; }
+      catch (e) { go.disabled = false; go.textContent = e.message; }
+    } });
+    const all = plan.starts.length, count = out === all ? `All ${all} test starts lie` : out === 1 ? `One of the ${all} test starts lies` : `${out} of the ${all} test starts lie`;
+    said.push(el("div", { className: "reach" }, el("p", { textContent: `${where} ${count} ${low === high ? "elsewhere" : "farther out"}.` }), same && wide && !there ? go : null));
+  }
+  if (plan.spot && good.every((r) => (r.config.settings?.taken ?? 0) === (good[0].config.settings?.taken ?? 0))) said.push(el("p", { textContent: plan.spot }));
+  return said;
+}
+function trainOn(good, ask, fits, where, own) {
   const pair = good.length ? `${good[0].config.task}-${good[0].config.body}` : "", one = (k) => good.every((r) => r.config[k] === good[0].config[k]);
   const button = el("button", { type: "button", textContent: `Train on ${good.length} runs`, hidden: true, title: "A small network learns to copy the runs that passed" });
   const error = el("p", { className: "bad train-error", role: "alert" });
   (works ??= api("/api/trainings").catch(() => null)).then((all) => {
     const could = all && fits && good.length >= all.least && ["task", "body", "brain"].every(one) && !good.some((r) => r.config.sim);
     button.hidden = !could || !all.works[pair];
-    // Where everything fits but the job: say in one line why there is no button (31 December 2026).
+    // Where everything fits but the job: say in one line why there is no button.
     const why = could && all.tried?.find((r) => r.pair === pair)?.why, beside = button.closest(where) ?? button;
     beside.parentElement?.querySelectorAll(":scope > .train-closed").forEach((e) => e.remove());
     if (why) beside.after(el("p", { className: "dim train-closed", textContent: why }));
@@ -303,7 +325,9 @@ function trainOn(good, ask, fits, where) {
   button.onclick = async () => {
     const plan = (await works)?.ahead?.[pair], more = (plan?.each ?? 0) * (good.length - 20); error.remove();
     if (!plan?.tests) return start();
-    const say = el("div", { className: "train-ahead", role: "group", ariaLabel: "What training sets going" }, plan.note ? el("p", { textContent: plan.note }) : null, el("p", { textContent: `Learns from these ${good.length} runs, then does up to ${plan.tests} test runs: ${plan.cases} for its own score, the rest with other brains on the same starts, to compare.${plan.first == null ? "" : ` That takes at least ${min(plan.first + more)}, all of it at least ${min(plan.all + more)}, longer when the computer is busy.`}` }));
+    const follow = `Up to ${plan.tests} test runs follow: ${plan.cases} for its own score, the rest to compare it with other brains.`;
+    const say = el("div", { className: "train-ahead", role: "group", ariaLabel: "What training sets going" }, plan.note ? el("p", { textContent: plan.note }) : null, ...reach(good, plan, own),
+      el("p", {}, ...plan.first == null ? [follow] : [`The score takes at least ${min(plan.first + more)}, everything together at least ${min(plan.all + more)}, longer when the computer is busy.`, info("the test runs", () => el("p", { textContent: follow }))]));
     const yes = el("button", { type: "button", className: "main", textContent: "Start training", onclick: () => { say.remove(); start(); } });
     say.append(el("div", {}, yes, el("button", { type: "button", className: "link", textContent: "Not now", onclick: () => { say.remove(); button.disabled = false; button.focus(); } })));
     button.disabled = true; (button.closest(where) ?? button).after(say); yes.focus();
@@ -315,5 +339,5 @@ function trainOn(good, ask, fits, where) {
   };
   return button;
 }
-export const trainButton = (b, done) => trainOn(done.filter((r) => r.passed), { batch: b.id }, b.kind === "many", ".top");
+export const trainButton = (b, done) => trainOn(done.filter((r) => r.passed), { batch: b.id }, b.kind === "many", ".top", b.config.own);
 export const trainRuns = (picked) => trainOn(picked, { runs: picked.map((r) => r.id) }, picked.every((r) => r.passed), "div");

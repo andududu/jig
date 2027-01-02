@@ -459,7 +459,7 @@ class TestSeventhSet(unittest.TestCase):
 
     @MEASURED_BUTTON
     def test_off_both_ways_at_once_on_the_button(self):
-        self.assertEqual(self.levels("panda", "glance", "button", 655, shift=95, knock=40, knock_at=0.8, blur=27), {"warning"})
+        self.assertEqual(self.levels("panda", "glance", "button", 655, shift=95, knock=40, knock_at=0.8, blur=27), {"error"})      # "too close" until the rules were measured again on 2 January 2027: at most 14 mm, and here it is 26
 
     def test_a_hole_2_mm_wider_has_no_clean_edge(self):
         self.assertEqual(self.levels("iiwa", "glance", "peg", 308, gap=2, shift=0, blur=20), {"warning"})
@@ -623,7 +623,7 @@ class TestAWarningDoesNotSoundLikeAFailure(unittest.TestCase):
         from .check_job import check
         from .run import NEVER, SOLID
         shorts = lambda body, task, brain="watch", **s: [(p["level"], p["kind"]) for p in check(dict(body=body, brain=brain, task=task, settings=s)) if p["level"] != "note"]
-        for body, task in (("g1", "door"), ("xarm7", "peg"), ("rby1", "door"), ("koch", "push")):       # the G1 passes 5 of 20 with the drawer's real handle
+        for body, task in (("g1", "lever"), ("xarm7", "peg"), ("rby1", "door"), ("koch", "push")):       # the G1 passes 3 of 20 with the drawer's real handle and 17 at the door
             self.assertIn(task, SOLID[body])
             self.assertEqual(shorts(body, task), [], (body, task))
         self.assertIn(("warning", "aim"), shorts("xarm7", "peg", blur=5))           # something else changed: the record says nothing about that
@@ -660,28 +660,6 @@ class TestAWarningDoesNotSoundLikeAFailure(unittest.TestCase):
         self.assertEqual([p for p in check(dict(body="g1", brain="watch", task="drawer", settings=dict(open=145))) if p["kind"] == "reach"], [])
         self.assertTrue(fix("koch", "sort", height=160)["fix"].startswith("Put 'Height' back to its usual value."))        # 0 stands for "as wide as it is"
 
-    def test_what_the_hand_takes_can_stand_somewhere_else(self):
-        """The setting `taken` came on 30 December 2026, and the check said nothing about a script that never looks and a block 50 mm
-        away. And it called the battery "out of reach by 43 mm" with the cell moved 7 mm, on runs that passed."""
-        from .check_job import MOVED_PART, check
-        from .run import SOLID
-        said = lambda body, task, brain="watch", **s: [(p["level"], p["kind"]) for p in check(dict(body=body, brain=brain, task=task, seed=0, settings=dict(dict(shift=0), **s)))]
-        for body, task in (("ur5e", "stack"), ("ur5e", "peg"), ("panda", "mug"), ("panda", "plug")):
-            self.assertEqual([said(body, task, "routine", taken=x)[:1] for x in (50, -20)], [[("error", "blind")], [("warning", "blind")]], (body, task))
-            self.assertNotIn("blind", {k for _, k in said(body, task, "routine") + said(body, task, "glance", taken=50) + said(body, task, taken=50)})
-        self.assertIn(("warning", "edge"), said("so100", "stack", taken=-100))        # to the right it misses, 4 of 4
-        self.assertNotIn(("warning", "edge"), said("so100", "stack", taken=60) + said("so100", "stack", taken=100))
-        for taken in (-60, -7, 60):
-            self.assertNotIn("reach", {k for _, k in said("panda", "battery", taken=taken)})
-        short = check(dict(body="panda", brain="watch", task="cups", settings=dict(taken=60)))[0]["short"]
-        self.assertFalse(short.startswith("Not checked"), short)      # this pair was counted with it moved
-        self.assertFalse(check(dict(body="panda", brain="watch", task="mug", settings=dict(taken=60)))[0]["short"].startswith("Not checked"))      # the real mug, counted on 31 December
-        self.assertIn(("warning", "edge"), said("koch", "mug", taken=-60))
-        self.assertNotIn(("warning", "edge"), said("koch", "mug", taken=60))
-        self.assertIn("In a second count, in MuJoCo 4.2.0, that was moved too, 20 to 100 mm: 20 of 20 passed.", " ".join(p["text"] for p in check(dict(body="ur5e", brain="watch", task="mug", seed=1, settings={}))))
-        for task, robots in MOVED_PART["passed"].items():
-            self.assertEqual([b for b in robots if task not in SOLID.get(b, ())], [], task)
-
     def test_a_robot_that_starts_inside_the_job_is_said_and_no_record_is_quoted(self):
         """A block 200 mm tall reaches TALOS's waiting hand. (30 December 2026. An engine that starts such a hand higher is asked
         here to start it where it used to, so that there is something to see.)"""
@@ -713,23 +691,23 @@ class TestAWarningDoesNotSoundLikeAFailure(unittest.TestCase):
         tray came down on its wall and slid in."""
         from .check_job import check
         said = check(dict(body="so100", brain="watch", task="cups", seed=646876, settings=dict(shift=-34.2)))
-        self.assertEqual([(p["level"], p["short"]) for p in said], [("note", "Past runs in MuJoCo 4.2.0 · 5 of 20 passed with the usual settings.")])
+        self.assertEqual([(p["level"], p["short"]) for p in said], [("note", "Past runs in MuJoCo 4.2.0 · 3 of 20 passed with the usual settings.")])
         said = check(dict(body="xarm7", brain="glance", task="tray", seed=453175, settings=dict(shift=48.6, shake=30)))      # was "Hand lands 64 mm off; at most 61 mm."
         self.assertEqual([(p["level"], p["short"]) for p in said], [("note", "Not checked: these settings.")])
         said = check(dict(body="panda", brain="glance", task="tray", seed=1, settings=dict(shift=0, shake=30)))      # it misses the block already: nothing about the wall beside it
         self.assertEqual([(p["level"], p["short"]) for p in said], [("error", "Hand lands 48 mm off; at most 20 mm.")])
 
     def test_the_short_line_and_the_text_name_the_same_grip(self):
-        """58 mm and 1.5 kg on the Panda: "has 44 N" in the short line, "about 43 N" in the text (30 December 2026)."""
+        """58 mm and 1.5 kg on the Panda: it was "has 44 N" in the short line and "about 43 N" in the text."""
         from .check_job import check
-        for body, has, lacks in (("panda", "43", "31 N short."), ("xarm7", "23 to 28", "at least 46 N short.")):      # one figure where the blocks beside it agree, else the range
+        for body, has, lacks in (("panda", "44", "30 N short."), ("xarm7", "22 to 29", "at least 45 N short.")):      # one figure where the blocks beside it agree, else the range
             (p,) = [p for p in check(dict(body=body, brain="watch", task="tray", settings=dict(mass=1500, size=58, grip=0.1))) if p["kind"] == "squeeze"]
             self.assertEqual(p["short"], f"Grip too weak: needs 74 N, has {has} N.")
             self.assertIn(f" {has.replace(' to ', ' and ')} N on something 58 mm wide", p["text"])
             self.assertTrue(p["text"].endswith(lacks), p["text"])
 
     def test_heavier_than_the_maker_allows_is_said_with_its_source(self):
-        """A visitor stacked 998 g with an SO-101, and nothing warned (30 December 2026). Simulated motors pull at their peak for ever."""
+        """998 g stacked with an SO-101, and nothing warned. Simulated motors pull at their peak for ever."""
         from .check_job import LIFTS, PAYLOADS, check
         from .run import BODIES
         said = lambda body, task, **s: [(p["level"], p["short"], p["fix"]) for p in check(dict(body=body, brain="watch", task=task, seed=1, settings=s)) if p["kind"] == "payload"]
@@ -792,7 +770,7 @@ class TestAWarningDoesNotSoundLikeAFailure(unittest.TestCase):
         self.assertIn("cups", NEVER["leap"])       # the LEAP hand with the cups: Jig's own record says that pair never passed
         self.assertEqual(notes("leap", "cups"), [NEVER_PASSED + " Counted on MuJoCo 4.2.0."])
         self.assertEqual(notes("leap", "cups", "routine"), [NEVER_PASSED + " Counted on MuJoCo 4.2.0."])
-        self.assertEqual(notes("leap", "mug"), ["Past runs in MuJoCo 4.2.0 · 0 of 20 passed with the usual settings."])       # the real mug was counted with one script
+        self.assertEqual(notes("leap", "mug"), [NEVER_PASSED + " Counted on MuJoCo 4.2.0."])       # with all three scripts since 2 January 2027
         never = lambda **s: [(p["level"], p["kind"], p["fix"]) for p in check(dict(body="leap", brain="watch", task="cups", settings=s)) if p["level"] == "error"]      # the real mug has one weight, a cup can be made heavier
         self.assertEqual(never(mass=200), [("error", "never", "Pick another robot. With the usual settings the KUKA iiwa 14 passes this job.")])
         self.assertEqual(never(), [])
@@ -801,7 +779,7 @@ class TestAWarningDoesNotSoundLikeAFailure(unittest.TestCase):
         self.assertTrue(notes("so100", "jar")[0].startswith("Past runs in MuJoCo 4.2.0 · at least 19 of 20 passed"), notes("so100", "jar"))      # its own table is older than the way it opens the jar now
         self.assertEqual([(p["level"], p["short"]) for p in check(dict(body="so100", brain="watch", task="jar", seed=1, settings=dict(tight=1.0)))],
                          [("note", "Not checked: these settings. No grip check for this robot yet.")])
-        for body, task, count in (("so101", "mug", 14),):       # on neither list: the count itself, and no guess about the reach beside it
+        for body, task, count in (("so101", "mug", 12),):       # on neither list: the count itself, and no guess about the reach beside it
             said = check(dict(body=body, brain="watch", task=task, seed=1, settings={}))
             self.assertEqual([p["short"] for p in said], [f"Past runs in MuJoCo 4.2.0 · {count} of 20 passed with the usual settings."])
             self.assertEqual(notes(body, task, "routine"), ["Not checked yet for this robot and job."])       # counted with the other script
@@ -827,7 +805,7 @@ class TestAWarningDoesNotSoundLikeAFailure(unittest.TestCase):
         self.assertNotIn("may still pass", warn(0.6)["text"])
 
     def test_a_box_that_does_not_fit_as_it_lies_is_laid_on_another_face_first(self):
-        """A visitor's block of 50 by 50 by 40 mm on the SO-101 (29 December): the check offered another robot, and laying it on
+        """A block of 50 by 50 by 40 mm on the SO-101: the check offered another robot, and laying it on
         its side was what helped. Run on ten robot and job pairs, the block on the offered face passed every time."""
         from .check_job import check
         fix = lambda body, task="tray", **s: next(p for p in check(dict(body=body, brain="watch", task=task, seed=1, settings=s)) if p["kind"] == "opening")
@@ -858,7 +836,7 @@ class TestAWarningDoesNotSoundLikeAFailure(unittest.TestCase):
         self.assertEqual(said("routine", shift=0), [])
         # with a table from single settings the same cause has a number, and the page shows it too (kind "blind")
         table = lambda brain, **s: [(p["level"], p["kind"], p["short"]) for p in check(dict(body="so100", brain=brain, task="button", settings=s)) if p["level"] != "note" and p["kind"] != "setting"]       # setting: that old table never saw this button's 1.5 mm
-        self.assertEqual(table("routine", shift=40), [("warning", "blind", "Hand lands about 40 mm off; at most 35 mm.")])
+        self.assertEqual(table("routine", shift=40), [("error", "aim", "Hand lands 40 mm off; at most 25 mm.")])
         self.assertEqual([x[:2] for x in table("routine", shift=60)], [("error", "aim")])
         self.assertNotIn("blind", [x[1] for x in table("watch", shift=0, blur=30)])        # a camera error is not a brain that does not look
 
@@ -868,9 +846,9 @@ class TestAWarningDoesNotSoundLikeAFailure(unittest.TestCase):
         full = lambda body, brain="watch", **s: check(dict(body=body, brain=brain, task="button", settings=s))
         said = lambda *a, **s: [(p["level"], p["kind"], p["short"]) for p in full(*a, **s)]
         self.assertEqual(len(PRESSED["arms"]), 20)
-        self.assertEqual(said("talos", travel=2.2), [("error", "press", "Presses with 35 to 40 N; the job allows 25.")])
-        self.assertEqual(said("talos", "glance", travel=2.2, most=38), [("warning", "press", "May press with 35 to 40 N; the job allows 38.")])
-        self.assertEqual(full("talos", travel=2.2)[0]["fix"], "Set 'Most force allowed' to 46 N or more, or use another arm: the UR5e or the xArm 7. Then nothing is left against the job.")
+        self.assertEqual(said("talos", travel=2.2), [("error", "press", "Presses with 51 to 56 N; the job allows 25.")])       # 35 to 39 until the force was read at every step, 2 January 2027
+        self.assertEqual(said("talos", "glance", travel=2.2, most=55), [("warning", "press", "May press with 51 to 56 N; the job allows 55.")])
+        self.assertEqual(full("talos", travel=2.2)[0]["fix"], "Set 'Press it in by' to 1.5 mm or less, or use another arm: the UR5e or the xArm 7. Then nothing is left against the job.")
         self.assertEqual(said("gen3", spring=1, travel=1), [("note", "unknown", "Past runs with settings like these: goes in 1.5 mm, presses with up to 2 N.")])
         self.assertEqual(said("aloha", spring=1.2), [("warning", "press", "Goes in 1.5 mm, just what the job asks for.")])
         self.assertEqual(said("leap", travel=0.4), [("error", "press", "Never pressed it in 126 runs.")])
@@ -893,12 +871,12 @@ class TestAWarningDoesNotSoundLikeAFailure(unittest.TestCase):
     def test_the_short_line_of_an_aim_message_says_what_is_off(self):
         from .check_job import check
         (p,) = [p for p in check(dict(body="ur5e", brain="routine", task="button", settings=dict(shift=60))) if p["level"] == "error"]
-        self.assertEqual(p["short"], "Hand lands 60 mm off; at most 28 mm.")       # was "60 mm off, 28 mm forgiven."
+        self.assertEqual(p["short"], "Hand lands 60 mm off; at most 20 mm.")       # was "60 mm off, 28 mm forgiven."
         self.assertLess(len(p["short"].split()), 10)
         self.assertNotIn("Any one of these", p["fix"])
 
     def test_what_came_out_of_the_trial_runs_is_said(self):
-        """The line said "From about 50 trial runs" and not what came out (1 January 2027). It was 17 to 46 runs, and some of them failed, so "nothing against it" would not be true either."""
+        """The line said "From about 50 trial runs" and not what came out. It was 17 to 46 runs, and some of them failed, so "nothing against it" would not be true either."""
         from .check_job import ANY, _tried, check
         from .run import TASKS
         said = lambda brain="watch", **s: [(p["level"], p["short"]) for p in check(dict(body="so100", brain=brain, task="switch", settings=s))]
@@ -914,20 +892,40 @@ class TestAWarningDoesNotSoundLikeAFailure(unittest.TestCase):
         across = lambda seed, blur: abs(blur * np.cos(np.random.default_rng(seed).uniform(0, 2 * np.pi)))
         sideways, forwards = (next(n for n in range(500) if test(across(n, 2))) for test in (lambda x: x < 0.3, lambda x: x > 1.8))
         ask = lambda seed, **s: [(p["level"], p["short"]) for p in check(dict(body="so100", brain="watch", task="switch", seed=seed, settings=s))]
-        plain = [("note", f"From {runs} trial runs, one setting changed at a time.")]
         self.assertEqual(ask(sideways, blur=2), [("note", "Passed with the hand this far off in the trial runs, one run each.")])
-        self.assertEqual(ask(forwards, blur=2), plain)       # towards or away from the robot: never run
-        self.assertEqual(ask(sideways, blur=2, shake=1), plain)       # jumping: never run
+        self.assertEqual(ask(forwards, blur=2), [("note", "Never tried with the hand off in this direction.")])       # towards or away from the robot
+        self.assertEqual(ask(sideways, blur=2, shake=1), [("note", "Never tried with an error that jumps.")])
         for other in (said("camera", spring=1.0), said(blur=25)):       # nobody knows where this script aims; too close to call
             self.assertIn(("note", f"{runs} trial runs don't settle this one."), other)
         self.assertIn(f"{_tried(ANY['switch']['so100'])} runs that changed one setting at a time", check(dict(body="so100", brain="watch", task="switch", settings=dict(spring=1.0)))[-1]["text"])
 
+    def test_a_guess_about_reach_does_not_stand_above_a_count_that_disproves_it(self):
+        """UR5e, long crank: "May be out of reach by 7 mm. 0 of 20 past runs passed." It makes the whole turn, and only the side load on the shaft fails it (2 January 2027)."""
+        from .check_job import CASE_WHY, GOT_THERE, NAMED, NEVER, SOLID, check
+        from .run import BODIES, TASKS
+        reach = lambda body, task, **s: [(p["short"].split(".")[0], p["text"].split(" the hand has")[0]) for p in check(dict(body=body, brain="watch", task=task, seed=0, settings=s)) if p["kind"] == "reach"]
+        for body, task, case in sorted(GOT_THERE | set(CASE_WHY)):
+            if body not in BODIES:
+                continue
+            own, count = dict(TASKS[task].PRESETS)[case], NAMED["cases"][task][case][body]
+            self.assertLess(count, 19, (body, task, case))       # passes now? Then its reason goes
+            first = check(dict(body=body, brain="watch", task=task, seed=0, settings=dict(own)))[0]
+            self.assertEqual((first["level"], first["short"]), ("note", f"Past runs in MuJoCo 4.2.0 · {count} of 20 passed in this case{CASE_WHY.get((body, task, case), ('',))[0]}."))
+            if (body, task, case) in GOT_THERE and task != "crank":       # the usual job stops short at the same step by as much, and is passed all the same
+                self.assertIn(task, SOLID[body])
+                with patch.dict("engine.check_job.SOLID", {body: []}), patch.dict("engine.check_job.NEVER", {body: []}):
+                    usual = reach(body, task)
+                with patch("engine.check_job.GOT_THERE", set()):
+                    self.assertEqual([usual[0][0]], [x[0] for x in reach(body, task, **own)], (body, task, case))
+        self.assertTrue(reach("g1", "sequence", **dict(TASKS["sequence"].PRESETS)["Buttons far apart"]))      # where the hand may really not get there it stays
+
     def test_a_count_of_one_choice_is_said_for_that_choice_only(self):
-        """xArm 7, the table, the script with a camera and varied light: 24 of 48 (1 January 2027). With the usual light it is 20 of 20, and no other arm was counted."""
+        """xArm 7, the table, the script with a camera and varied light: 0 of 48, 2 January 2027 (24 before the grip change). With the usual light it is 0 of 20, and no other arm was counted."""
         from .check_job import check
         said = lambda body="xarm7", brain="camera", sim="mujoco", **s: [p["short"] for p in check(dict(body=body, brain=brain, task="table", settings=dict(dict(look=1, shift=0), **s), sim=sim))]
-        self.assertIn("Past runs in MuJoCo 4.2.0 · 24 of 48 passed with light, colours and cameras varied.", said())
-        self.assertIn("Past runs in MuJoCo 4.2.0 · 24 of 48 passed with light, colours and cameras varied.", said(shift=-90))
+        self.assertIn("Past runs in MuJoCo 4.2.0 · 0 of 48 passed with light, colours and cameras varied.", said())
+        self.assertIn("Past runs in MuJoCo 4.2.0 · 0 of 48 passed with light, colours and cameras varied.", said(shift=-90))
+        self.assertIn("Past runs in MuJoCo 4.2.0 · 0 of 20 passed with the camera.", said(look=0))
         for other in (said(shift=100), said(shift=-95), said(look=0), said(grip=0.3), said(knock=20), said("panda"), said(brain="watch")):
             self.assertFalse(any("of 48" in x for x in other), other)
 

@@ -1,0 +1,1 @@
+Our own model (the authors of Jig), built from the sizes in MPD's dimensioned drawing of the BCAAPC, revision L. Nothing of a maker's own file is in it.

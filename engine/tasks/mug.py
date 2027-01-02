@@ -2,7 +2,7 @@ import numpy as np
 
 from .. import props
 from ._finish import left
-from .base import BLUE, CYL, WOOD, Step, Task, box, fixed, loose
+from .base import BLUE, CYL, NO_TWIST, WOOD, Step, Task, box, fixed, loose
 
 PRODUCT = "mug_ycb_025"
 USE = props.product(PRODUCT)["use"]
@@ -49,7 +49,7 @@ class Mug(Task):
         box(rack, (0.085, 0.065, 0.008), (0, -0.025, -0.162), WOOD)
         box(rack, (0.022, 0.016, 0.09), (0, 0.016, -0.064), WOOD)
         rack.add_geom(name="peg", type=CYL, size=(0.009, length / 2, 0), pos=(0, -length / 2, 0),
-                      euler=(np.pi / 2, 0, 0), rgba=BLUE, priority=3, condim=6, friction=(0.9, 0.005, 0.004), solref=(0.006, 1))
+                      euler=(np.pi / 2, 0, 0), rgba=BLUE, priority=3, condim=6, friction=(0.9, NO_TWIST, 0.004), solref=(0.006, 1))
 
         mug = loose(w, "mug", u["mug"])
         mug.quat = self.QUAT

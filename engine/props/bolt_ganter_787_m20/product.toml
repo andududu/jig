@@ -1,0 +1,48 @@
+# Origin in the middle of the bolt's free end, z up along it, its head down. SI units.
+thing = "M20 T-slot bolt, 80 mm"
+maker = "Otto Ganter"
+product = "T-slot bolt DIN 787, steel"
+part_number = "DIN 787-22-M20-80"
+page = "https://www.ganternorm.com/en/products/3.2-Mounting-Positioning-Leveling-with-Retaining-Cables-Screws-Clamping-and-Supporting-Elements/Nuts-Bolts-for-T-Slots/DIN-787-T-slot-bolts?artikelnr=787-22-M20-80"
+mass_g = 327.048
+built = "built from the maker's catalogue"
+source = "Ganter data sheet DIN 787, row 22, M 20, 80 - 55"
+source_url = "https://live-katalog.ganternorm.com/pdf/ganter/en/787.pdf"
+date = "2027-01-01"
+licence = "our own model"
+credit = ""
+may_be_shared = true
+terms = "Ganter reserves its rights in the drawing and the CAD file. Only the sizes are used. Nothing of a file of theirs is in here."
+terms_url = "https://www.ganternorm.com/en/footer/information/general-terms-and-conditions-business-customer"
+
+[basis]
+here = ["The faces of the two threads don't touch here. Once the nut stands straight on the bolt's end it is led down 2.5 mm per turn, so the thread can't jam or cross."]
+maker = ["80 mm long with 55 mm of thread, head 35 mm square and 14 mm high, for a 22 mm slot.", "Steel, property class 8.8, forged and blackened."]
+measured = []
+standard = ["M20 without a pitch means the coarse thread of ISO 261, 2.5 mm per turn. The thread's two diameters are those of ISO 724."]
+derived = ["It weighs 327 g here, worked out from the shape with 7.85 g/cm³ for steel. Ganter's page gives 320 g."]
+guess = ["how high the square neck under the thread is; it stands in the slot and can't be seen", "the chamfer on its end"]
+friction = "not known"
+
+[use]
+length = 0.080
+thread = 0.055
+major = 0.010         # radius over the thread
+minor = 0.0084665     # radius at the foot of the thread
+head = 0.035
+head_height = 0.014
+slot = 0.022
+pitch = 0.0025
+
+[whole]
+com = [-4.66717e-08, -1.67531e-06, -0.0618017]
+inertia = [0.000278107, 0.000278108, 3.76513e-05, -1.05544e-11, -1.79813e-08, 1.11521e-08]
+
+[[part]]
+name = "bolt"
+mass = 0.327047918
+com = [-4.66717e-08, -1.67531e-06, -0.0618017]
+inertia = [0.000278107, 0.000278108, 3.76513e-05, -1.05544e-11, -1.79813e-08, 1.11521e-08]
+colour = [0.24, 0.25, 0.27]
+shine = 0.45
+touch = []

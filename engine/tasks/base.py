@@ -7,6 +7,7 @@ import mujoco
 import numpy as np
 
 from ..brains import Step
+from ..props import NO_TWIST
 
 BOX, CYL = mujoco.mjtGeom.mjGEOM_BOX, mujoco.mjtGeom.mjGEOM_CYLINDER
 SLIDE, FREE = mujoco.mjtJoint.mjJNT_SLIDE, mujoco.mjtJoint.mjJNT_FREE
@@ -52,7 +53,7 @@ def box(body, size, pos=(0, 0, 0), rgba=GREY, mass=None, friction=1.0, rank=2, *
 
     Without the rank MuJoCo would use the fingertip's friction and ignore the object's.
     """
-    geom = body.add_geom(type=BOX, size=size, pos=pos, rgba=rgba, friction=(friction, 0.01, 0.001), condim=4,
+    geom = body.add_geom(type=BOX, size=size, pos=pos, rgba=rgba, friction=(friction, NO_TWIST, 0.001), condim=4,
                          priority=rank, solref=(0.004, 1), solimp=(0.95, 0.99, 0.001, 0.5, 2), **kw)
     if mass is not None:
         geom.mass = mass

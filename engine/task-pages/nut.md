@@ -1,6 +1,6 @@
 # Thread a nut onto a bolt (`nut`)
 
-Lower the orange nut onto the upright bolt. Turn it clockwise once and leave it seated. Once aligned, each turn lowers it by the set pitch. Thread faces do not touch in this model, so threads cannot cross or jam. All settings are estimates.
+Set the nut on the end of the bolt, turn it clockwise once and let go. Each turn takes it 2.5 mm further down. The faces of the threads do not touch in this model, so they cannot cross or jam.
 
 ## What the controller sees
 
@@ -8,12 +8,12 @@ In `act(now)`, positions are (x, y, z) in metres. The table is at z = 0. The las
 
 | Reading | Point on the object | Usual position (m) |
 | --- | --- | --- |
-| `now.seen["nut"]` | Centre of the hex nut | `(0.45, -0.15, 0.016)` |
-| `now.seen["bolt"]` | Centre of the seating face at the foot of the bolt | `(0.45, 0.12, 0.04)` |
+| `now.seen["nut"]` | Centre of the hex nut | `(0.45, -0.15, 0.015)` |
+| `now.seen["bolt"]` | Middle of the bolt's free end | `(0.45, 0.12, 0.1)` |
 
 `shift` moves `nut` along y by 60 mm by default. `blur` and `shake` affect the reported x and y.
 
-**Where to aim.** The bolt moves half the shift in the opposite direction. Only the nut gets knocked. Centre the nut over the bolt, then lower its centre to 16 mm plus one pitch above the seat. Turn clockwise in three strokes, opening and resetting the wrist between strokes. On the standard starts the xArm 7 missed twice when its last grip pushed the nut just beyond the assumed 1 mm of vertical play. Hold your nut against each side of the thread in turn without rotating it and measure the change in height with calipers. See [the model and limits](../NUT.md).
+**Where to aim.** The bolt moves half the shift in the opposite direction. Only the nut gets knocked. Centre the nut over the bolt and lower its centre to 12.5 mm above `bolt`: there it sits on the end. Turn clockwise in three strokes, opening and resetting the wrist between strokes. One turn takes the nut 2.5 mm further down. See [the model and limits](../NUT.md).
 
 ## What passes
 
@@ -22,10 +22,10 @@ Every check must hold at every reading in the stated time, 50 readings per secon
 | Check | Required at the defaults | When |
 | --- | --- | --- |
 | Clockwise turn on the thread (`angle`) | At least 350 degrees | Last 0.5 s |
+| Nut further down the bolt (`down`) | At least 2.2 mm | Last 0.5 s |
 | Nut centred on the bolt (`off`) | At most 1 mm | Last 0.5 s |
 | Nut level (`lean`) | At most 2 degrees | Last 0.5 s |
-| Nut against the seat (`gap`) | At most 0.2 mm | Last 0.5 s |
-| Nut still with the hand clear (`released`) | At least 1 nut | Last 0.5 s |
+| Nut stays with the hand clear (`released`) | At least 1 nut | Last 0.5 s |
 
 ## Copy this job
 
@@ -37,9 +37,8 @@ body: ur5e
 brain: watch
 task: nut
 settings:
-  pitch: 8 mm
   drag: 0.05 N m
-  grip: 0.9
+  grip: 0.5
 ```
 
 ## Settings
@@ -48,9 +47,8 @@ Limits include both ends. The step is for the slider. A dash means no unit. A Py
 
 | Setting | Meaning | Unit | Default | Limits | Step | Between steps? |
 | --- | --- | --- | ---: | --- | ---: | --- |
-| `pitch` | Travel per turn | mm | 8 | 4 to 10 | 0.5 | Yes |
-| `drag` | Resistance to turning | N m | 0.05 | 0.01 to 1 | 0.01 | Yes |
-| `grip` | Nut friction | — | 0.9 | 0.05 to 1.5 | 0.05 | Yes |
+| `drag` | Resistance to turning | N m | 0.05 | 0.01 to 3 | 0.01 | Yes |
+| `grip` | Nut friction | — | 0.5 | 0.05 to 1.5 | 0.05 | Yes |
 
 ### Shared settings
 

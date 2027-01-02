@@ -2,6 +2,7 @@ import mujoco
 import numpy as np
 
 from ._finish import left
+from ._peak import peak
 from .base import CYL, DARK, GREEN, ORANGE, Step, Task, box, fixed
 
 
@@ -35,13 +36,13 @@ class Switch(Task):
         return self.free_wrist([
             Step("Reach over the green end", lambda v: at(v, 0.12), grip=1),
             Step("Lower the fingers", lambda v: at(v, 0.033), grip=1, speed=0.15),
-            Step("Tip the rocker", lambda v: at(v, 0.003), grip=1, speed=0.04, tol=0.001, wait=0.15, limit=1.2),
+            Step("Tip the rocker", lambda v: at(v, 0.003), grip=1, speed=0.02, tol=0.001, wait=0.15, limit=2.4),
             Step("Lift clear", lambda v: at(v, 0.15), grip=1, speed=0.2),
         ])
 
     def measure(self, m, d):
         angle = np.degrees(d.joint("pivot").qpos[0])
-        return dict(angle=angle, force=self.load(m, "off end") + self.load(m, "on end"),
+        return dict(angle=angle, force=peak(self, lambda: self.load(m, "off end") + self.load(m, "on end")),
                     flipped=left(self, m, angle >= self.s["throw"] / 2 - 1))
 
     def checks(self):

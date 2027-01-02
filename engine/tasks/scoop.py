@@ -1,7 +1,7 @@
 import mujoco
 import numpy as np
 
-from .base import BLUE, GREEN, GREY, ORANGE, Step, Task, box, fixed, loose
+from .base import BLUE, GREEN, GREY, NO_TWIST, ORANGE, Step, Task, box, fixed, loose
 
 
 def dish(w, name, pos, x, y, color):
@@ -38,7 +38,7 @@ class Scoop(Task):
             pos = u["tub"] + [0.060 + 0.025 * (i // 5), 0.026 * (i % 5 - 2), 0.006 + r]
             bead = loose(w, f"bead{i}", pos)
             bead.add_geom(type=mujoco.mjtGeom.mjGEOM_SPHERE, size=(r, 0, 0), rgba=ORANGE,
-                          mass=0.003 * (r / 0.009) ** 3, condim=6, priority=3, friction=(0.35, 0.0005, 0.0007), solref=(0.004, 1))
+                          mass=0.003 * (r / 0.009) ** 3, condim=6, priority=3, friction=(0.35, NO_TWIST, 0.0007), solref=(0.004, 1))
 
     def steps(self):
         # Tip the lip up a little if beads roll off during the lift.

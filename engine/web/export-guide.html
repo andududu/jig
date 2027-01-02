@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- From EXPORT.md (786e207897fea5143136458f5c3200868233c3b4a0d47fa7a400d40de54253b8). Run python -m engine.guide_pages. -->
+<!-- From EXPORT.md (43a0982b892f8f460b255db35cd44572352a58bb2b6a6a0ca5a6033edad60687). Run python -m engine.guide_pages. -->
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -37,10 +37,10 @@ python -m engine.test_export tray-data
 <p>LeRobot writes one episode per attempt, including failures. Each row pairs a reading with the command the brain gave at that instant. The simulator makes decisions 50 times a second. The export takes every fifth decision and both camera pictures at that instant, giving 10 frames a second. The frames are evenly spaced, including during pauses.</p>
 <p><strong>Keep frames where the arm barely moves.</strong> The fingers can close in just a few frames as the arm slows down. Dropping those frames can hide the grasp.</p>
 <ul>
-<li><code>observation.state</code> holds hand x, y and z in metres, hand turn in radians, gripper closure from 0 open to 1 shut, then the measured joint angles in radians. On the Panda those are <code>r_joint1</code> through <code>r_joint7</code>. The actual joint names are in the feature metadata for each arm.</li>
+<li><code>observation.state</code> holds hand x, y and z in metres, hand turn in radians, gripper closure from 0 open to 1 shut, then the measured joint angles in radians. On the Panda those are <code>r_joint1</code> through <code>r_joint7</code>. The actual joint names are in the feature metadata for each arm. In a job for two hands the position is that of the hand that moved last. The turn, the closure and the joint angles are always the first arm's; the second arm's aren't in the dataset yet.</li>
 <li><code>observation.environment_state</code> holds the position sensor readings, including the selected sensor error, in metres. The tray job lists the block and then the tray, each in x, y, z order.</li>
 <li><code>observation.images.top</code> and <code>observation.images.front</code> are simulated colour video. The sensor error changes the reported positions, not the pictures.</li>
-<li><code>action</code> follows <code>engine.record.COMMAND</code>. It gives the target x, y and z in metres, turn in radians, requested gripper closure and speed limit in metres per second.</li>
+<li><code>action</code> follows <code>engine.record.COMMAND</code>. It gives the target x, y and z in metres, turn in radians, requested gripper closure and speed limit in metres per second. Jobs that lean the hand, such as pouring and scooping, have a seventh number: the tilt away from straight down, in radians. Jobs for two hands end with the hand the command is for, 0 or 1. The names are in the feature metadata.</li>
 <li><code>task</code> names the job. <code>success</code> repeats the attempt's final pass (1) or fail (0) on each row. Keep it out of the policy inputs.</li>
 </ul>
 <h2>Keep test starts separate</h2>

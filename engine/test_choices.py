@@ -38,7 +38,8 @@ class Choices(unittest.TestCase):
                 self.assertEqual(task in rows[body]["none"], passed == 0, f"{body} {task}: {passed} of 20")
         for body, row in rows.items():
             self.assertFalse(set(row["none"]) & (set(row["never"]) | set(SOLID.get(body, ()))), body)       # a robot has one record per job
-        self.assertIn("mug", rows["g1"]["none"])
+        self.assertIn("peg", rows["koch"]["none"])      # passes some starts with another script
+        self.assertIn("mug", rows["g1"]["never"])
         self.assertEqual(rows["g1"]["never"], NEVER["g1"])
 
 

@@ -1,5 +1,5 @@
 // The Runs page: every saved run in a table.
-import { exportRow, ago, api, catalog, changed, download, el, gone as left, keep, LISTS, named, OLD, old, ruled, sheet, trouble, when, word } from "./ui.js";
+import { exportRow, ago, api, catalog, changed, corrected, download, el, gone as left, keep, LISTS, named, older, ruled, sheet, trouble, when, word } from "./ui.js";
 import { portraits } from "./chart.js";
 import { menu } from "./menu.js";
 import "./dots.js";
@@ -13,7 +13,7 @@ const AWAY = "Not on Jig right now";      // the robot
 const picked = new Set();
 let runs = [], sort = "at", down = true, shown = 100, reload, gone = [];
 const at = (r) => r.at ? new Date(r.at * 1000) : when(r.id);
-const text = (r) => [title(r), ...["task", "body", "brain", "sim"].map((k) => named(r.config, k)), ...changed(r.config), ...ruled(r), r.why, r.id, old(r) ? OLD : ""].join(" ").toLowerCase();
+const text = (r) => [title(r), ...["task", "body", "brain", "sim"].map((k) => named(r.config, k)), ...changed(r.config), ...ruled(r), r.why, r.id, older(r)?.short ?? ""].join(" ").toLowerCase();
 
 const search = el("input", { type: "search", placeholder: "Search", ariaLabel: "Search runs" });
 const menus = Object.fromEntries([["result", "Any result"], ["task", "Any task"], ["body", "Any robot"], ["brain", "Any brain"], ["sim", "Any simulator"]].map(([k, any]) => [k, el("select", { ariaLabel: any }, el("option", { value: "", textContent: any }))]));
@@ -132,22 +132,23 @@ function draw() {
   direction.textContent = down ? "↓" : "↑";
   direction.ariaLabel = down ? "Sort ascending" : "Sort descending";
   heads.forEach((h, i) => { if (COLUMNS[i][0] === sort) h.setAttribute("aria-sort", down ? "descending" : "ascending"); else h.removeAttribute("aria-sort"); });
-  body.replaceChildren(...list.slice(0, shown).map((r) => {
+  const lines = sort === "at" && down ? corrected(list) : [];      // one line across the list instead of the same words in every row below it
+  body.replaceChildren(...list.slice(0, shown).flatMap((r, i) => {
     const c = r.config, brain = [named(c, "brain"), c.sim && named(c, "sim")].filter(Boolean).join(", ");
     const settings = [...changed(c), ...ruled(r)].join(" · ");
-    const warnings = [old(r) && OLD, left(r) && AWAY].filter(Boolean).join(" · ");
-    const note = () => warnings ? el("div", { className: "silent", textContent: warnings }) : null;
+    const was = older(r), said = lines.some((l) => l.of === was && i >= l.at), here = lines.filter((l) => l.at === i);
+    const note = () => [was && !said ? el("div", { className: "dim", textContent: was.short }) : null, left(r) ? el("div", { className: "silent", textContent: AWAY }) : null];
     const box = el("input", { type: "checkbox", checked: picked.has(r.id), ariaLabel: "Select this run" }), made = at(r);
     box.onchange = () => { box.checked ? picked.add(r.id) : picked.delete(r.id); tr.classList.toggle("on", box.checked); toolbar(list); tick(list); };
     const tr = el("tr", { className: picked.has(r.id) ? "on" : "" }, el("td", { className: "c-pick" }, box), el("td", { className: "c-face" }, portraits(r.config)),
       el("td", { className: "c-title" }, el("a", { href: "#" + r.id, textContent: title(r) }), r.why || trouble(r) ? oneLine(r.why || trouble(r)) : null,
-        el("div", { className: "dim short" }, `${named(c, "body")}, ${brain}`, settings ? el("span", { className: "says", textContent: settings }) : null, note())),
+        el("div", { className: "dim short" }, `${named(c, "body")}, ${brain}`, settings ? el("span", { className: "says", textContent: settings }) : null, ...note())),
       el("td", { className: "c-result" }, word(r)), el("td", { className: "c-task", textContent: named(c, "task") }),
       el("td", { className: "c-body", textContent: named(c, "body") }), el("td", { className: "c-brain", textContent: brain }),
-      el("td", { className: "c-settings" }, settings.length > 40 ? oneLine(settings) : settings, note()), el("td", { className: "c-seconds", textContent: `${r.seconds.toFixed(1)} s` }),
+      el("td", { className: "c-settings" }, settings.length > 40 ? oneLine(settings) : settings, ...note()), el("td", { className: "c-seconds", textContent: `${r.seconds.toFixed(1)} s` }),
       el("td", { className: "c-at", textContent: ago(made), title: made.toLocaleString() }));
     tr.onclick = (e) => { if (!e.target.closest("a,input,button,.c-pick") && !String(getSelection())) location.hash = "#" + r.id; };
-    return tr;
+    return [...here.map((l) => el("tr", { className: "since" }, el("td", { colSpan: COLUMNS.length + 2, textContent: l.line }))), tr];
   }));
   tick(list);
   table.hidden = !list.length; empty.hidden = !!list.length;

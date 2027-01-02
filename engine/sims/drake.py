@@ -23,19 +23,21 @@ from mujoco import mjtGeom, mjtJoint
 from pydrake.common.eigen_geometry import Quaternion
 from pydrake.geometry import (AddCompliantHydroelasticProperties, AddContactMaterial, AddRigidHydroelasticProperties,
                               Box, Capsule, CollisionFilterDeclaration, Convex, Cylinder,
-                              Ellipsoid, GeometrySet, ProximityProperties, Sphere)
+                              Ellipsoid, GeometrySet, InMemoryMesh, Mesh, ProximityProperties, Sphere)
+from pydrake.common import MemoryFile
 from pydrake.math import RigidTransform, RotationMatrix
 from pydrake.multibody.math import SpatialForce, SpatialVelocity
 from pydrake.multibody.plant import (AddMultibodyPlantSceneGraph, ContactModel, CoulombFriction,
                                      DiscreteContactApproximation, ExternallyAppliedSpatialForce)
 from pydrake.multibody.tree import (FixedOffsetFrame, PdControllerGains, PrismaticJoint, PrismaticSpring,
-                                    RevoluteJoint, RevoluteSpring, RotationalInertia, SpatialInertia)
+                                    RevoluteJoint, RevoluteSpring, RotationalInertia, SpatialInertia, UnitInertia)
 from pydrake.systems.framework import DiagramBuilder
 
 from . import Sim as Base
 
 STIFF = 2e5         # N/m for each surface where two shapes meet at a point. Two in series give 1e5: 20 N sinks in 0.2 mm.
 RUBBER = 1e7        # Pa for moving objects that deform over a contact area, about as hard as a car tyre.
+STRIP = 0.005       # m. The hard side of a grip is cut into pieces no longer than this, see _cut.
 PATCH = os.environ.get("ENGINE_DRAKE_PATCH", "1") == "1"    # flat faces touch over an area, not at one point
 
 
@@ -60,6 +62,66 @@ def _shape(m, g):
         points = m.mesh_vert[m.mesh_vertadr[i]: m.mesh_vertadr[i] + m.mesh_vertnum[i]]
         return Convex(points.T.astype(float), f"mesh{g}")
     raise ValueError(f"Drake: no shape for geom type {t}")
+
+
+def _cut(m, g):
+    """The same box, cylinder or outer hull with its surface cut into small pieces. Each piece of a touch rubs at one point, its middle, and Drake
+    leaves a flat face and the length of a cylinder whole: a battery 1.2 mm from the pads' edge was held against turning with half of
+    what the arithmetic says. None for any other shape."""
+    size, points, faces = m.geom_size[g], [], []
+
+    def sheet(rows):
+        """Two triangles for each field of a grid of points, seen from outside with the first index to the right and the second up."""
+        at, wide, high = len(points), len(rows), len(rows[0])
+        points.extend(p for row in rows for p in row)
+        for i in range(wide - 1):
+            for j in range(high - 1):
+                a, b, c, d = at + i * high + j, at + (i + 1) * high + j, at + (i + 1) * high + j + 1, at + i * high + j + 1
+                faces.extend(((a, b, c), (a, c, d)))
+
+    def steps(half):
+        return np.linspace(-half, half, max(1, int(np.ceil(2 * half / max(STRIP, 2 * size.max() / 12)))) + 1)
+
+    if m.geom_type[g] == mjtGeom.mjGEOM_BOX:
+        for axis in range(3):
+            u, v = (axis + 1) % 3, (axis + 2) % 3
+            for side in (1, -1):
+                rows = [[None] * len(steps(size[v])) for _ in steps(size[u])]
+                for i, x in enumerate(steps(size[u])):
+                    for j, y in enumerate(steps(size[v])):
+                        p = np.zeros(3)
+                        p[axis], p[u], p[v] = side * size[axis], side * x, y
+                        rows[i][j] = p
+                sheet(rows)
+    elif m.geom_type[g] == mjtGeom.mjGEOM_CYLINDER:
+        r, half = size[:2]
+        round_ = [(r * np.cos(t), r * np.sin(t)) for t in np.linspace(0, 2 * np.pi, 65)]
+        sheet([[np.array([x, y, z]) for z in steps(half)] for x, y in round_])
+        for side in (1, -1):
+            sheet([[np.array([0, 0, side * half]), np.array([x, y, side * half])][::-side] for x, y in round_])
+    elif m.geom_type[g] == mjtGeom.mjGEOM_MESH:
+        hull = _shape(m, g).GetConvexHull()
+        corners = np.array([hull.vertex(i) for i in range(hull.num_vertices())])
+        for face in range(hull.num_faces()):
+            e = hull.element(face)
+            ring = corners[[e.vertex(i) for i in range(e.num_vertices())]]
+            for b, c in zip(ring[1:-1], ring[2:]):
+                longest = max(np.linalg.norm(b - ring[0]), np.linalg.norm(c - ring[0]), np.linalg.norm(c - b))
+                n = max(1, int(np.ceil(longest / max(STRIP, 2 * size.max() / 12))))
+                at, row = len(points), lambda i: i * (i + 1) // 2        # rows of points from the first corner to the far side
+                points.extend(ring[0] + (b - ring[0]) * (i - j) / n + (c - ring[0]) * j / n for i in range(n + 1) for j in range(i + 1))
+                for i in range(n):
+                    for j in range(i + 1):
+                        faces.append((at + row(i) + j, at + row(i + 1) + j, at + row(i + 1) + j + 1))
+                        if j < i:
+                            faces.append((at + row(i) + j, at + row(i + 1) + j + 1, at + row(i) + j + 1))
+    else:
+        return None
+    text = "".join("v %.9g %.9g %.9g\n" % tuple(p) for p in points)
+    for a, b, c in faces:
+        if np.linalg.norm(np.cross(points[b] - points[a], points[c] - points[a])) > 1e-14:      # a cap's fields end in its middle: one of the two is no triangle
+            text += f"f {a + 1} {b + 1} {c + 1}\n"
+    return Mesh(InMemoryMesh(mesh_file=MemoryFile(contents=text, extension=".obj", filename_hint=f"cut{g}.obj")))
 
 
 def _resolution(m, g):
@@ -194,12 +256,22 @@ class Sim(Base):
                 motor.set_controller_gains(PdControllerGains(p=kp, d=kv))
             if motor.model_instance() == robot:
                 targets.append((a, scale, m.qpos0[m.jnt_qposadr[j]]))
-        self.locks, self.couplers = {}, {}
+        # Two parts that the job joins in the middle of a run, a nut on its thread, at whatever turn about z they have then. Drake wants to know a
+        # weld's pose beforehand. So the first part carries a small ring that turns about z: it is set to that turn and locked, and the weld is on the ring.
+        rings = {}
+        for e in range(m.neq):
+            if m.eq_type[e] == mujoco.mjtEq.mjEQ_WELD and not m.eq_active0[e] and m.eq_objtype[e] == mujoco.mjtObj.mjOBJ_BODY:
+                ring = plant.AddRigidBody(f"ring{e}", things, SpatialInertia(.001, np.zeros(3), UnitInertia(1e-4, 1e-4, 1e-4)))
+                rings[e] = plant.AddJoint(RevoluteJoint(f"ring{e}", bodies[m.eq_obj1id[e]].body_frame(), ring.body_frame(), [0, 0, 1]))
+        self.locks, self.couplers, self.welds = {}, {}, {}
         self.friction = [(joint, m.jnt_dofadr[j]) for j, joint in joints.items() if m.dof_frictionloss[m.jnt_dofadr[j]]]
         for e in range(m.neq):
             if m.eq_type[e] == mujoco.mjtEq.mjEQ_CONNECT and m.eq_active0[e] and m.eq_objtype[e] == mujoco.mjtObj.mjOBJ_BODY:
                 # Close each finger loop by keeping the two local anchor points together.
                 plant.AddBallConstraint(bodies[m.eq_obj1id[e]], m.eq_data[e, :3], bodies[m.eq_obj2id[e]], m.eq_data[e, 3:6])
+                continue
+            if m.eq_type[e] == mujoco.mjtEq.mjEQ_WELD and not m.eq_active0[e] and m.eq_objtype[e] == mujoco.mjtObj.mjOBJ_BODY and not np.any(m.eq_data[e, :6]):
+                self.welds[e] = rings[e], plant.AddWeldConstraint(rings[e].child_body(), RigidTransform(), bodies[m.eq_obj2id[e]], RigidTransform())
                 continue
             if m.eq_type[e] != mujoco.mjtEq.mjEQ_JOINT or not m.eq_active0[e] or np.any(m.eq_data[e, 2:5]):
                 raise ValueError("Drake: this coupling between parts is of a kind not carried over")
@@ -220,12 +292,14 @@ class Sim(Base):
             # No damping of our own: Drake's default, 50 s/m. We had 1.0, which kSap ignored and which let a grip rattle with kLagged.
             AddContactMaterial(point_stiffness=STIFF, friction=CoulombFriction(rub, rub), properties=props)
             mesh, hand = m.geom_type[g] == mjtGeom.mjGEOM_MESH, m.body(m.geom_bodyid[g]).name.startswith("r_")
+            shape = None
             if PATCH and meshed and not hand and (mesh or loose(m.geom_bodyid[g])):
                 # A thing made of meshes is hard and the pads give way, so that they touch over an area too. One point per
                 # piece let a box turn in the fingers at a fifth of what the same box as a plain shape holds (test_twist.py).
                 # Soft pieces don't work: some of a scan's are so thin that Drake stops.
                 # A loose plain shape in such a scene is hard too: the wire of a battery spring sank 1.7 mm into a soft battery.
                 AddRigidHydroelasticProperties(0.01 if mesh else _resolution(m, g), props)       # a mesh has its own corners; a round shape needs them, or it is a prism
+                shape = _cut(m, g)
             elif PATCH and meshed and hand and not mesh:
                 AddCompliantHydroelasticProperties(_resolution(m, g), RUBBER, props)
             elif PATCH and not mesh:
@@ -235,10 +309,11 @@ class Sim(Base):
                 body = m.geom_bodyid[g]
                 if m.body_weldid[body] == 0 or m.body_mocapid[body] >= 0 or m.body(body).name.startswith("r_"):
                     AddRigidHydroelasticProperties(resolution, props)
+                    shape = _cut(m, g) if hand else None      # a table stays whole: nothing is held by it
                 else:
                     AddCompliantHydroelasticProperties(resolution, RUBBER, props)
             gid = plant.RegisterCollisionGeometry(bodies[m.geom_bodyid[g]], _pose(m.geom_pos[g], m.geom_quat[g]),
-                                                  _shape(m, g), f"shape{g}_{len(self.geom)}", props)
+                                                  shape or _shape(m, g), f"shape{g}_{len(self.geom)}", props)
             self.geom[gid] = g
             if skip:
                 filters[gid] = set(skip)
@@ -292,6 +367,15 @@ class Sim(Base):
                 joint.Unlock(self.ctx)
         for e, constraint in self.couplers.items():
             self.plant.SetConstraintActiveStatus(self.ctx, constraint, bool(self.active[e]))
+        for e, (ring, weld) in self.welds.items():
+            x, y, z = self.m.eq_data[e, 7:10]
+            if self.active[e] and (abs(x) > 1e-6 or abs(y) > 1e-6):
+                raise ValueError("Drake: two parts can only be joined at a turn about z")
+            ring.Unlock(self.ctx)
+            ring.set_angle(self.ctx, 2 * np.arctan2(z, self.m.eq_data[e, 6]))
+            ring.set_angular_rate(self.ctx, 0)
+            ring.Lock(self.ctx)
+            self.plant.SetConstraintActiveStatus(self.ctx, weld, bool(self.active[e]))
         for joint, v in self.friction:
             joint.SetDryFriction(self.ctx, self.m.dof_frictionloss[v])
 

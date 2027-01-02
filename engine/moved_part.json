@@ -3,20 +3,22 @@
  "mujoco": "4.2.0",
  "of": 20,
  "passed": {
-  "battery": {"aloha": 20, "duo": 20, "gen3": 20, "gen3_franka": 20, "iiwa": 20, "iiwa_franka": 20, "panda": 20, "so100": 20, "so101": 20, "ur5e": 20, "ur5e_franka": 20},
-  "clamp": {"duo": 20, "gen3": 20, "gen3_franka": 20, "iiwa": 20, "iiwa_franka": 20, "panda": 20, "rby1": 20, "ur5e": 20, "ur5e_franka": 20, "xarm7": 20},
-  "cups": {"duo": 20, "gen3": 20, "gen3_franka": 20, "iiwa": 20, "iiwa_franka": 20, "panda": 20, "rby1": 20, "talos": 20, "ur5e": 20, "ur5e_franka": 20, "xarm7": 20},
-  "key": {"aloha": 20, "duo": 20, "gen3": 20, "gen3_franka": 20, "iiwa": 20, "iiwa_franka": 20, "panda": 20, "rby1": 20, "ur5e": 20, "ur5e_franka": 20, "xarm7": 20},
+  "battery": {"duo": 20, "gen3": 20, "gen3_franka": 20, "iiwa": 20, "iiwa_franka": 20, "panda": 20, "piper": 20, "ur5e": 20, "ur5e_franka": 20, "xarm7": 20},
+  "clamp": {"duo": 20, "gen3": 20, "gen3_franka": 20, "iiwa": 20, "iiwa_franka": 20, "panda": 20, "piper": 11, "rby1": 20, "ur5e": 20, "ur5e_franka": 20, "xarm7": 20},
+  "cups": {"duo": 20, "gen3": 20, "gen3_franka": 20, "iiwa": 20, "iiwa_franka": 20, "panda": 20, "piper": 20, "rby1": 19, "ur5e": 20, "ur5e_franka": 20, "xarm7": 20},
+  "key": {"aloha": 20, "duo": 20, "gen3": 20, "gen3_franka": 20, "iiwa": 20, "iiwa_franka": 20, "panda": 20, "piper": 20, "rby1": 20, "ur5e": 20, "ur5e_franka": 20, "xarm7": 20},
   "mug": {"aloha": 20, "duo": 20, "gen3": 20, "gen3_franka": 20, "iiwa": 20, "iiwa_franka": 20, "koch": 11, "panda": 20, "piper": 20, "rby1": 20, "ur5e": 20, "ur5e_franka": 20, "xarm7": 20},
-  "peg": {"allegro": 20, "aloha": 20, "duo": 20, "gen3": 20, "gen3_franka": 20, "iiwa": 20, "iiwa_franka": 20, "leap": 20, "panda": 20, "rby1": 20, "talos": 20, "ur5e": 20, "ur5e_franka": 20, "xarm7": 20},
-  "plug": {"aloha": 20, "duo": 20, "gen3": 20, "gen3_franka": 20, "iiwa": 20, "iiwa_franka": 20, "panda": 20, "rby1": 20, "ur5e": 20, "ur5e_franka": 20, "xarm7": 20},
-  "pour": {"aloha": 19, "iiwa": 20, "iiwa_franka": 20, "panda": 20, "ur5e": 20, "ur5e_franka": 20, "xarm7": 20},
-  "stack": {"allegro": 20, "aloha": 20, "duo": 20, "g1": 20, "gen3": 20, "gen3_franka": 20, "iiwa": 20, "iiwa_franka": 20, "leap": 20, "panda": 20, "rby1": 20, "so100": 16, "so101": 16, "talos": 17, "ur5e": 20, "ur5e_franka": 20, "xarm7": 20}
+  "peg": {"aloha": 20, "duo": 20, "gen3": 20, "gen3_franka": 20, "iiwa": 20, "iiwa_franka": 20, "panda": 20, "piper": 20, "rby1": 20, "talos": 20, "ur5e": 20, "ur5e_franka": 20, "xarm7": 20},
+  "plug": {"aloha": 20, "duo": 20, "gen3": 20, "gen3_franka": 20, "iiwa": 20, "iiwa_franka": 20, "panda": 20, "piper": 20, "rby1": 20, "ur5e": 20, "ur5e_franka": 20, "xarm7": 20},
+  "pour": {"iiwa": 20, "iiwa_franka": 20, "panda": 20, "ur5e": 20, "ur5e_franka": 20, "xarm7": 20},
+  "stack": {"allegro": 20, "aloha": 20, "dg5f": 20, "duo": 20, "g1": 18, "gen3": 20, "gen3_franka": 20, "iiwa": 20, "iiwa_franka": 20, "leap": 20, "panda": 20, "piper": 20, "rby1": 20, "so100": 16, "so101": 16, "talos": 15, "ur5e": 20, "ur5e_franka": 20, "xarm7": 20}
  },
  "misses": {
-  "clamp": {},
+  "battery": {},
+  "clamp": {"piper": {"side": "right", "from": 40, "failed": 9, "of": 9}},
   "mug": {"koch": {"side": "right", "from": 40, "failed": 9, "of": 9}},
-  "stack": {"so100": {"side": "right", "from": 85, "failed": 4, "of": 4}, "so101": {"side": "right", "from": 85, "failed": 4, "of": 4}, "talos": {"side": "right", "from": 90, "failed": 3, "of": 3}}
+  "pour": {},
+  "stack": {"g1": {"side": "right", "from": 90, "failed": 2, "of": 3}, "so100": {"side": "right", "from": 85, "failed": 4, "of": 4}, "so101": {"side": "right", "from": 85, "failed": 4, "of": 4}, "talos": {"side": "right", "from": 80, "failed": 5, "of": 5}}
  },
  "second_mac": {},
  "newer": {}

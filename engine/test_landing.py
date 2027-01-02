@@ -62,7 +62,7 @@ class TestLanding(unittest.TestCase):
             self.assertIn("friction that holds", p["text"])
 
     def test_the_xarm_7s_crank_says_that_half_its_count_hangs_on_joint_friction(self):
-        """1 January 2027: the side load lands on the limit, so it is 10 of 20 and not none."""
+        """The side load lands on the limit, so it is 10 of 20 and not none."""
         (p,) = check(dict(body="xarm7", brain="watch", task="crank", settings={}))
         self.assertIn("; with joint friction that holds 10 of 20.", p["short"])
 

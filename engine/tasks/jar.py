@@ -2,7 +2,7 @@ import mujoco
 import numpy as np
 
 from ._finish import left
-from .base import BLUE, CYL, DARK, FIRM, GREY, ORANGE, SLIDE, Step, Task, box, fixed
+from .base import BLUE, CYL, DARK, FIRM, GREY, NO_TWIST, ORANGE, SLIDE, Step, Task, box, fixed
 
 
 class Jar(Task):
@@ -35,7 +35,7 @@ class Jar(Task):
         jar = self.container(spec.worldbody)
         lid = jar.add_body(name="lid")
         lid.add_geom(type=CYL, size=(0.025, 0.014, 0), pos=(0, 0, 0.005), mass=0.025, rgba=ORANGE,
-                     priority=2, friction=(self.s["grip"], 0.003, 0.0001), condim=4, solref=(0.004, 1),
+                     priority=2, friction=(self.s["grip"], NO_TWIST, 0.0001), condim=4, solref=(0.004, 1),
                      solimp=(0.95, 0.99, 0.001, 0.5, 2))
         box(lid, (0.011, 0.003, 0.0005), (0.011, 0, 0.0195), GREY, mass=0)
         for a in np.arange(12) * np.pi / 6:

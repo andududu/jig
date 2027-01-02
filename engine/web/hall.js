@@ -23,6 +23,10 @@ const AREAS = {
   controls: { name: "Controls", tasks: "button sequence switch lever knob crank" },
   next: { tasks: "" },             // no area: the one place for the next job
 };
+// While the hall is nearly empty, a few jobs stand ready beside the place for the next one: the same pictures as in the hall, drawn once (first/).
+// They were drawn with this camera (VIEW in engine/hall.py: size, scale, middle, zero). With another one they would stand crooked, so they stay away.
+const FIRST = { view: [462, 594, 220, 231, 299.94, 149.88, 284.91], floor: -0.76, body: "panda", tasks: ["tray", "drawer", "sort"], until: 4 };
+const starters = () => rendered() || String([S.view.size, S.view.scale, S.view.middle, S.view.zero]) !== String(FIRST.view) || S.benches.length >= FIRST.until || !catalog.bodies[FIRST.body] ? [] : FIRST.tasks.filter((t) => catalog.tasks[t] && !S.benches.some((b) => b.task === t));
 const STATES = [["passed", "Passed"], ["failed", "Failed"], ["mixed", "Mixed"], ["running", "Running"]];
 
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter((k) => k != null)); return e; };
@@ -110,7 +114,7 @@ function draw(p) {
   Object.assign(p.bay.style, { left: p.sx + "px", top: p.sy + "px", zIndex: 1000 + Math.round(p.sy + S.deep) });
   const hit = poly("hall-hit", c.map((q) => at(...q))), [l, r] = edge.map((q) => at(...q)).sort((a, b) => a[0] - b[0]), long = Math.hypot(r[0] - l[0], r[1] - l[1]);
   // The names lie on the floor, under everything that stands there: no letter is ever on a robot.
-  p.name.innerHTML = `${b ? sign(b) : `<span class="hall-plus">${icon("plus", 12).innerHTML}</span>`}<i>${b ? esc(b.title).replace(/^([^,]+), (.+)$/, `<b>$1,</b> <b>$2</b>`) : "New job"}</i>`;
+  p.name.innerHTML = `${b ? sign(b) : `<span class="hall-plus">${icon("plus", 12).innerHTML}</span>`}<i>${b ? esc(b.title).replace(/^([^,]+), (.+)$/, `<b>$1,</b> <b>$2</b>`) : p.first ? esc(catalog.tasks[p.first].name) : "New job"}</i>`;
   const [ox, oy] = rendered() && b ? flat(0, -0.42) : [0, 0];      // no mat ends there, so the name moves up to the desk
   p.name.style.cssText = `left:${(p.sx + l[0] + ox).toFixed(1)}px;top:${(p.sy + l[1] + oy).toFixed(1)}px;--along:${Math.atan2(r[1] - l[1], r[0] - l[0]).toFixed(4)}rad;--long:${(1.07 * long).toFixed(0)}`;      // up to where the next name begins
   // Something new in the hall moves the others at most. What a bay shows already stays as it is, or everything would fade out and in.
@@ -122,6 +126,12 @@ function draw(p) {
     // Four corners on the floor, and in them, see-through, who could work there.
     const x = [BAY.x0 + 0.12, BAY.x1 - 0.12], y = [BAY.y0 + 0.12, BAY.y1 - 0.12], L = 0.38, dot = (...q) => at(...q).map((n) => n.toFixed(1)).join(",");
     const corner = x.flatMap((u, i) => y.map((v, k) => `<polyline class="hall-corner" points="${dot(u + (i ? -L : L), v)} ${dot(u, v)} ${dot(u, v + (k ? -L : L))}"/>`)).join("");
+    if (p.first) {
+      const k = FINE / S.view.scale, m = S.view.middle;
+      p.bay.innerHTML = svg(hit + corner) + `<img alt="" draggable="false" src="first/${p.first}.${S.dir}.webp" width="${S.view.size[0] * k}" height="${S.view.size[1] * k}" style="left:${-m[0] * k}px;top:${-FIRST.floor * v.z[1] - m[1] * k}px">`;
+      const from = p.bay.querySelector("img"); from.onload = () => p.bay.classList.add("hall-here");
+      return;
+    }
     p.bay.innerHTML = svg(hit + corner) + `<span class="hall-ghosts"></span>`;
     ghost(p);
     return;
@@ -207,19 +217,20 @@ function border() {
 
 // Newest first in every area. The place for the next job stands by itself, last in the front row.
 function lay() {
-  const some = S.benches.slice(0, MOST), was = new Map(S.places.map((p) => [p.key, p.bay])), counts = { next: 1 };
+  const some = S.benches.slice(0, MOST), was = new Map(S.places.map((p) => [p.key, p.bay])), ready = starters(), counts = { next: 1 + ready.length };
   for (const b of some) counts[areaOf(b)] = (counts[areaOf(b)] || 0) + 1;
   // While one stands close, a new job that still fits where the areas are doesn't move anything.
   if (S.all || !S.plan || Object.keys(counts).some((k) => !S.plan.areas[k] || counts[k] > S.plan.areas[k].cols * S.plan.areas[k].rows)) S.plan = plan(counts);
+  S.main.classList.toggle("hall-first", !!ready.length);      // all of it is in sight then, so no map
   S.taken = {};
-  S.places = [null, ...some].map((bench, n) => {
-    const key = bench ? bench.id : "new", bay = was.get(key) || el("a", { draggable: false }), area = bench ? areaOf(bench) : "next", nth = S.taken[area] = (S.taken[area] || 0) + 1;
+  S.places = [...ready, null, ...some].map((what, n) => {
+    const first = typeof what === "string" ? what : null, bench = first ? null : what, key = first ? "first-" + first : bench ? bench.id : "new", bay = was.get(key) || el("a", { draggable: false }), area = bench ? areaOf(bench) : "next", nth = S.taken[area] = (S.taken[area] || 0) + 1;
     was.delete(key);
-    bay.href = bench ? bench.link : "#/new";
+    bay.href = bench ? bench.link : first ? `#/new?body=${FIRST.body}&task=${first}&brain=watch` : "#/new";
     bay.className = "hall-bay" + (bay.classList.contains("hall-here") ? " hall-here" : "") + (bench ? "" : " hall-free");
-    bay.setAttribute("aria-label", bench ? `${bench.title}. ${bench.robot}, ${bench.thinks}: ${bench.does}. ${went(bench)}` : "Start a new job");
+    bay.setAttribute("aria-label", bench ? `${bench.title}. ${bench.robot}, ${bench.thinks}: ${bench.does}. ${went(bench)}` : first ? `Set up this job: ${catalog.tasks[first].name}` : "Start a new job");
     bay.dataset.n = n;
-    return { ...cell(S.plan.areas[area], nth - 1), bench, bay, key, n, name: el("span", { className: "hall-name" + (bench ? "" : " hall-free") }) };
+    return { ...cell(S.plan.areas[area], nth - 1), bench, first, bay, key, n, name: el("span", { className: "hall-name" + (bench ? "" : " hall-free") }) };
   });
   for (const bay of was.values()) bay.remove();
   S.deep = 200 * FINE;
@@ -317,7 +328,8 @@ function whole(now) {
 function open() {
   whole(true);
   if (innerWidth >= PHONE) return;
-  const [w, h] = size(), z = (w - 16) / (2 * CU * S.v.x[0]), { u, w: v } = S.plan.areas[S.places[1] ? areaOf(S.places[1].bench) : "next"], [x] = flat(u - SIDE / 2, v + SIDE / 2), [, y] = flat(u - SIDE / 2, v - SIDE / 2);
+  const [w, h] = size(), z = (w - 16) / (2 * CU * S.v.x[0]), newest = S.places.find((p) => p.bench)?.bench, { u, w: v } = S.plan.areas[newest ? areaOf(newest) : "next"], [x] = flat(u - SIDE / 2, v + SIDE / 2), [, y] = flat(u - SIDE / 2, v - SIDE / 2);
+  if (S.cam.z > 0.6 * z) { S.opened = { ...S.cam }; return; }      // with a handful of jobs all of it fits, and nothing hangs over the edge
   Object.assign(S.cam, { x: x + (w / 2 - 8) / z, y: y + (h / 2 - 34) / z, z }); Object.assign(S.goal, S.cam); S.all = false; S.opened = { ...S.cam }; paint(); films();
 }
 // Nobody has moved the view since it opened. If the areas are laid out anew then, it opens anew as well, or it would look at the place where something stood before.
@@ -410,7 +422,8 @@ function filter() {
   for (const p of S.places) if (p.bench) for (const e of [p.bay, p.name]) e.classList.toggle("hall-out", !shown(p.bench));
   const all = S.benches, some = all.filter(shown);
   chart();
-  S.count.textContent = some.length === all.length ? `${all.length} job${all.length === 1 ? "" : "s"}` : `${some.length} of ${all.length} jobs`;
+  S.states.hidden = !all.length;      // four times nought says nothing
+  S.count.textContent = !all.length ? "No jobs yet" : some.length === all.length ? `${all.length} job${all.length === 1 ? "" : "s"}` : `${some.length} of ${all.length} jobs`;
   for (const b of S.states.children) { b.setAttribute("aria-pressed", pick[b.dataset.state]); b.lastChild.textContent = all.filter((x) => fits(x) && state(x) === b.dataset.state).length; }
   const older = S.left + Math.max(0, S.benches.length - MOST), q = new URLSearchParams(Object.entries({ task: pick.task, body: pick.body }).filter(([, v]) => v)), asked = q.size ? "?" + q : "";      // the list of runs opens with the same robot and task
   if (!some.length && all.length) {

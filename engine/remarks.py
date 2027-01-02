@@ -22,6 +22,8 @@ REPEATS = re.compile("|".join((
     r"A knock at .+ s comes before the hand goes down, and this brain follows the button")))
 # Why these settings were not checked: said where the robot passes the usual job, which is the half somebody can use. Elsewhere the line says it all.
 CAUSE = re.compile(r"There are no rules or measurements yet for .+|This job changed since its rules were measured|The .+ does this job differently since its numbers were measured")
+OPEN = re.compile(r"\d+ trial runs don't settle this one\.")      # says itself that it's too close to call, so it may stand in for a warning the page isn't shown
+SEEN = ("arm", "opening", "place", "setting")      # warnings whose short line says what was seen or never tried: that is more than OPEN says
 USUAL = "though with the usual ones this robot passes the job"
 
 
@@ -37,9 +39,14 @@ def reason(remark):
 
 def line(said, found=()):
     """The remark that stands as the line above Run, or None: what is not known, else where an answer comes from that is no rule.
-    The second only if nothing speaks against the job that the page isn't shown (found is what it is shown): the server says that then."""
+    If something speaks against the job that the page isn't shown (found is what it is shown), the second only where it says so itself (OPEN) and that warning has nothing better to say (seen)."""
     held = any(p["level"] != "note" and p not in found for p in said)
-    return next((p for kind in (LINE[:1] if held else LINE) for p in said if p["kind"] == kind and p not in found), None)
+    return next((p for kind in LINE for p in said if p["kind"] == kind and p not in found and not (held and kind == "general" and (seen(said, found) or not OPEN.fullmatch(p.get("short") or "")))), None)
+
+
+def seen(said, found):
+    """What a warning the page isn't shown has seen happen, in its own short line, or None. That settings were only tried one at a time says least, so it comes last."""
+    return min((p["short"] for p in said if p["level"] != "note" and p not in found and p["kind"] in SEEN and p.get("short")), key=lambda x: x.startswith("Settings tried one at a time"), default=None)
 
 
 def beside(said):

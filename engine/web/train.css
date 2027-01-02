@@ -95,4 +95,4 @@
   #training .score .verdict{font-size:26px}
 }
 @media(max-width:700px){#training .tried>summary{min-height:40px;align-content:center}#training .begin a{display:inline-flex;align-items:center;min-height:40px;padding-inline:3px}}
-.train-ahead{margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:var(--soft)}.train-ahead p{margin:0 0 10px;max-width:640px}.train-ahead>div{display:flex;align-items:center;gap:16px}@media(max-width:700px){.train-ahead button{min-height:40px}}
+.train-ahead{margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:var(--soft)}.train-ahead p{margin:0 0 10px;max-width:640px}.train-ahead>div{display:flex;align-items:center;gap:16px}.train-ahead>.reach{flex-wrap:wrap;gap:8px 16px;margin:0 0 10px}.train-ahead>.reach p{margin:0}@media(max-width:700px){.train-ahead button:not(.i){min-height:40px}}

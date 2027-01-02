@@ -1,0 +1,81 @@
+# Origin halfway between the terminal faces. +X points to the positive terminal.
+# SI units. Each inertia is about its own centre in product axes, xx yy zz xy xz yz.
+thing = "AA battery"
+maker = "GP Batteries"
+product = "Alkaline AA cell"
+part_number = "GN15A"
+page = "https://ind.gpbatteries.com/products/primary-batteries/alkaline-batteries/alkaline-cylindrical-batteries.html"
+mass_g = 23
+built = "built from the maker's catalogue"
+construction = "built from the maker's drawing"
+source = "GP GN15A data sheet, nominal dimensions, average weight and terminal drawing"
+source_url = "https://ind.gpbatteries.com/pub/media/uploads/pdf/primary_alkaline/cylindrical/datasheet/super/GN15A.pdf"
+date = "2026-12-30"
+licence = "Original geometry built from published dimensions"
+credit = ""
+may_be_shared = true
+terms = "GP reserves rights in the drawing. Only our own geometry is included. The foil carries no artwork."
+terms_url = "https://ind.gpbatteries.com/"
+
+[basis]
+maker = ["The foil-wrapped alkaline manganese cell weighs 23 g on average.", "The positive button is at most 5.5 mm across and at least 1 mm high. The flat negative contact is at least 7 mm across."]
+measured = []
+standard = []
+derived = ["The sleeve and contents take the remaining weight after allowing for the metal terminals. Each part contributes to the balance and inertia."]
+guess = ["the exact size of each terminal", "how round the ends are", "what each part weighs", "how the contents are distributed", "how much grip the foil has"]
+friction = "not known"
+terminal_dimensions = "not known"
+note = "The positive button uses the job’s existing 5.2 mm diameter and 1.5 mm height within the maker’s limits. The negative pad uses the 7 mm lower limit and an estimated 0.15 mm projection. Both rim radii are estimated at 0.5 mm."
+density_basis = "Estimated steel terminals at 7.85 g/cm³ with a 0.20 mm shell on the positive end. The remaining cell, including foil, is treated as a uniform mixture. The maker gives no internal layout."
+
+[basis.cross_check]
+catalogue = "Nominal 14.5 mm diameter and 50.5 mm overall length."
+drawing = "Diameter 13.7 to 14.5 mm and length 49.5 to 50.5 mm. The nominal values coincide with both upper limits."
+cad = "not known"
+
+[use]
+contact = "two cylinders"
+axis = [1.0, 0.0, 0.0]
+radius = 0.00725
+length = 0.0505
+diameter = 0.0145
+# Each triple gives lower X, upper X, radius.
+sleeve = [-0.02525, 0.02375, 0.00725]
+button = [0.02375, 0.02525, 0.0026]
+positive = [0.02525, 0.0, 0.0]
+negative = [-0.02525, 0.0, 0.0]
+
+[whole]
+com = [-0.0006508981059650512, -4.976957991039379e-19, -4.075947570371668e-19]
+inertia = [6.013652983762088e-07, 4.91632804073277e-06, 4.91632804073277e-06, 0.0, 0.0, 0.0]
+
+[[part]]
+name = "sleeve"
+mass = 0.02288936121501786
+com = [-0.0006749999999999694, -5.72501015859876e-19, -4.454253563995952e-19]
+inertia = [6.007751916933335e-07, 4.846495771067584e-06, 4.846495771067584e-06, 0.0, 0.0, 0.0]
+colour = [0.26, 0.49, 0.41]
+shine = 0.52
+touch = []
+
+[[part]]
+name = "button"
+mass = 6.535562039706838e-05
+com = [0.024782352941176988, -1.95189776410522e-18, 6.711985973681916e-18]
+inertia = [3.1294524903504075e-10, 1.7028267416948947e-10, 1.7028267416948704e-10, 0.0, 0.0, 0.0]
+colour = [0.76, 0.79, 0.81]
+shine = 0.7
+touch = []
+
+[[part]]
+name = "negative"
+mass = 4.52831645850701e-05
+com = [-0.02517500000000918, 3.9413028534317126e-17, 8.4392612839421e-18]
+inertia = [2.771614338403813e-10, 1.3866562283660054e-10, 1.3866562283659733e-10, 0.0, 0.0, 0.0]
+colour = [0.62, 0.67, 0.71]
+shine = 0.6
+touch = []
+
+[checks]
+# Includes a bound for replacing the two circular contacts by 384-sided prisms during comparison.
+max_gap_mm = 0.325

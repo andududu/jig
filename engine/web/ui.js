@@ -50,7 +50,7 @@ const usual = (task) => part({ task, settings: {} });
 export const onOff = (f) => f.key !== "shape" && !f.choice && f.low === 0 && f.high === 1 && f.step === 1 && !f.unit;
 export const NEEDS = { knock_at: "knock", knock_high: "knock", knock_push: "knock" };
 export const idle = (key, settings) => !!NEEDS[key] && !settings[NEEDS[key]] || key === "knock_at" && settings.knock_high > 0 || key === "depth" && settings.shape === 1;
-// Each brain has its own way to be wrong about where a thing is . One that is told positions can be told them wrong: blur and shake.
+// Each brain has its own way to be wrong about where a thing is. One that is told positions can be told them wrong: blur and shake.
 // One that looks for itself never reads those; its camera can sit out of place instead (misplaced). Light and colours reach only the ones that see.
 export const looks = (brain) => brain === "camera" || catalog.brains[brain]?.group === "Robot model";
 const told = (brain) => catalog.brains[brain]?.positions ?? !(looks(brain) || brain === "routine");      // does it read the positions it is told (engine/uses.py)
@@ -90,9 +90,24 @@ export function starts(runs, { task, survive }) {
 export const plainly = (task) => [...hasPart(task) ? [part({ task, settings: {} })] : [], ...catalog.tasks[task].own.filter((f) => !(hasPart(task) && PART.includes(f.key)) && !(f.key === "offset" && !f.default) && !f.more).map((f) => f.choice ? `${f.label}: ${f.choice[f.default]}` : onOff(f) ? `${f.label}: ${f.default ? "on" : "off"}` : `${f.label} ${amount(f.default, f.unit)}`)].join(" · ");
 // Where it was simulated belongs in the heading, unless that is the usual place.
 export const inSim = (config) => config.sim ? `, in ${named(config, "sim")}` : "";
-// The grippers' force and speed were corrected once, so results from before and after can't be compared. The catalog says which are current.
-export const OLD = "Old gripper settings", AGAIN = `${OLD}. A run you open from here may turn out differently now.`, grip = (r) => r.grippers ?? 1;
-export const old = (r) => catalog.grippers != null && grip(r) !== catalog.grippers;
+// How the hands hold was corrected twice, so results from before and after can't be compared. A run carries a number (bodies.GRIPPERS), the catalog says the current one.
+// By number: what a run from before it is called. All three simulators changed with 3.
+const SETTINGS = { short: "Old gripper settings", run: "Old gripper settings.", many: "These runs used older gripper settings." };      // 2, on 28 December 2026: the hands' force and speed
+const HOLDS = { 2: { ...SETTINGS, line: "Before the hands' force and speed were corrected on 28 December 2026" }, 3: { line: "Before the grip was corrected on 2 January 2027", short: "Before the grip was corrected", run: "Made before the grip was corrected on 2 January 2027.", many: "These runs were made before the grip was corrected on 2 January 2027." } };
+export const grip = (r) => r.grippers ?? 1;
+/** What was corrected after this run, the oldest first missing, or null. */
+export const older = (r) => catalog.grippers == null || grip(r) === catalog.grippers ? null : grip(r) < catalog.grippers && HOLDS[grip(r) + 1] || SETTINGS;
+/** In a list with the newest run first: where each correction came, [{ at: index, line, of }]. From there on no row has to say it again. */
+export const corrected = (list) => {
+  const out = [];
+  for (let n = 2; n <= (catalog.grippers ?? 0); n++) {
+    const at = list.findLastIndex((r) => typeof r.passed === "boolean" && grip(r) >= n) + 1;      // a run that broke off carries no number
+    if (HOLDS[n]?.line && at < list.length && out.at(-1)?.at !== at) out.push({ at, line: HOLDS[n].line, of: HOLDS[n] });
+  }
+  return out;
+};
+export const old = (r) => !!older(r);
+export const olds = (runs) => [...new Set(runs.map(older).filter(Boolean))];      // each once
 // A brain that is trained per task and robot says for which pairs; others only for which tasks.
 export const couple = (task, body) => `${task}-${body}`;
 export const unable = (b, task, body) => b.pairs ? !b.pairs[couple(task, body)] : !!b.jobs && !b.jobs.includes(task);
@@ -141,7 +156,7 @@ export const sure = (runs) => alike(runs) ? ALIKE : likely(runs.filter((r) => r.
 // A job file can bring rules of its own. Two runs are only the same if they were judged by the same ones.
 export const rules = (own) => JSON.stringify([own?.done ?? null, own?.never ?? []]);
 export const ruled = (r) => r.checks.some((c) => c.own) ? ["own rules"] : [];      // for the lists, where two runs with the same settings may end differently
-// What a brain gets to know, which decides how fair a comparison is. Not "the true position": a run can have a position error set (30 December).
+// What a brain gets to know, which decides how fair a comparison is. Not "the true position": a run can have a position error set.
 const TOLD = { routine: "Told nothing. It repeats the same moves.", glance: "Told where everything is once, before it starts. No real arm has that.", watch: "Told where everything is 50 times a second. No real arm has that.", camera: "Sees pictures from above. It knows each part's colour and size." };
 export function sees(key) {
   const says = catalog.brains[key]?.card?.sees ?? "";
@@ -157,8 +172,8 @@ export const yesNo = (c) => c.key !== "drops" && /^at least 1 (?!mm\b|N\b|g\b|s\
 export const needed = (c) => yesNo(c) ? "yes" : c.need;
 export const got = (c) => yesNo(c) ? c.got ? "yes" : "no" : c.key === "drops" ? (c.got ? times(c.got) : "no") : c.unit === "contacts" ? (c.got ? "still touching" : "clear") : amount(c.got, c.unit);
 
-// Why a run failed, the way somebody watching would say it: one sentence, and the engine's whole text for behind "Details" (30 December:
-// twelve lines of numbers stood between "Failed" and what would help). The engine says what one sees where it knows it; else the first check that failed, in words.
+// Why a run failed, the way somebody watching would say it: one sentence, and the engine's whole text for behind "Details"
+// (twelve lines of numbers stood between "Failed" and what would help). The engine says what one sees where it knows it; else the first check that failed, in words.
 const NOT = [[/ is /, " wasn't "], [/ are /, " weren't "], [/ has /, " hadn't "], [/ have /, " hadn't "], [/ driven /, " wasn't driven "], [/ stopped /, " didn't stop "], [/ stayed /, " didn't stay "], [/ passes /, " didn't pass "], [/ (stay|stand|rest|sit|hang|point|lie|fit)s /, " didn't $1 "], [/ (stand|sit|line) /, " didn't $1 "]];
 function unmet(c) {
   const hard = c.label.match(/^Never (.+)$/); if (hard) return `It ${hard[1]}.`;

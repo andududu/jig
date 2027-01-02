@@ -57,7 +57,7 @@ class Table(Task):
         u = self.usual()
         for key, name in PRODUCT.items():
             thing = loose(w, key, u[key])
-            props.put(self.spec, thing, name, friction=self.s["grip"])
+            props.put(self.spec, thing, name, friction=self.s["grip"], twist=props.SOME_TWIST if key == "knife" else props.NO_TWIST)      # without, the knife turns in the xArm 7's fingers, 1 of 20
             if key == "mug":        # its scan bulges inwards: the sheet's own weight, not the volume's (tasks/mug.py)
                 part, = props.product(name)["part"]
                 thing.mass, thing.ipos, thing.fullinertia, thing.explicitinertial = part["mass"], part["com"], part["inertia"], True

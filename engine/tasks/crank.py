@@ -5,7 +5,8 @@ import mujoco
 import numpy as np
 
 from ._finish import left
-from .base import BLUE, CYL, DARK, FIRM, GREEN, GREY, ORANGE, Step, Task, box, fixed
+from ._peak import peak
+from .base import BLUE, CYL, DARK, FIRM, GREEN, GREY, NO_TWIST, ORANGE, Step, Task, box, fixed
 
 
 class Crank(Task):
@@ -56,7 +57,7 @@ class Crank(Task):
             handle.add_joint(name="pin", limited=True, range=(-travel, travel), solref_limit=(0.004, 1),
                              frictionloss=self.s["pin"], damping=0.0005, armature=0.00001, **hinge)
         handle.add_geom(name="sleeve", type=CYL, size=(a, 0.027, 0), rgba=ORANGE, mass=0.04,
-                        priority=2, condim=4, friction=(self.s["grip"], 0.002, 0.0001),
+                        priority=2, condim=4, friction=(self.s["grip"], NO_TWIST, 0.0001),
                         solref=(0.004, 1), solimp=(0.95, 0.99, 0.001, 0.5, 2))
         box(handle, (0.45 * a, 0.0015, 0.0005), (0.45 * a, 0, 0.0275), GREY,
             mass=0, contype=0, conaffinity=0)
@@ -167,11 +168,15 @@ class Crank(Task):
         force = d.cfrc_int[m.body("crank").id, 3:5]
         radial = abs(force @ d.body("crank").xmat.reshape(3, 3)[:2, 0])
         spin = np.degrees(d.joint("pin").qpos[0]) if self.s["swivel"] else 0
+
+        def side():
+            mujoco.mj_rnePostConstraint(m, d)
+            return np.linalg.norm(d.cfrc_int[m.body("crank").id, 3:5])
         return dict(angle=angle, spin=spin, holding=holding, regrips=max(0, self.holds_taken - 1),
                     loaded_turn=self.loaded_turn, loaded_slip=self.loaded_slip, bridged=self.bridged,
                     loaded_ok=int(self.loaded_turn >= 360 and self.loaded_slip <= 5), separation=self.separation,
                     carried=self.carried, error=abs(angle - 360), speed=abs(np.degrees(shaft.qvel[0])),
-                    clear=left(self, m, True), slip=self.slip, side=np.linalg.norm(force), radial=radial)
+                    clear=left(self, m, True), slip=self.slip, side=peak(self, side), radial=radial)
 
     def checks(self):
         return [("Turn in one continuous grip", "carried", ">=", 360, "degrees"),

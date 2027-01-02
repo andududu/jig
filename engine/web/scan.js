@@ -28,12 +28,20 @@ async function shapes(key, signal) {
   }));
 }
 
-// Wrist to fingertip, 190 mm. The hand stands in the same plane as the centre of the object.
-const hand = new Path2D(`M32 190 Q34 174 25 160 L3 122 C-3 109 6 106 14 114 L28 130
-  Q32 132 30 119 L16 49 C14 36 28 33 31 47 L42 91 Q45 95 45 88 L38 21
-  C37 7 53 6 54 19 L60 85 Q62 89 63 84 L63 10 C63 -3 80 -3 80 10 L79 86
-  Q80 91 82 86 L88 28 C90 15 105 17 103 31 L97 94 Q98 100 100 95 L109 59
-  C112 47 125 51 122 64 L114 108 Q111 139 96 159 Q87 170 89 190 Z`);
+// A hand to compare with, 190 mm from wrist to fingertip, in the same plane as the centre of the object. Drawn by us from a few thick strokes:
+// points in mm from the top left and how wide the stroke is there. Only the 190 is a measure, the rest is drawn by eye.
+const HAND = [[22, [50, 156], [26, 130], [14, 106]], [18, [44, 120], [34, 29]], [19, [61, 118], [60, 9.5]], [18, [78, 118], [85, 26]], [15, [90, 128], [107, 61]], [32, [51, 127], [61, 170], [76, 170], [82, 130], [51, 127]], [47, [68, 140], [68, 215]]];
+// Their common outline: everything thick, then the same a little thinner taken out again.
+function outline(scale, colour) {
+  const sheet = document.createElement("canvas"), dots = scale * devicePixelRatio, ctx = sheet.getContext("2d"), line = 1.4 / scale;
+  sheet.width = Math.ceil(120 * dots); sheet.height = Math.ceil(190 * dots);
+  ctx.scale(dots, dots); ctx.lineCap = ctx.lineJoin = "round"; ctx.strokeStyle = colour;
+  for (const less of [0, 2 * line]) {
+    for (const [wide, ...points] of HAND) { ctx.lineWidth = wide - less; ctx.beginPath(); for (const p of points) ctx.lineTo(...p); ctx.stroke(); }
+    ctx.globalCompositeOperation = "destination-out";
+  }
+  return sheet;
+}
 
 function preview(host, scan, parts, overlay, pause) {
   const [w, d, h] = scan.size_mm, span = Math.hypot(w, d);
@@ -108,13 +116,7 @@ function preview(host, scan, parts, overlay, pause) {
     ctx.ellipse(x, base, r * 0.84, r * sin * 0.75, 0, 0, 2 * Math.PI);
     ctx.fill();
     ctx.globalAlpha = 1;
-    ctx.save();
-    ctx.translate(palm, base - 190 * scale);
-    ctx.scale(scale, scale);
-    ctx.lineWidth = 1.4 / scale;
-    ctx.strokeStyle = colours["line-strong"];
-    ctx.stroke(hand);
-    ctx.restore();
+    ctx.drawImage(outline(scale, colours["line-strong"]), palm, base - 190 * scale, 120 * scale, 190 * scale);
     ctx.font = "12px system-ui";
     ctx.textAlign = "center";
     ctx.fillStyle = colours.dim;

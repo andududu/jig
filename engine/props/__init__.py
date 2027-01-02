@@ -11,6 +11,9 @@ HERE = Path(__file__).parent
 MESH, CYL = mujoco.mjtGeom.mjGEOM_MESH, mujoco.mjtGeom.mjGEOM_CYLINDER
 TOUCH = dict(condim=4, priority=2, solref=(0.004, 1), solimp=(0.95, 0.99, 0.001, 0.5, 2))      # a block's contact settings (tasks/base.py box)
 NOTHING = dict(rgba=(0, 0, 0, 0), group=3)
+NO_TWIST = 0.00001      # m. How far a touch resists turning on the spot: as good as not at all. It was 10 mm for everything, and nobody had measured it. Things lie in
+                        # the fingers and on the table at points far apart, and hold by them
+SOME_TWIST = 0.0006     # m. For what touches in too few points to be held: the clamp's handles, the table's knife, a shape somebody uploads. An estimate
 
 
 @cache
@@ -38,7 +41,7 @@ def show(spec, body, name, pos=(0, 0, 0), only=None):
         body.add_geom(type=MESH, meshname=key, material=key, contype=0, conaffinity=0, group=0, mass=0, pos=pos)
 
 
-def put(spec, body, name, mass=None, friction=1.0):
+def put(spec, body, name, mass=None, friction=1.0, twist=NO_TWIST):
     """The whole thing on a loose body. mass: {part: kg} where a setting of the job says something else than the product.
     Each part keeps its own weight, so the balance and the swing are the product's. A piece is called <name>_<kind>_<number>."""
     a, given = shape(name), mass or {}
@@ -49,15 +52,15 @@ def put(spec, body, name, mass=None, friction=1.0):
         mine = [i for i, k in enumerate(kinds) if k in part.get("touch", ())]
         for i in mine:
             spec.add_mesh(name=f"touch_{name}_{i}", uservert=a[f"touch_{i}"].reshape(-1))
-            body.add_geom(name=f"{name}_{kinds[i]}_{i}", type=MESH, meshname=f"touch_{name}_{i}", mass=kg * volumes[i] / volumes[mine].sum(), friction=(friction, 0.01, 0.001), **NOTHING, **TOUCH)
+            body.add_geom(name=f"{name}_{kinds[i]}_{i}", type=MESH, meshname=f"touch_{name}_{i}", mass=kg * volumes[i] / volumes[mine].sum(), friction=(friction, twist, 0.001), **NOTHING, **TOUCH)
         if "cylinder" in part:
             along = lambda low, high, r: dict(type=CYL, size=(r, (high - low) / 2, 0), pos=((low + high) / 2, 0, 0), quat=(0.7071068, 0, 0.7071068, 0))
-            body.add_geom(name=f"{name}_{part['name']}", **along(*part["cylinder"]), mass=0 if "weight" in part else kg, friction=(friction, 0.01, 0.001), **NOTHING, **TOUCH)
+            body.add_geom(name=f"{name}_{part['name']}", **along(*part["cylinder"]), mass=0 if "weight" in part else kg, friction=(friction, twist, 0.001), **NOTHING, **TOUCH)
             if "weight" in part:        # it is heavier in more places than it can be touched in
                 body.add_geom(**along(*part["weight"]), mass=kg, contype=0, conaffinity=0, **NOTHING)
 
 
-def fit(spec, body, name, part=None, friction=1.0):
+def fit(spec, body, name, part=None, friction=1.0, twist=NO_TWIST):
     """One part of a product on a body of its own, for things that move against each other; without a part, the whole product as one
     piece. What is seen, what is touched, and weight, middle and inertia from its file."""
     a, rows = shape(name), [p for p in product(name)["part"] if part in (None, p["name"])]
@@ -66,7 +69,7 @@ def fit(spec, body, name, part=None, friction=1.0):
     for i, kind in enumerate(a["touch_names"].tolist()):
         if any(kind in p.get("touch", ()) for p in rows):
             spec.add_mesh(name=f"touch_{name}_{i}", uservert=a[f"touch_{i}"].reshape(-1))
-            body.add_geom(name=f"{name}_{kind}_{i}", type=MESH, meshname=f"touch_{name}_{i}", mass=0, friction=(friction, 0.01, 0.001), **NOTHING, **TOUCH)
+            body.add_geom(name=f"{name}_{kind}_{i}", type=MESH, meshname=f"touch_{name}_{i}", mass=0, friction=(friction, twist, 0.001), **NOTHING, **TOUCH)
     body.mass, body.ipos, body.fullinertia, body.explicitinertial = row["mass"], row["com"], row["inertia"], True
 
 

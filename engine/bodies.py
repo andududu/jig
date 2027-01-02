@@ -16,8 +16,9 @@ from .eyes import CARRIED, add_wrist
 
 MODELS = Path(os.environ.get("ENGINE_MODELS", Path(__file__).resolve().parents[1] / "models"))
 # Raise this when a gripper's force or speed changes, so runs from before and after are never taken for the same.
-# None: before 28 December 2026, when the hands closed too fast. 2: the makers' figures (see hands.py).
-GRIPPERS = 2
+# None: before 28 December 2026, when the hands closed too fast. 2: the makers' figures (see hands.py). 3: 2 January 2027, a held thing no longer resists turning
+# on the spot by 10 mm, a number nobody had measured (props/__init__.py, NO_TWIST).
+GRIPPERS = 3
 # Robotiq manual p. 102: stock 46 N is near the low end of 20–235 N. Set the midpoint, 127.5 N per side on a 40 mm block.
 # Grip force in newtons per side on a 40 mm block. low and high only where the maker gives a range you can set; the sources are in hands.py.
 FRANKA_FORCE = dict(now=50, low=30, high=70, source="Franka Hand manual, p. 12: 30 to 70 N")
@@ -665,7 +666,10 @@ BODIES = {
                   stance=dict(stack=SO_TURN, sort=SO_TURN),
                   # keep_grip=42: it keeps its grip on a 40 mm side, but on 44 mm in its 48 mm jaw it sorted 9 of 20 where
                   # turned it sorts 15, and lost 2 of 20 on the tray (29 Dec, 20 starts). The SO-101 holds 44 mm and has no line.
-                  spots=dict(push=(0, 0.044), push_turn=1.65, jar_clear=0.052, jar_aside=0.006, cupboard_x=0.52, door_approach=1.3, keep_grip=42)),
+                  spots=dict(push=(0, 0.044), push_turn=1.65, jar_clear=0.052, jar_aside=0.006, cupboard_x=0.52, door_approach=1.3, keep_grip=42,
+                             # drawer_free: as it lets go the hand moves 4 mm back, to the middle of the bar. Its moving jaw opens towards
+                             # the drawer's front and hit it with 94 N when the drawer stood 51 to 53 mm to the side (1 January 2027).
+                             drawer_free=0.004)),
     "so101": dict(force=_ours(55.5, 14, 55.5, AT_LIMIT, " (its makers give none; with motors: maker, the real servo's limit, it presses with about 35.5 N, so the model is the stronger)", motors=35.5), opening=(0.048, 0.086), name="SO-101", about="Successor of the SO-ARM100, 5 joints and one moving jaw",
                   file="robotstudio_so101/so101.xml",
                   stand=("base", (0.266, 0, 0.10), (1, 0, 0, 0), (0.015, 0), (0.056, 0.055)),

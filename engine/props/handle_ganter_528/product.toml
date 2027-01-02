@@ -4,7 +4,7 @@ thing = "Drawer handle"
 maker = "Otto Ganter"
 product = "GN 528 plastic cabinet handle"
 part_number = "GN 528-PA-94-6,5-SW"
-page = "https://www.ganternorm.com/en/products/product-family/Accessories-for-profile-systems/GN-528-Cabinet-U-handles-Plastic"
+page = "https://www.ganternorm.com/en/products/product-family/Accessories-for-profile-systems/GN-528-Cabinet-U-handles-Plastic?artikelnr=528-PA-94-6,5-SW"
 mass_g = 24
 built = "built from the maker's catalogue"
 source = "Ganter GN 528 catalogue, 94 mm row and PA material table. Mass from the product selector."
@@ -29,7 +29,7 @@ compliance = "not known"
 
 [basis.cross_check]
 drawing = "109 mm long, 21 mm wide, 38 mm projection. Through holes 6.5 mm, head recesses 10.5 mm."
-comparison = "The local CAD extents and bore diameters agree with those dimensions. The 6 and 13 mm steps also agree. Geometry was built independently from the catalogue."
+comparison = "We compared the outer size, the holes and the 6 and 13 mm steps with Ganter's own CAD file, and they agree. The shape is built from the catalogue's numbers. Nothing was copied from that file."
 
 [use]
 pull = [-1.0, 0.0, 0.0]

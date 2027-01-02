@@ -110,7 +110,7 @@ PARTLY = dict(sort="Only the first orange block moves from start to start. The o
 
 
 # The mirrored case: here only the thing it takes moves, and the place it goes to never does.
-GOES_TO_ONE_SPOT = ("tray", "lid", "rack", "cap", "wipe")
+GOES_TO_ONE_SPOT = ("tray", "lid", "rack", "cap", "wipe", "scoop")
 
 
 def moved(task):
@@ -121,8 +121,10 @@ def moved(task):
 
 
 # Where a job isn't offered but its failed runs were measured one by one: what they missed by.
-MISSED_BY = {"table-panda": "in 6 failed runs measured, the mug stood in its place, but the hand dropped the knife on the way",
-             "sequence-panda": "the 3 starts that failed in one training lay 90 to 100 mm to one side, and its own runs went only 72 mm that way. Other trainings from the same runs passed there, so the reason isn't known for sure"}
+MISSED_BY = {"battery-panda": "one training in four fell. With the holder about 80 mm or more to the right, its brain let go of the battery before it was pressed in",
+             "pour-panda": "the first training passed 18 here, but only 15 of 20 on a second list. In all four together 24 of 200 test runs failed: 9 times the brain let go of the jug too early, 7 times it never poured, "
+                           "7 times it poured but never put the jug back, and once the jug ended up too far from its place. This was the fourth try. The first passed 14. The second, 13, was also told how far the hand had tilted. "
+                           "The third, 17, had runs spread over the whole width. The fourth had other runs and Jig's new grip"}
 
 
 def still(task, runs=()):
@@ -133,6 +135,10 @@ def still(task, runs=()):
                 "so these counts don't say whether it finds that thing somewhere else.")
     if task in TAKES_FROM_ONE_SPOT:
         return (f"The place it goes to moves from start to start. The thing it {'pushes' if task == 'push' else 'takes'} always lies in the same spot, in training and in the tests, so these counts don't say whether it finds that thing somewhere else.")
+    if task == "scoop":      # counted again for 80 runs of two of its trainings: 6 beads in every one, for the brain and for the script
+        return ("The scoop moves from start to start. The tub, the beads and the bowl always stay in the same spot, in training and in the tests. "
+                "Tried separately on the Franka Panda with the tub moved by up to 80 mm, two brains trained like this one passed 16 and 14 of 20, with the bowl moved 11 and 20, the script 20 each time. They don't reliably find them somewhere else. "
+                "Once the scoop is in the hand, every test is the same scooping again: 6 of the 10 beads, like the script.")
     if task in GOES_TO_ONE_SPOT:
         return "The thing it takes moves from start to start. The place it goes to always stays the same, in training and in the tests, so these counts don't say whether it finds that place somewhere else."
     return PARTLY.get(task, "")
@@ -143,7 +149,7 @@ def why_not(pair):
     row = SURVEY.get(pair)
     if pair in CLOSED:
         return CLOSED[pair][1]
-    if not row:
+    if not row or row["reason"].startswith("Not tried"):
         return "Training hasn't been tried on this job with this robot yet, so it isn't offered here."
     if row["works"] and not row.get("second"):
         return "Training worked on this job in one count and waits for a second one before it is offered here."
@@ -154,8 +160,13 @@ def why_not(pair):
         two = row["second"]
         return (f"Training on this job was tried twice: from 20 runs of this job the small network passed {row['network']} of 20 new starts, and {two['network']} of 20 "
                 f"when it was trained again on other runs, where the script passed {two['script']}. Two trainings that far apart are nothing to rely on, so no training is offered for it.")
+    if row["network"] is None and row["reason"].startswith("Only"):
+        return f"Training on this job was tried. {row['reason']} That's too few to learn from, so no training is offered for it."
     if row["network"] is None:
-        return f"A recording keeps where the hand goes, its turn and its grip, and this job needs more: {row['reason'].rstrip('.').lower()}. So it can't be copied by this network."
+        return f"A recording keeps where the hand goes, its turn, its tilt and its grip, and this job needs more: {row['reason'].rstrip('.').lower()}. So it can't be copied by this network."
+    if row["script"] < 18:
+        return (f"Training on this job was tried, but with this robot the script itself passed only {row['script']} of 20 new starts, and it has to pass at least 18. "
+                f"The network that learned from it passed {row['network']}. So no training is offered for it.")
     return (f"Training on this job was tried: from 20 runs of this job the small network passed {row['network']} of 20 new starts where the script passed {row['script']}. "
             "So no training is offered for it.")
 
@@ -166,7 +177,7 @@ def offered():
     if len(WORKS) < 2:
         return []
     return [dict(pair=pair, job=TASKS[row["task"]].name, robot=BODIES[row["body"]]["name"], works=pair in WORKS, waits=row["works"] and not row.get("second") and pair not in WORKS, network=row["network"], script=row["script"], why="" if pair in WORKS else why_not(pair),
-                 held=trainings(row), closed=CLOSED.get(pair, ("",))[0], missed=MISSED_BY.get(pair, ""), moved=moved(row["task"]), still=row["task"] in TAKES_FROM_ONE_SPOT, partly=PARTLY.get(row["task"], ""), again={k: row["second"].get(k) for k in ("network", "script", "fresh")} if row.get("second") else None,
+                 held=trainings(row), closed=CLOSED.get(pair, ("",))[0], missed="" if pair in WORKS else MISSED_BY.get(pair, ""), moved=moved(row["task"]), still=row["task"] in TAKES_FROM_ONE_SPOT, partly=PARTLY.get(row["task"], ""), spread=bool(row.get("spread")), again={k: row["second"].get(k) for k in ("network", "script", "fresh")} if row.get("second") else None,
                  mujoco=row.get("mujoco", "3.8.1"), reason=row["reason"] if row["network"] is None else "")      # a row without a version is from before 30 December 2026, 19:00 UTC
             for pair, row in SURVEY.items() if row["task"] in TASKS and row["body"] in BODIES and (not row.get("draft") or os.environ.get("ENGINE_DRAFTS"))]
 
@@ -317,7 +328,7 @@ def more_runs(rows=None):
         steps = [b - a for a, b in zip(means, means[1:])]
         out.append(dict(name=CURVES.get(key, key), points=points, first=means[0], last=means[-1], spread=max(max(p["passed"]) - min(p["passed"]) for p in points),
                         step=max((abs(x) for x in steps), default=0), helps=means[-1] - means[0] >= 10 and all(x >= -5 for x in steps)))
-    return dict(curves=out, of=rows[0]["hard"]["total"], where=sorted({r["where"] for r in rows}))
+    return dict(curves=out, of=rows[0]["hard"]["total"])
 
 
 # ---- starting, stopping, listing: the page's side ----
@@ -544,12 +555,36 @@ def pace(t):
     return (t["ended"] - t["at"]) / (t["count"] + fits(t["task"]) + ran)
 
 
+# What the hand takes on the open jobs where that never moves, in the words of the box before a training starts.
+ONE_SPOT = dict(stack="block", peg="peg", clamp="clamp", cups="two cups it takes", key="key", mug="mug", plug="plug", push="block")
+
+
+def one_spot(task):
+    """In words, that the thing it takes lies in the same spot in every run, and what was counted when it lay elsewhere. Empty for a job where that isn't so."""
+    if task not in ONE_SPOT:
+        return ""
+    many = task == "cups"
+    it, held = "them" if many else "it", dict(stack=2, mug=1, peg=2, key=0, plug=2, push=2, cups=1).get(task)
+    return f"The {ONE_SPOT[task]} {'lie' if many else 'lies'} in the same spot{'s' if many else ''} in all of these runs. " + {
+        None: f"Whether the brain finds {it} elsewhere hasn't been tested.", 0: f"In our test, two brains trained like this mostly didn't find {it} elsewhere.",
+        1: f"In our test, one of two brains trained like this found {it} elsewhere.", 2: f"In our test, two brains trained like this mostly found {it} elsewhere too."}[held]
+
+
+def full_width(pair):
+    """How far to each side, in mm, the starts go in a batch that covers the tests: as far as the setting, if the script passed every start of every count there. None where it missed one: that job needs a number of its own."""
+    from .run import fields
+    row = SURVEY[pair]
+    scripts = [row["script"], *(row["second"]["script"] for _ in [0] if row.get("second")), *(m[k] for m in row.get("more") or [] for k in ("script_first", "script_fresh"))]
+    low, high = next(f[3:5] for f in fields(row["task"]) if f[0] == "shift")
+    return min(-low, high, 100) if min(scripts) == 20 else None
+
+
 def ahead(done, chosen=20):
     """What follows on pressing Train, by job and robot: dict(tests, cases, first, all, each).
     tests: the test runs at most (what a script passed on the same code before is taken over); cases: how many of them are
     the new brain's own, which come first. A brain copied from the script that is told nothing has `cases` fewer.
     first, all: seconds until its own score and until everything is counted, for `chosen` runs; each: seconds more for every
-    further run chosen. They are the least it takes, from the quickest training done here, whatever its job (the SLOW ones have a pace of their own); None before the
+    further run chosen. starts: where its own sideways tests start, in mm; wide: see full_width; spot: see one_spot. The times are the least it takes, from the quickest training done here, whatever its job (the SLOW ones have a pace of their own); None before the
     first one. How much longer it takes can't be said beforehand: a training waits for its places on the computer like
     everything else, and on 30 December 2026 the same one was through in 138 seconds once and had no score at all after ten minutes later."""
     paces, out = [(t["task"], p) for t in done if (p := pace(t)) is not None], {}
@@ -558,8 +593,10 @@ def ahead(done, chosen=20):
         task = pair.split("-", 1)[0]
         least = min([SLOW[task][0], *(p for other, p in paces if other == task)]) if task in SLOW else usual
         time_for = lambda runs: None if least is None else round(least * runs)
-        cases = sum(len(t["cases"]) for t in lists(*pair.split("-", 1)))
+        tests = lists(*pair.split("-", 1))
+        cases = sum(len(t["cases"]) for t in tests)
         out[pair] = dict(tests=5 * cases, cases=cases, first=time_for(chosen + fits(task) + cases), all=time_for(chosen + fits(task) + 5 * cases), each=None if least is None else round(least, 2),
+                         starts=[c["settings"]["shift"] for _, c, _ in tests[0]["cases"]], wide=full_width(pair), spot=one_spot(task),
                          **(dict(note=FIRST_OF_ALL[task]) if task in FIRST_OF_ALL else {}))
     return out
 
@@ -675,8 +712,8 @@ def without():
 
 def place_or_not():
     """A place on the shared computer, entered; or None after the wait, for a training somebody started from the page
-    (ENGINE_PATIENCE, set by launch): a person is waiting, and one process more at the lowest priority is the lesser harm
-    (30 December 2026). Once it goes without, it looks for a place for two seconds between its parts."""
+    (ENGINE_PATIENCE, set by launch): a person is waiting, and one process more at the lowest priority is the lesser harm.
+    Once it goes without, it looks for a place for two seconds between its parts."""
     global _pass
     from . import share
     patience = float(os.environ.get("ENGINE_PATIENCE") or 0)
@@ -785,7 +822,7 @@ def fit(examples, path, progress=None, steps=STEPS, seed=SEED, *, legacy=False):
     off_centre = not legacy and np.max(np.abs(a[:, 1:3])) > .01
     moves = stable_actions(points, a) if off_centre else a
     # Distinct offsets from one point (e.g. buttons on a panel) need distinct classes.
-    labels = np.round(moves if off_centre else a[:, [0, 3, 4, 5, 6, 7]], 2)
+    labels = np.round(moves if off_centre else a[:, [0, *range(3, a.shape[1])]], 2)
     _, ids = np.unique(labels, axis=0, return_inverse=True)
     ids = ids.reshape(-1)
     kinds = np.array([moves[ids == i].mean(0) for i in range(ids.max() + 1)])
@@ -814,7 +851,7 @@ def fit(examples, path, progress=None, steps=STEPS, seed=SEED, *, legacy=False):
         optimizer.step()
     if progress:
         progress(steps, apart())
-    weights = {"version": 2} if off_centre else {}
+    weights = {"version": 3} if a.shape[1] == 9 else {"version": 2} if off_centre else {}      # 3: its moves have the tilt too
     for i, layer in enumerate(net[::2]):
         weights[f"w{i}"] = layer.weight.detach().numpy().T
         weights[f"b{i}"] = layer.bias.detach().numpy()
@@ -876,7 +913,7 @@ def kept(folder, t, brain):
 
 def main(folder):
     from . import own as own_lines
-    from .learn import pairs
+    from .learn import LEARNS_FROM, every_pair
     from .record import episode
     from .run import SLIDE
 
@@ -925,13 +962,14 @@ def main(folder):
                 if lines:
                     e["result"] = own_lines.judge(e["result"], about["own"])
                 if e["result"]["passed"]:
-                    examples.append(pairs(e))
+                    examples.append({k: e[k] for k in LEARNS_FROM})
                 else:
                     changed.append(i)
                 say.step(done=i + 1, changed=changed)
                 breathe()
             if len(examples) < LEAST:
                 raise ValueError("Too few of the runs passed when they were done again, so there is nothing to learn from.")
+            examples = every_pair(examples)
             half = len(examples[::2])       # every second run: the same spread with half as many, whatever order the runs came in
             say.say(state="learning", done=0, total=STEPS, readings=sum(len(x[0]) for x in examples), learned=len(examples), half=half, halved="second")
             curve = []
@@ -998,7 +1036,7 @@ def again(folder):
     """Make a brain again from its record alone and say whether the weights came out the same: python -m engine.train again <folder>.
     Needs the commit of Jig the record names; on another one the runs may come out differently, and this says so."""
     from . import own as own_lines
-    from .learn import pairs
+    from .learn import LEARNS_FROM, every_pair
     from .record import episode
     from .run import made_with
     import tempfile
@@ -1011,7 +1049,8 @@ def again(folder):
         e = episode(config, record=bool(lines))
         if lines:
             e["result"] = own_lines.judge(e["result"], about["own"])
-        examples.append(pairs(e)) if e["result"]["passed"] else changed.append(i)
+        examples.append({k: e[k] for k in LEARNS_FROM}) if e["result"]["passed"] else changed.append(i)
+    examples = every_pair(examples)
     with tempfile.TemporaryDirectory() as tmp:
         with np.load(folder / f"{about['key']}.npz") as original:
             fit(examples, Path(tmp) / "again.npz", legacy="version" not in original)

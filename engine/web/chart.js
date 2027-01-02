@@ -1,5 +1,5 @@
 // One measurement over time, for one run or for two on top of each other.
-import { api, el, grip, trouble, word, yesNo } from "./ui.js";
+import { api, el, older, trouble, word, yesNo } from "./ui.js";
 import { icon } from "./icons.js";
 import { Player } from "./player.js";
 import { picture } from "./menu.js";
@@ -153,7 +153,7 @@ export async function playDot(batch, r, label) {
     await player.load(run);
     if (mine !== request) return;
     screen.hidden = false;
-    const differs = run.passed !== r.passed || run.seconds !== r.seconds || grip(run) !== grip(r);
+    const differs = run.passed !== r.passed || run.seconds !== r.seconds || older(run) !== older(r);
     status.replaceChildren(top,
       el("div", { className: "run-under" }, word(run), el("span", { textContent: run.why || trouble(run) }),
         el("a", { href: "#" + run.id, textContent: "Open run" })),

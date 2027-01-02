@@ -12,15 +12,29 @@ from .starts import FINAL, TRAIN, MIXED_FINAL, MIXED_TRAIN, config, mixed_config
 SIZES = (10, 50, 200)
 
 
-def pairs(e):
+LEARNS_FROM = ("names", "hand", "seen", "command", "done", "tilt")      # what of a recording is read here
+
+
+def every_pair(episodes):
+    """pairs() of several recordings of one job. Whether the hand tilts is asked once for all of them: one that ends before it does still gets the same columns as the rest."""
+    tilts = any(np.any(e.get("tilt", 0)) for e in episodes)
+    return [pairs(e, tilts) for e in episodes]
+
+
+def pairs(e, tilts=None):
     order = np.argsort(e["names"])
     points = np.concatenate((e["hand"][:, None], e["seen"][:, order]), axis=1)
     command = e["command"]
-    previous = np.vstack((np.zeros(6), command[:-1]))
+    # Only a job whose script leans the hand gets the tilt, as a seventh number. Every other brain stays as it was, number for number.
+    if np.any(e.get("tilt", 0)) if tilts is None else tilts:
+        command = np.column_stack((command, np.broadcast_to(e.get("tilt", 0), len(command))))
+    previous = np.vstack((np.zeros(command.shape[1]), command[:-1]))
     ticks = np.arange(len(command))
     new = changed(command, previous)
     age = ticks - np.maximum.accumulate(np.r_[0, (ticks * new)[:-1]])
     inputs = features(points, previous, age)
+    if command.shape[1] == 7:       # the largest tilt asked for so far: without it nothing tells "before pouring" from "after"
+        inputs = np.column_stack((inputs, np.maximum.accumulate(np.abs(previous[:, 6]))))
 
     # Express each horizontal target as a small offset from the nearest
     # visible point or the hand. Learn those offsets from the examples.
@@ -38,6 +52,8 @@ def fit(examples, folder):
     torch.manual_seed(4971)
     inputs, actions, new, names = zip(*examples)
     x, a = np.vstack(inputs), np.vstack(actions)
+    if a.shape[1] != 8:
+        raise ValueError("This trainer is for jobs that keep the hand upright. engine.train.fit takes the tilt too.")
     mean, scale = x.mean(0), x.std(0).clip(min=.01)
     x = torch.tensor((x - mean) / scale, dtype=torch.float32)
 

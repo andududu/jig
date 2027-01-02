@@ -60,7 +60,7 @@ class RealHandle(unittest.TestCase):
     def test_says_how_far_the_drawer_came(self):
         go = lambda body: R.run(R.clean(dict(body=body, brain="watch", task="drawer", seed=0, settings=dict(shift=0))), False)["why"]
         self.assertRegex(go("g1"), r"^The gripper closed on nothing\. The drawer came out 12\d mm at most and was 11\d mm open at the end, 120 asked\.$")
-        self.assertRegex(go("talos"), r"^The gripper closed on nothing\. The drawer came out \d+ mm at most and was \d+ mm open at the end, 120 asked\.$")
+        self.assertRegex(go("talos"), r"^The gripper closed on nothing\. The drawer was \d+ mm open at the end, 120 asked\.$")       # it stayed where it had come to
         task = drawer.Drawer(R.clean(dict(body="panda", brain="watch", task="drawer"))["settings"])
         task.farthest, task.ended = 0.4, 0.2
         self.assertEqual(task.failure_detail(), "")         # it never moved: nothing to add

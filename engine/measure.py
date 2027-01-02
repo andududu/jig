@@ -312,8 +312,8 @@ def rework(folder, task=None):
     cal = [json.loads(x) for x in (folder / "cal.jsonl").read_text().splitlines()]
     sweep = [json.loads(x) for x in (folder / "sweep.jsonl").read_text().splitlines()]
     if task == "drawer":
-        _, _, pulls, far, aim = todo(task)
-        if len(cal) != len(pulls) + len(far) or len(sweep) != len(aim):
+        _, _, pulls, far, swept = todo(task)       # not `aim`: that is the button's function, used further down
+        if len(cal) != len(pulls) + len(far) or len(sweep) != len(swept):
             raise ValueError("The drawer measurements are incomplete.")
         out = json.loads(MEASURED.read_text())
         drawer(out, cal, sweep)

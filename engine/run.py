@@ -17,6 +17,7 @@ from .arm_state import Hand
 from .bodies import ARMS, AWAY, BODIES, GET, GRIPPERS, HANDS, Arm, add_body, grip_force, pairs, spots, standing_clear
 from .brains import BRAINS, KINDS, Move, Now, make, told
 from .eyes import CARRIED, LOOKS_AT, Eye, add_cameras, moved, png
+from .props import NO_TWIST
 from .sims import SIMS, make as simulator
 from .sims.push import Push, refused
 from .tasks import COMMON, SITUATIONS, TASKS
@@ -161,7 +162,7 @@ def build(config, dress=None, dt=DT, solid=False):
     s.option.cone, s.option.impratio = mujoco.mjtCone.mjCONE_ELLIPTIC, 10
     s.compiler.degree = False
     s.worldbody.add_geom(name="table", type=mujoco.mjtGeom.mjGEOM_BOX, size=(0.55, 0.6, 0.02), pos=(0.4, 0, -0.02),
-                         rgba=(0.93, 0.94, 0.95, 1), friction=(0.8, 0.01, 0.001))
+                         rgba=(0.93, 0.94, 0.95, 1), friction=(0.8, NO_TWIST, 0.001))
     s.worldbody.add_body(name="looks_at", pos=LOOKS_AT)
     add_cameras(s.worldbody)
     for k in config.get("sensors", ()):     # room for a carried camera's picture, which is larger than the others

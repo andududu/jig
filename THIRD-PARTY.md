@@ -16,7 +16,7 @@ The other props are our own models, built from sizes in the makers' catalogues a
 
 ## Pictures of robots
 
-`engine/web/bodies/`, `engine/web/tasks/` and `engine/camera/` are pictures we rendered from the models below. Jobs with a mug, plate, fork, knife or clamp also show the YCB objects, the button jobs the Adafruit button.
+`engine/web/bodies/`, `engine/web/tasks/`, `engine/web/first/`, `engine/camera/` and `docs/hall.jpg` are pictures we rendered from the models below. Jobs with a mug, plate, fork, knife or clamp also show the YCB objects, the button jobs the Adafruit button.
 
 | Robot | Whose | Licence |
 | --- | --- | --- |

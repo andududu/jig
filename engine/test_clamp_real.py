@@ -50,9 +50,16 @@ class RealClamp(unittest.TestCase):
         self.assertTrue(run("ur5e")["passed"])      # the made-up clamp tipped in this hand, 0 of 20
         self.assertFalse(run(brain="routine", shift=60)["passed"])
 
-    def test_a_gripper_narrower_than_the_handles_does_not_get_round_them(self):
-        self.assertGreater(2000 * USE["handle"][1], 1000 * R.BODIES["piper"]["opening"][0])
-        self.assertFalse(run("piper")["passed"])
+    def test_a_finger_holds_the_handle_no_firmer_than_a_measured_one(self):
+        """With 10 mm of resistance to turning at each touch the clamp sat straighter than a real hand may hold it, with none it sank by 30 degrees (1 January 2027)."""
+        m, _ = built()
+        held = [float(t) for a, b, t in zip(m.pair_geom1, m.pair_geom2, m.pair_friction[:, 2]) if any(m.body(m.geom_bodyid[g]).name in ("clamp", "wing") for g in (a, b))]
+        self.assertTrue(held and max(held) < 0.00061, held[:3])
+
+    def test_a_gripper_much_narrower_than_the_handles_does_not_get_round_them(self):
+        """The PiPER opens 70 mm and slips down round the 77 mm. That hangs on how the fingers meet the handles, so it isn't tested either way."""
+        self.assertGreater(2000 * USE["handle"][1], 1000 * R.BODIES["koch"]["opening"][0] + 10)
+        self.assertFalse(run("koch")["passed"])
 
 
 from .needs import needs  # noqa: E402

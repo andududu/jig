@@ -27,7 +27,7 @@ class KeptBoxes(unittest.TestCase):
         self.assertEqual(said(depth=44), [])
         self.assertEqual(said(depth=58, mass=700, grip=0.1), [])
         (level, kind, short, text), = said(depth=58, mass=1200, grip=0.1)
-        self.assertEqual((level, kind, short), ("error", "squeeze", "Grip too weak: needs 59 N, has 40 to 45 N."))
+        self.assertEqual((level, kind, short), ("error", "squeeze", "Grip too weak: needs 59 N, has 41 to 45 N."))
         self.assertEqual([(a[0], a[1]) for a in said(depth=58, mass=900, grip=0.1)], [("warning", "squeeze")])
 
     def test_what_was_not_run_held_that_way_stays_open(self):

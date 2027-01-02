@@ -37,7 +37,7 @@ def reference(about):
     ])
 
 
-def guide(about, names):
+def guide(about, names, tilts=False):
     from .train import still
 
     versions = about["made_with"]
@@ -45,6 +45,9 @@ def guide(about, names):
              "0.1034 m along the hand frame's local z axis. At zero yaw the hand points down "
              "and the fingers open along y." if about.get("body") == "panda" else
              "Use the simulated tool centre point of this hand. The base pose depends on the robot and task.")
+    last = ("5. The largest tilt asked for so far in this attempt, in radians, whichever way, initially zero.\n\n"
+            "Tilt tips the hand about the line between its fingers, and the hand point stays where it is. At zero the hand points down, at a quarter turn it is level.\n"
+            "At zero yaw a positive tilt swings the fingertips towards -x. That direction turns with the yaw. Jig moves towards the tilt at 0.7 radians per second at most.\n" if tilts else "")
     return f"""# {about['robot']} — {about['job']}
 
 This controller learned from simulated runs of one job in Jig {versions.get('jig', 'not recorded')}
@@ -72,17 +75,17 @@ Positive yaw rotates from x towards y about the upward axis, in radians.
 The network reads these values in order.
 
 1. Hand position followed by these object positions in order — {', '.join(names)}.
-2. The previous six commands in the order below, initially all zero.
+2. The previous {"seven" if tilts else "six"} commands in the order below, initially all zero.
 3. Age in readings, initially zero. A change above 0.01 in any command resets it to one.
 4. Previous target minus current hand position in metres, then log(1 + distance in mm).
-
+{last}
 Subtract mean, divide by scale and convert to float32. The network picks one row
 of actions. The row contains an anchor index (0 for hand, then the objects above),
 x and y offsets from it in metres, absolute z in metres, yaw in radians, grip,
-speed limit in metres per second and a stop flag.
+speed limit in metres per second{", tilt in radians" if tilts else ""} and a stop flag.
 
 The reader returns absolute x, y, z in metres, yaw in radians, grip from 0 open to
-1 closed, speed limit in metres per second, then done. Stop on done, including at
+1 closed, speed limit in metres per second{", tilt in radians" if tilts else ""}, then done. Stop on done, including at
 the reading limit stored in the weights. A separate motion controller would have to
 move the hand to the target.
 
@@ -121,5 +124,5 @@ def archive(home, name):
             z.writestr(file + ".json", json.dumps(data, indent=2) + "\n")
         z.writestr("weights.npz", weights)
         z.write(Path(__file__).with_name("use_brain.py"), "use_brain.py")
-        z.writestr("README.md", guide(about, brain.names))
+        z.writestr("README.md", guide(about, brain.names, brain.net["actions"].shape[1] == 9))
     return out.getvalue()

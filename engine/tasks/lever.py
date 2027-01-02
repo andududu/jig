@@ -3,6 +3,7 @@ import numpy as np
 
 from .. import props
 from ._finish import left
+from ._peak import peak
 from .base import BLUE, CYL, DARK, GREEN, GREY, Step, Task, box, fixed
 
 PRODUCT = "lever_ganter_310"      # everything about it is read from its file
@@ -69,7 +70,7 @@ class Lever(Task):
         angle = abs(self.s["swing"] / 2 + np.degrees(pivot.qpos[0]))
         speed = abs(np.degrees(pivot.qvel[0]))
         return dict(angle_from_stop=angle, angular_speed=speed, latched=left(self, m, angle <= 2 and speed <= 2),
-                    force=sum((n for g, h, n in self.sim.contacts() if (g in self._lever) != (h in self._lever)), 0.0))
+                    force=peak(self, lambda: sum((n for g, h, n in self.sim.contacts() if (g in self._lever) != (h in self._lever)), 0.0)))
 
     def checks(self):
         return [("Lever reached the other stop", "angle_from_stop", "<=", 2, "degrees from the stop"),

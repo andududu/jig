@@ -1,0 +1,128 @@
+# Board plane Z=0, centred between pins. +X towards the positive end.
+# SI units. Each inertia is about its own centre in product axes, xx yy zz xy xz yz.
+thing = "Single AA battery holder"
+maker = "Memory Protection Devices"
+product = "AA holder with circuit board pins"
+part_number = "BCAAPC"
+page = "https://batteryholders.com/part.php?original=AA&override=AA&pn=BCAAPC"
+source = "MPD BCAAPC dimensioned drawing, revision L, 14 January 2021. The model weight is estimated from the materials and reconstructed geometry."
+source_url = "https://www.batteryholders.com/uploads/parts/BCAAPC/datasheets/BCAAPC-datasheet.pdf"
+date = "2026-12-30"
+built = "built from the maker's catalogue"
+construction = "built from the maker's drawing"
+licence = "Original geometry built from published dimensions"
+terms = "MPD reserves rights in its files under section 4. Only independently constructed geometry is included."
+terms_url = "https://www.batteryholders.com/terms.php"
+may_be_shared = true
+credit = ""
+source_mass_g = "not known"
+mass_is_estimate = true
+mass_g = 2.739280829
+
+[basis]
+here = ["The battery has 0.25 mm of room on each side. The maker gives no wall thickness, so that is an estimate: with 0.1 mm it jammed, because the clips can't bend here as real ones do.", "The spring gives way by 1 mm for every 0.8 N. That is an estimate too."]
+maker = ["The holder is 59.7 mm long and 16.4 mm wide. The board pins are 55.5 mm apart and project 10.85 mm below the base.", "The tray is black polypropylene. The steel spring, brass rivets and phosphor bronze pins are nickel plated."]
+measured = []
+standard = []
+derived = ["The product page gives 13.7 mm above the board. Revision H changed this to 13.25 mm. The later drawing and the maker's own CAD file agree on the smaller height.", "The weight and balance use each reconstructed solid’s volume and estimated density. The maker’s weight is not known."]
+guess = ["the weight of the holder and its parts", "the height above the board where the sources differ", "the tray thickness and side clips", "the size and position of the contacts", "the spring shape, travel and force", "how much grip the plastic has"]
+density_basis = "Assumed g/cm³ values are 0.90 for polypropylene, 7.85 for steel, 8.5 for brass and 8.8 for phosphor bronze. The thin nickel coating is ignored."
+note = "The tray floor is estimated at 1.2 mm. The side walls and clips are estimated at 0.7 mm, which leaves a 14.5 mm cell 0.25 mm on each side. The holes on 44.5 mm centres have an estimated 2.3 mm diameter. The contact model leaves square openings there and spans the two 1.78 mm holes. The spring has three estimated turns of 0.70 mm wire. Its free and seated shapes are geometric examples. The maker does not specify a load curve or travel limit."
+friction = "not known"
+spring_rate = "not known"
+spring_force = "not known"
+spring_travel = "not known"
+
+[basis.cross_check]
+drawing = "Revision L gives a 59.70 by 16.40 by 13.25 mm housing. Its total height including the pins is 24.10 mm. It adds two 1.78 mm holes."
+comparison = "We compared the outer size of the housing and the pins with the maker's own CAD file, and they agree. Nothing was copied from it. It is older and lacks the two extra floor holes. The model follows the drawing, with estimated hole positions where the drawing omits dimensions."
+
+[use]
+axis = [1.0, 0.0, 0.0]
+moving = ["turn_1", "turn_2", "turn_3"]
+fixed = ["tray", "rivets", "pins"]
+length = 0.0597
+width = 0.0164
+housing_height = 0.01325
+pin_pitch = 0.0555
+pin_projection = 0.01085
+floor = 0.0012
+# Estimated contact coordinates for the nominal GP cell. Positive face at +X.
+positive = [0.0271, 0.0, 0.00845]
+negative_free = [-0.015, 0.0, 0.00845]
+negative_seated = [-0.0234, 0.0, 0.00845]
+cell_centre = [0.00185, 0.0, 0.00845]
+cell_radius = 0.00725
+cell_length = 0.0505
+spring_root_x = -0.02675
+spring_wire_radius = 0.00035
+estimated_compression = 0.0084
+most_compression = 0.0096      # three turns of 0.70 mm wire lying on each other, and the rear contact behind them
+clip_top = 0.0106
+
+[whole]
+com = [-0.0016160412356549317, 8.470062581578639e-06, 0.0040874883516531105]
+inertia = [1.1086834787609224e-07, 1.412480450254684e-06, 1.4251201884037898e-06, -7.015705200659783e-10, 2.035368741912589e-08, -1.4035485904039002e-10]
+
+[[part]]
+name = "tray"
+mass = 0.0019883410163281036
+com = [-9.32873078791244e-18, -1.3254042767340253e-18, 0.0031543343411882443]
+inertia = [8.406115391341881e-08, 8.784751992538518e-07, 9.135930766959956e-07, -1.3149673447285513e-09, 0.0, 0.0]
+colour = [0.13, 0.14, 0.16]
+shine = 0.2
+touch = ["floor", "wall", "clip"]
+
+# The spring, one turn each from the rear contact on, so that it can be pressed together. They move one behind the other.
+[[part]]
+name = "turn_1"
+mass = 8.114346015939018e-05
+com = [-0.025053073239217256, 0.00028101466336269437, 0.008578850673211048]
+inertia = [1.3291725959294395e-09, 7.444667365938398e-10, 8.132788218294121e-10, 5.0992728994818814e-11, 1.8229989778864105e-10, -1.3314547929092726e-11]
+colour = [0.63, 0.66, 0.69]
+shine = 0.68
+touch = []
+
+[[part]]
+name = "turn_2"
+mass = 6.590613912431446e-05
+com = [-0.02108782033714676, 2.759696609206191e-06, 0.008591326902647564]
+inertia = [8.96036048242196e-10, 5.281598775562519e-10, 5.299762670260328e-10, 1.125596295460607e-11, 1.4650841115324848e-10, -1.289355991364529e-11]
+colour = [0.63, 0.66, 0.69]
+shine = 0.68
+touch = []
+
+[[part]]
+name = "turn_3"
+mass = 5.806569263766162e-05
+com = [-0.01729215408701971, 3.745705074492923e-06, 0.008590725750620995]
+inertia = [6.09412027548479e-10, 3.753104439659413e-10, 3.7699296182998895e-10, 9.774107740282315e-12, 1.1329460375265079e-10, -9.933849374558951e-12]
+colour = [0.63, 0.66, 0.69]
+shine = 0.68
+touch = ["front"]
+
+[[part]]
+name = "rivets"
+mass = 0.00041348132061573453
+com = [9.468287501739626e-17, 6.574500088398447e-19, 0.008449999999999994]
+inertia = [1.3918314079407678e-09, 3.174291540832002e-07, 3.1742915408320024e-07, 0.0, 0.0, 0.0]
+colour = [0.67, 0.69, 0.70]
+shine = 0.6
+touch = ["rivet"]
+
+[[part]]
+name = "pins"
+mass = 0.00013234320000000705
+com = [1.51014207987187e-18, 0.0, -0.0024949999999999543]
+inertia = [3.0883840752600926e-09, 1.0499474350926329e-07, 1.019242257660032e-07, 0.0, 0.0, 0.0]
+colour = [0.58, 0.61, 0.63]
+shine = 0.5
+touch = ["pin"]
+
+[checks]
+# Empty holder. The floor bound is largest where it spans the small holes.
+max_gap_mm = 0.883
+# Since 1 January 2027 only the front of the last turn is touched, where the cell presses.
+# Rebuilt the wire and its contact segments at these example compressions.
+spring_gap_mm = 0.621
+compression_samples_mm = [0.0, 2.1, 4.2, 6.3, 8.4]

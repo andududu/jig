@@ -4,7 +4,7 @@ import { menu, picture as thumbnail } from "./menu.js";
 import { bones } from "./skeleton.js";
 import { batchReport, identity, reportButton } from "./report.js";
 import { differences } from "./file-notes.js";
-import { canRecord, batchFiles, ago, ALIKE, amount, api, beside, catalog, changed, clean, download, el, fields, gone, inSim, keep, likely, named, neatly, AGAIN, old, roughly, spans, starts, sure, thinks, unable, varying, saying } from "./ui.js";
+import { canRecord, batchFiles, ago, ALIKE, amount, api, beside, catalog, changed, clean, download, el, fields, gone, inSim, keep, likely, named, neatly, olds, roughly, spans, starts, sure, thinks, unable, varying, saying } from "./ui.js";
 import { reasons } from "./why.js";
 import { info, shut } from "./info.js";
 import { closeReplay, hoverFacts, identify, loadingBatch, playDot, portraits, replayPanel, setupReplay } from "./chart.js";
@@ -44,7 +44,7 @@ function name(b) {
   if (!b.runs?.length) return "Robot comparison";
   const setups = new Set(b.runs.map((r) => r.config.body)).size, brains = new Set(b.runs.map((r) => r.config.brain));
   const scripts = [...brains].every((k) => catalog.brains[k]?.group === "Scripts");
-  return `${setups} setups × ${brains.size} ${scripts ? "scripts" : "brains"} × ${b.runs.length / setups / brains.size} starts`;
+  return `${setups} ${setups === 1 ? "robot" : "robots"} × ${brains.size} ${(scripts ? "script" : "brain") + (brains.size === 1 ? "" : "s")} × ${b.runs.length / setups / brains.size} starts`;
 }
 const under = (b) => [name(b), ...changed(b.config, !!b.config.survive), ...b.config.own ? ["with the job file's own rules"] : []].filter(Boolean).join(" · ");
 
@@ -289,7 +289,7 @@ function draw(host, b) {
       !going && b.kind === "many" && done.length && !gone(b) ? against(b) : null),
     ...beside(done, b.kind === "compare").map((t) => el("p", { className: "beside", textContent: t })),
     done.some(gone) ? el("p", { className: "dim", textContent: b.kind === "compare" ? `${[...new Set(done.filter(gone).map((r) => r.config.body))].join(", ")}: not on Jig right now, so those runs can't be opened.` : "This robot isn't on Jig right now, so its runs can't be opened." }) : null,
-    done.some(old) ? el("p", { className: "dim", textContent: AGAIN }) : null,
+    ...olds(done).map((o) => el("p", { className: "dim", textContent: `${o.run} A run you open from here may turn out differently now.` })),
     missing.length ? el("p", { className: "bad", role: "status", textContent: `${done.length} of ${b.runs.length} results came back. Missing starts (in run order) — ${missing.join(", ")}.` }) : null,
     broke && !missing.length ? el("p", { className: "bad", textContent: `${broke} ${broke === 1 ? "run" : "runs"} broke in the simulator and ${broke === 1 ? "isn't" : "aren't"} counted.` }) : null,
     silent ? el("p", { className: "silent", textContent: `${silent} ${silent === 1 ? "run" : "runs"} got no answer from the model in time and ${silent === 1 ? "isn't" : "aren't"} counted.` }) : null,

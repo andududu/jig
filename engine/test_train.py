@@ -176,7 +176,7 @@ class Refusals(Folder):
         self.refused("passed 0 of 20 new starts where the script passed 20")
 
     def test_a_job_a_recording_can_t_carry(self):
-        self.assertIn("needs a wrist tilt", train.why_not("pour-panda"))
+        self.assertIn("hasn't been tried", train.why_not("shelf-panda"))
         self.assertIn("hasn't been tried", train.why_not("stack-ur5e"))
 
     def test_a_job_that_falls_in_one_training_is_not_offered(self):
@@ -187,28 +187,24 @@ class Refusals(Folder):
             self.assertIn("worked 3 of 4 times", train.why_not("stack-panda"))
         self.assertEqual(train.trainings(dict(row, more=None)), (2, 2))
         ur5e = train.SURVEY["tray-ur5e"]
-        self.assertEqual(train.trainings(ur5e), (2, 2))
-        self.assertEqual(train.trainings(dict(ur5e, second=dict(network=20, script=20, works=True))), (1, 1))        # the same starts counted again are no second training
+        self.assertEqual(train.trainings(ur5e), (4, 4))
+        self.assertEqual(train.trainings(dict(ur5e, second=dict(network=20, script=20, works=True), more=None)), (1, 1))        # the same starts counted again are no second training
         for pair in train.WORKS:
             self.assertTrue(all(m["holds"] for m in train.SURVEY[pair].get("more") or []), pair)
 
-    def test_what_never_moves_is_said_and_matches_the_tasks(self):
-        from .run import TASKS
-        targets = dict(stack="base", peg="hole", pour="bowl", battery="holder", clamp="board", cups="blue", key="lock", mug="rack", plug="socket", push="mark")
-        self.assertEqual({t: TASKS[t].MOVES for t in train.TAKES_FROM_ONE_SPOT}, targets)       # the shift moves the target there; if a task changes, so must the sentence
-        self.assertEqual((TASKS["sort"].MOVES, TASKS["table"].MOVES, TASKS["tray"].MOVES), ("block1", "mug", "block"))
-        self.assertIn("The thing it takes always lies in the same spot", train.still("stack"))
-        self.assertIn("The thing it pushes always", train.still("push"))
-        self.assertIn("The place it goes to always stays the same", train.still("tray"))
-        self.assertEqual(train.still("button"), "")
-        # Runs with the thing moved as well: then it did not always lie in the same spot, and the page mustn't say so.
-        self.assertEqual(train.still("key", [dict(settings=dict(shift=5, taken=0))] * 3), train.still("key"))
-        self.assertIn("In 1 of the 3 runs it learned from, the thing it takes lay somewhere else too.", train.still("key", [dict(settings=dict(taken=t)) for t in (0, 0, 30)]))
-        self.assertEqual({t: TASKS[t].MOVES for t in train.GOES_TO_ONE_SPOT}, dict(tray="block", lid="lid", rack="plate", cap="cap", wipe="sponge"))
-        self.assertEqual([train.moved(t) for t in ("stack", "tray", "table", "drawer")], ["Only the target", "Only what it takes", "Only the mug", "The whole thing"])
-        self.assertFalse(set(train.GOES_TO_ONE_SPOT) & set(train.TAKES_FROM_ONE_SPOT))
-        rows = {r["pair"]: r for r in train.offered()}
-        self.assertEqual(sorted(p for p in train.WORKS if rows[p]["still"]), [f"{t}-panda" for t in ("clamp", "cups", "key", "mug", "peg", "plug", "push", "stack")])
+    def test_what_the_runs_do_not_show_is_said_before_the_button(self):
+        said = train.ahead([])
+        self.assertEqual({(len(a["starts"]), a["wide"]) for a in said.values()}, {(50, 100)})       # the script passed every start of every count on all open jobs, so the full width is 100 mm everywhere
+        self.assertEqual(sorted(said["clamp-panda"]["starts"]), sorted(train.SIDEWAYS))
+        self.assertEqual(sum(abs(x) > 20 for x in said["clamp-panda"]["starts"]), 39)
+        # Where the script missed a start, 100 mm isn't offered: that job needs a number of its own.
+        with patch.dict(train.SURVEY, {"stack-panda": dict(train.SURVEY["stack-panda"], second=dict(train.SURVEY["stack-panda"]["second"], script=19))}):
+            self.assertIsNone(train.full_width("stack-panda"))
+        # The thing that never moves, and only what was counted about it: most brains did find it elsewhere, so nothing says they can't.
+        self.assertEqual({p.split("-")[0] for p, a in said.items() if a["spot"]}, set(train.ONE_SPOT))
+        self.assertEqual(set(train.ONE_SPOT), {p.split("-")[0] for p in train.WORKS} & set(train.TAKES_FROM_ONE_SPOT))
+        for task, words in dict(stack="mostly found it elsewhere too", key="mostly didn't find it elsewhere", mug="one of two brains", cups="found them elsewhere", clamp="hasn't been tested").items():
+            self.assertIn(words, said[task + "-panda"]["spot"])
 
     def test_a_start_of_the_list_can_be_run_again(self):
         case = train.lists("tray", "panda")[1]["cases"]

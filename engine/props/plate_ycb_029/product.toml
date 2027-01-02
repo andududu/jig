@@ -20,7 +20,7 @@ standard = []
 material = "metal"
 material_source = "Calli et al., IEEE Robotics and Automation Magazine, 2015, Figure 2 caption"
 material_url = "https://www.eng.yale.edu/grablab/pubs/calli_ram2015.pdf"
-# Pad data from the published excerpts read on 30 December 2026.
+# What the two makers of gripper pads publish on these pages, read on 30 December 2026.
 friction_sources = ["https://www.pfa-inc.com/gripper-pads-overview/", "https://schunk.com/sg/en/greiftechnik/zubehoer/hki/c/PGR_572"]
 friction_basis = "PFA used a clean, dry ground sheet between rubber pads. Values on steel ranged from 0.48 to 0.53. These figures are an approximation for the simulation."
 derived = [

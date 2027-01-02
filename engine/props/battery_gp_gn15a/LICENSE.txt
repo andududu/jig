@@ -1,0 +1,1 @@
+Our own model (the authors of Jig), built from the sizes in GP's data sheet for the GN15A. Nothing of a maker's own file is in it.

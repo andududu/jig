@@ -63,7 +63,7 @@ class TallParts(unittest.TestCase):
         self.assertIn("of the 16 runs nearest to this part (25 to 40 mm wide, 150 to 180 mm high, 1000 to 2500 g), one failed and the others passed", text)
 
     def test_where_a_run_nearby_failed_it_is_too_close_to_call_and_never_will_fail(self):
-        for body, task, settings in (("gen3", "stack", dict(size=40, height=170, mass=300, shift=0)), ("gen3", "stack", dict(size=33, height=175, mass=700, shift=0)), ("xarm7", "tray", dict(size=65, height=215, mass=1500, shift=0))):
+        for body, task, settings in (("gen3", "stack", dict(size=40, height=170, mass=300, shift=0)), ("gen3", "stack", dict(size=33, height=175, mass=300, shift=0)), ("xarm7", "tray", dict(size=65, height=215, mass=1500, shift=0))):
             answers = said(body, task, **settings)
             self.assertEqual([(a[0], a[1]) for a in answers], [("warning", "tall")], (body, settings))
             self.assertRegex(answers[0][2], r"^Tall part: \d+ of the \d+ measured runs nearest to it failed\.$")

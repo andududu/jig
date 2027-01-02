@@ -1,6 +1,6 @@
 """Has the engine changed under an answer sheet? Run some of its jobs again and compare.
 
-    python -m engine.recheck truth/report2.jsonl [how many per job]
+    python -m engine.recheck runs/report2.jsonl [how many per job]
 
 Prints, per job, how many runs now come out differently (passed then, fails now, or the other way).
 A job with any should have its measurements and its rows on the answer sheets redone before a number is quoted.

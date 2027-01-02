@@ -1,7 +1,8 @@
 import mujoco
 import numpy as np
 
-from .base import BLUE, DARK, GREEN, ORANGE, Step, Task, box, fixed, loose
+from ._keeps import keeps
+from .base import BLUE, DARK, GREEN, NO_TWIST, ORANGE, Step, Task, box, fixed, loose
 
 
 class Carry(Task):
@@ -37,7 +38,7 @@ class Carry(Task):
                 mass * 0.15, self.s["grip"], name=f"handle{i}")
         ball = loose(w, "ball", u["tray"] + [0, self.s["shift"] / 1000, 0.026])
         ball.add_geom(type=mujoco.mjtGeom.mjGEOM_SPHERE, size=(0.021, 0, 0), rgba=ORANGE, mass=0.04,
-                      condim=6, priority=3, friction=(0.45, 0.001, 0.001), solref=(0.004, 1))
+                      condim=6, priority=3, friction=(0.45, NO_TWIST, 0.001), solref=(0.004, 1))
         self.start, self.carried = None, 0
 
     def steps(self):
@@ -91,10 +92,12 @@ class Carry(Task):
         x, y, z = rot.T @ (self.pos(d, "ball") - p)
         # Count only uninterrupted travel with both handles in hand and every corner clear.
         extent = abs(rot) @ [0.14, 0.075, 0.005]
-        if p[2] - extent[2] >= 0.06 and self.holds(m, 0, "handle0") and self.holds(m, 1, "handle1"):
+        held = [keeps(self, m, hand, f"handle{hand}") for hand in (0, 1)]
+        if p[2] - extent[2] >= 0.06 and all(kept for kept, _ in held):
             if self.start is None:
                 self.start = p[1]
-            self.carried = max(self.carried, 1000 * (p[1] - self.start))
+            if all(on for _, on in held):
+                self.carried = max(self.carried, 1000 * (p[1] - self.start))
         else:
             self.start = None
         over = abs(p[:2] - mat[:2]) + extent[:2] - self.mat

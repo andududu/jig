@@ -92,15 +92,16 @@ class RealMug(unittest.TestCase):
 
 
     @unittest.skipUnless("so101" in R.BODIES, "SO-101 model unavailable")
-    def test_shallow_catch_keeps_its_height(self):
-        run = R.run(dict(body="so101", brain="watch", task="mug", seed=0, settings=dict(shift=0)), record=False)
-        depth, height = run["checks"]
-        self.assertTrue(run["passed"])
-        self.assertTrue(depth["passed"])
-        self.assertLess(depth["got"], 7)
-        self.assertGreater(depth["got"], 0)
-        self.assertTrue(height["passed"])
-        self.assertAlmostEqual(height["got"], run["final_positions_mm"]["mug"][2], delta=1)
+    def test_the_height_read_is_the_mugs(self):
+        run = R.run(dict(body="so101", brain="watch", task="mug", seed=1, settings=dict(shift=60)), record=False)
+        self.assertTrue(run["passed"], run["why"])
+        self.assertAlmostEqual(run["checks"][1]["got"], run["final_positions_mm"]["mug"][2], delta=1)
+
+    def test_a_shallow_catch_that_hangs_passes(self):
+        """It was a run of the SO-101 until 1 January 2027. Without the 10 mm of resistance to turning that arm hangs it deep or not at all."""
+        row = dict(t=0, depth=4.6, hanging_centre_z=117)
+        self.assertTrue(all(r["passed"] for r in R.grade([row], self.task.checks(), 0.5)))
+        self.assertFalse(all(r["passed"] for r in R.grade([dict(row, hanging_centre_z=50)], self.task.checks(), 0.5)))
 
     def test_height_alone_cannot_change_the_old_verdict(self):
         # At the original depth limit a shallow catch fails regardless

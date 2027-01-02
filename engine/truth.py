@@ -1,7 +1,7 @@
 """Run random jobs in simulation and save the measured outcomes, one per line.
 
 Set ENGINE_SLOTS to the shared slot.py and ENGINE_WORKERS to your share of the queue.
-Repeat the same command to resume: python -m engine.truth 600 --seed 1 --out truth/tune.jsonl
+Repeat the same command to resume: python -m engine.truth 600 --seed 1 --out runs/tune.jsonl
 """
 from contextlib import nullcontext
 import argparse

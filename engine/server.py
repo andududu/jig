@@ -331,7 +331,7 @@ class Page(BaseHTTPRequestHandler):
                 open_, why = (line.get("short") or "", remarks.reason(line) if line["level"] == "note" else "") if line else ("", "")
                 quiet = [p for p in said if p["level"] != "note" and p not in found]
                 if quiet and all(p["kind"] == "payload" for p in found) and not open_:       # the check has an answer that is not shown as one: say what was seen, never "No check yet"
-                    open_ = next((p["short"] for p in quiet if p["kind"] in ("arm", "opening", "place") and p.get("short")), "Not checked: these settings.")
+                    open_ = remarks.seen(said, found) or "Not checked: these settings."
                 # room: how much the job has to spare where a measured rule says so (check_job.check_text), for a quiet line above Run
                 return self.reply(200, dict(known=any(p["kind"] != "payload" for p in found) or not part, problems=found, note=open_, note_why=why, beside=remarks.beside(said), room=getattr(said, "room", []) if proven and all(p["kind"] == "payload" for p in found) else []))      # a weight the real arm shouldn't carry says nothing against the margins
             if self.path == "/api/batch":

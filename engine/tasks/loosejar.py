@@ -1,5 +1,6 @@
 import numpy as np
 
+from ._keeps import keeps
 from . import jar
 from .base import BLUE, CYL, DARK, GREY, Step, box, loose
 
@@ -26,7 +27,7 @@ class LooseJar(jar.Jar):
         box(body, (0.04, 0.04, 0.006), (0, 0, -0.154), DARK, 0.2, friction=0.18)
         box(body, (0.022, 0.022, 0.057), (0, 0, -0.091), BLUE, 0.18, name="glass")
         body.add_geom(type=CYL, size=(0.018, 0.012, 0), pos=(0, 0, -0.022), rgba=GREY, mass=0.025)
-        self.held = 0
+        self.held = self.waiting = 0       # turned in hand; turned since the last touch, which counts once the touch is back
         return body
 
     def steps(self):
@@ -86,8 +87,10 @@ class LooseJar(jar.Jar):
     def measure(self, m, d):
         before = self.turned
         row = super().measure(m, d)
-        if self.holds(m, 1, "glass"):
-            self.held += (self.turned - before) * 360
+        kept, on = keeps(self, m, 1, "glass")
+        self.waiting = self.waiting + (self.turned - before) * 360 if kept else 0
+        if on:
+            self.held, self.waiting = self.held + self.waiting, 0
         lean = np.degrees(np.arccos(np.clip(d.body("jar").xmat[8], -1, 1)))
         return dict(row, held=self.held, lean=lean, held_turn_upright=self.held if lean <= 5 else 0)
 

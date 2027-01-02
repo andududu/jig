@@ -1,8 +1,8 @@
 """Is the check right about how far a range holds? Draw jobs with ranges, take what it says about each
 ("nothing stops it up to 780 g", "above 1040 g it will fail") and run exactly those values.
 
-    python -m engine.score_ranges truth/ranges/panda.jsonl --arm panda --seed 500 --n 30      draw and run
-    python -m engine.score_ranges truth/ranges/*.jsonl                                       count
+    python -m engine.score_ranges runs/ranges/panda.jsonl --arm panda --seed 500 --n 30      draw and run
+    python -m engine.score_ranges runs/ranges/*.jsonl                                       count
 
 It said nothing stops it at a value and the run there fails: wrong. It said it will fail from a value on
 and the run there passes: wrong. In between it said too close to call, and one run in the middle of that

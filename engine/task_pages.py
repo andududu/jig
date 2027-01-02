@@ -38,7 +38,7 @@ POINTS = {
     "lid": dict(lid="Grip point on the axis of the orange knob", pot="Centre of the rim plane"),
     "loosejar": JAR,
     "mug": dict(mug="Centre of the cup body, excluding the handle", rack="Root of the peg on its axis"),
-    "nut": dict(nut="Centre of the hex nut", bolt="Centre of the seating face at the foot of the bolt"),
+    "nut": dict(nut="Centre of the hex nut", bolt="Middle of the bolt's free end"),
     "peg": dict(peg="Centre of the peg", hole="Centre of the opening at the top face"),
     "plug": dict(plug="Centre of the orange grip", socket="Midpoint between the holes at the top face",
                  stripe="Base of the stripe on the socket face"),
@@ -76,7 +76,7 @@ def readings(key, task):
 
 # Name the target a controller should use. Fixed destinations come from the task itself.
 GOALS = {
-    "battery": 'Line up `cell` with `holder`, button towards +x. Compress the spring at the −x end before lowering the button.',
+    "battery": 'Line up `cell` with `holder`, button towards −x. The spring is at the +x end: push the flat end against it with the button end up, then lower the button, let go and press the cell home from above.',
     "bolt": 'Slide the knob along +x from `plate`. The reading stays put as the bolt moves.',
     "button": 'Press straight down over `button` by `travel` mm from first contact. The sensor reports the housing.',
     "cap": 'Centre the cap over `bottle` and press down along the neck.',
@@ -94,11 +94,9 @@ GOALS = {
     "lid": 'Align the knob with `pot` in x and y and lower the lip inside the rim.',
     "mug": 'The peg extends from `rack` along its local −y direction for `length` mm. Use `self.task.YAW` for the rack angle in radians.',
     "nut": ('The bolt moves half the shift in the opposite direction. Only the nut gets knocked. '
-            'Centre the nut over the bolt, then lower its centre to 16 mm plus one pitch above the seat. '
+            'Centre the nut over the bolt and lower its centre to 12.5 mm above `bolt`: there it sits on the end. '
             'Turn clockwise in three strokes, opening and resetting the wrist between strokes. '
-            'On the standard starts the xArm 7 missed twice when its last grip pushed the nut just beyond '
-            'the assumed 1 mm of vertical play. Hold your nut against each side of the thread in turn '
-            'without rotating it and measure the change in height with calipers. See [the model and limits](../NUT.md).'),
+            'One turn takes the nut 2.5 mm further down. See [the model and limits](../NUT.md).'),
     "peg": 'Centre the lower end over `hole` and insert it by `depth` mm.',
     "plug": 'Aim at `socket`. The vector `now.seen["stripe"] - now.seen["socket"]` gives the direction of the marked pin.',
     "pour": 'Pour over `bowl` and return the grip to `self.usual["jug"]`. There are no individual bead readings.',

@@ -18,7 +18,7 @@ terms = "Keep LICENSE.txt with copies. The STEP file name in the header was shor
 may_be_shared = true
 
 [basis]
-maker = ["The complete button weighs 12 g.", "The shell is translucent and the contacts are gold plated."]
+maker = ["The complete button weighs 12 g.", "The shell is translucent and the contacts are gold plated. It moves smoothly and has no strong click."]
 measured = []
 standard = []
 derived = [

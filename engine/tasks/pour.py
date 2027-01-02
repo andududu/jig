@@ -1,7 +1,7 @@
 import mujoco
 import numpy as np
 
-from .base import BLUE, GREEN, GREY, ORANGE, Step, Task, box, loose
+from .base import BLUE, GREEN, GREY, NO_TWIST, ORANGE, Step, Task, box, loose
 from .scoop import dish
 
 
@@ -36,7 +36,7 @@ class Pour(Task):
             spot = u["jug"] + [0.048 + (i % 2) * 0.024, (i // 2 % 2 - 0.5) * 0.024, -0.059 + (i // 4) * 0.023]
             bead = loose(w, f"bead{i}", spot)
             bead.add_geom(type=mujoco.mjtGeom.mjGEOM_SPHERE, size=(0.011, 0, 0), rgba=BLUE, mass=0.004,
-                          priority=3, condim=3, friction=(0.3, 0.0005, 0.0003), solref=(0.004, 1))
+                          priority=3, condim=3, friction=(0.3, NO_TWIST, 0.0003), solref=(0.004, 1))
 
     def steps(self):
         def take(v):

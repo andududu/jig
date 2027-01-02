@@ -1,6 +1,7 @@
 import numpy as np
 
 from ._finish import left
+from ._peak import peak
 from .base import BLUE, CYL, DARK, FIRM, GREY, ORANGE, SLIDE, Step, Task, box, loose
 
 
@@ -57,7 +58,7 @@ class Cap(Task):
         depth = 1000 * d.joint("press").qpos[0]
         seated = abs(delta[2] - 16) <= 1 and off <= max(0, self.s["gap"]) + 0.2 and self.speed(d, "cap") <= 10
         return dict(off=off, height=self.height(m, d, "cap"), lean=lean, depth=depth,
-                    force=self.load(m, "seal"), seated=left(self, m, seated))
+                    force=peak(self, lambda: self.load(m, "seal")), seated=left(self, m, seated))
 
     def checks(self):
         return [("Bottle and cap upright", "lean", "<=", 4, "degrees"),

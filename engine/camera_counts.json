@@ -1,0 +1,16 @@
+{
+ "about": "Script with camera, plain light, all 20 usual starts of the nine jobs its menu offers, every robot each job can be done with: how many passed. Job, robot: passes of 20. Simulated, MuJoCo 4.2.0, 2 January 2027.",
+ "mujoco": "4.2.0",
+ "of": 20,
+ "jobs": {
+  "button": {"allegro": 20, "aloha": 20, "dg5f": 0, "duo": 20, "g1": 20, "gen3": 20, "gen3_franka": 20, "iiwa": 20, "iiwa_franka": 20, "koch": 20, "leap": 0, "panda": 20, "piper": 20, "rby1": 20, "so100": 20, "so101": 20, "talos": 20, "ur5e": 20, "ur5e_franka": 20, "xarm7": 20},
+  "drawer": {"allegro": 20, "aloha": 20, "dg5f": 0, "duo": 20, "g1": 6, "gen3": 20, "gen3_franka": 20, "iiwa": 20, "iiwa_franka": 20, "koch": 20, "leap": 0, "panda": 20, "piper": 20, "rby1": 20, "so100": 20, "so101": 20, "talos": 0, "ur5e": 20, "ur5e_franka": 20, "xarm7": 20},
+  "peg": {"allegro": 0, "aloha": 19, "dg5f": 0, "duo": 20, "g1": 0, "gen3": 20, "gen3_franka": 20, "iiwa": 20, "iiwa_franka": 20, "koch": 0, "leap": 0, "panda": 20, "piper": 20, "rby1": 20, "so100": 10, "so101": 10, "talos": 20, "ur5e": 20, "ur5e_franka": 20, "xarm7": 20},
+  "push": {"allegro": 1, "aloha": 20, "dg5f": 19, "duo": 20, "g1": 0, "gen3": 20, "gen3_franka": 20, "iiwa": 20, "iiwa_franka": 20, "koch": 20, "leap": 20, "panda": 20, "piper": 20, "rby1": 20, "so100": 20, "so101": 20, "talos": 20, "ur5e": 20, "ur5e_franka": 20, "xarm7": 20},
+  "sort": {"allegro": 16, "aloha": 20, "dg5f": 0, "duo": 20, "g1": 0, "gen3": 20, "gen3_franka": 20, "iiwa": 20, "iiwa_franka": 20, "koch": 0, "leap": 0, "panda": 20, "piper": 20, "rby1": 20, "so100": 20, "so101": 20, "ur5e": 20, "ur5e_franka": 20, "xarm7": 20},
+  "stack": {"allegro": 20, "aloha": 20, "dg5f": 20, "duo": 20, "g1": 20, "gen3": 20, "gen3_franka": 20, "iiwa": 20, "iiwa_franka": 20, "koch": 0, "leap": 20, "panda": 20, "piper": 20, "rby1": 20, "so100": 20, "so101": 20, "talos": 20, "ur5e": 20, "ur5e_franka": 20, "xarm7": 20},
+  "table": {"allegro": 0, "aloha": 20, "dg5f": 0, "duo": 20, "g1": 0, "gen3": 20, "gen3_franka": 20, "iiwa": 0, "iiwa_franka": 20, "koch": 0, "leap": 0, "panda": 20, "piper": 2, "rby1": 0, "so100": 0, "so101": 0, "ur5e": 20, "ur5e_franka": 20, "xarm7": 0},
+  "tray": {"allegro": 20, "aloha": 20, "dg5f": 20, "duo": 20, "g1": 20, "gen3": 20, "gen3_franka": 20, "iiwa": 20, "iiwa_franka": 20, "koch": 20, "leap": 20, "panda": 20, "piper": 20, "rby1": 20, "so100": 20, "so101": 20, "talos": 20, "ur5e": 20, "ur5e_franka": 20, "xarm7": 20},
+  "wipe": {"allegro": 0, "aloha": 20, "dg5f": 0, "duo": 20, "g1": 13, "gen3": 20, "gen3_franka": 20, "iiwa": 20, "iiwa_franka": 20, "koch": 4, "leap": 20, "panda": 20, "piper": 20, "rby1": 20, "so100": 20, "so101": 20, "talos": 20, "ur5e": 20, "ur5e_franka": 20, "xarm7": 20}
+ }
+}

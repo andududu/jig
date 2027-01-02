@@ -2,7 +2,7 @@ import mujoco
 import numpy as np
 
 from ._finish import left
-from .base import BLUE, CYL, GREEN, ORANGE, Step, Task, box, loose
+from .base import BLUE, CYL, GREEN, NO_TWIST, ORANGE, Step, Task, box, loose
 
 
 def required_depth(taper):
@@ -46,7 +46,7 @@ class Cups(Task):
             # Two raised ribs on the rim give the fingers a rounded contact.
             for side in (-1, 1):
                 cup.add_geom(type=mujoco.mjtGeom.mjGEOM_CAPSULE, size=(0.002, 0.009, 0), pos=(0, r * side, 0),
-                             mass=0, rgba=color, priority=2, condim=4, friction=(0.1, 0.006, 0.0001),
+                             mass=0, rgba=color, priority=2, condim=4, friction=(0.1, NO_TWIST, 0.0001),
                              solref=(0.004, 1), solimp=(0.95, 0.99, 0.001, 0.5, 2))
             for a in np.arange(8) * np.pi / 4:
                 x, y = np.cos(a), np.sin(a)

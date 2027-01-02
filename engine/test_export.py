@@ -15,7 +15,7 @@ from lerobot.policies.act.configuration_act import ACTConfig
 from torch.utils.data import DataLoader
 
 from . import own
-from .export import CAMERAS, EVERY, FPS, REPO, starts, verify_replay, write
+from .export import CAMERAS, EVERY, FPS, REPO, actions, extra, starts, verify_replay, write
 from .record import COMMAND, episode
 from .run import TASKS
 
@@ -25,7 +25,8 @@ def check(root, recorded=None):
     rows, rules = manifest["episodes"], manifest.get("own")
     data = LeRobotDataset(REPO, root=root, video_backend="pyav")
     assert data.num_episodes == len(rows) >= 1
-    assert data.fps == FPS and data.features["action"]["names"] == list(COMMAND)
+    more = extra(rows[0]["config"]["task"])
+    assert data.fps == FPS and data.features["action"]["names"] == [*COMMAND, *more]
     assert len(data) == sum(row["frames"] for row in rows)
     worst = 0
     for i in sorted({0, len(rows) // 2, len(rows) - 1}):
@@ -47,7 +48,7 @@ def check(root, recorded=None):
             np.testing.assert_allclose(f["timestamp"].item(), e["t"][k], atol=1e-5)
             state = [*e["hand"][k], e["yaw"][k], e["grip"][k], *e["joints"][k]]
             np.testing.assert_array_equal(f["observation.state"].numpy(), np.float32(state))
-            np.testing.assert_array_equal(f["action"].numpy(), np.float32(e["command"][k]))
+            np.testing.assert_array_equal(f["action"].numpy(), actions(e, more)[k])
             np.testing.assert_array_equal(f["observation.environment_state"].numpy(),
                                           e["seen"][k].flatten().astype("float32"))
             for camera in CAMERAS:
@@ -65,7 +66,7 @@ def check(root, recorded=None):
         "observation.state": (2, 5 + len(e["joint_names"])),
         **{f"observation.images.{c}": (2, 3, 240, 320) for c in CAMERAS},
         "observation.environment_state": (2, len(e["names"]) * 3),
-        "action": (2, policy.chunk_size, len(COMMAND)),
+        "action": (2, policy.chunk_size, len(COMMAND) + len(more)),
         "action_is_pad": (2, policy.chunk_size),
     }
     for key, shape in expected.items():
@@ -75,6 +76,21 @@ def check(root, recorded=None):
 
 
 class TestExport(unittest.TestCase):
+    def test_every_job_has_the_columns_it_needs(self):
+        """One attempt of every job, without pictures: actions() refuses a lean or a second hand that has no column."""
+        for task, body in dict(tray="panda", drawer="panda", button="panda", pour="panda", scoop="panda", loosejar="duo", carry="duo", handover="duo").items():
+            with self.subTest(job=task):
+                config = next(iter(starts(task, "watch", body, 1, 19)))
+                e, more = episode(config), extra(task)
+                got = actions(e, more)
+                self.assertEqual(got.shape[1], 6 + len(more))
+                np.testing.assert_array_equal(got[:, :6], np.float32(e["command"]))       # the six are what they always were
+                for i, name in enumerate(more):
+                    self.assertTrue(np.any(got[:, 6 + i]), f"{task} never uses its column {name}")
+        self.assertEqual(extra("tray"), ())
+        with self.assertRaisesRegex(ValueError, "leans the hand"):
+            actions(dict(command=np.zeros((2, 6)), tilt=np.array([0, 1.0]), which=np.zeros(2)), ())
+
     def test_replay_uses_distance_in_mm_for_each_position(self):
         original = dict(passed=True, final_positions_mm={"block": [0, 0, 0], "hand": [0, 0, 0]})
         for name in ("block", "hand"):

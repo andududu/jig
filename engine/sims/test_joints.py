@@ -3,6 +3,7 @@ import unittest
 from importlib.util import find_spec
 
 import mujoco
+import numpy as np
 
 from . import make
 
@@ -115,3 +116,64 @@ class JointTest(unittest.TestCase):
     @unittest.skipUnless(find_spec("pybullet"), "needs PyBullet")
     def test_bullet(self):
         self.check_thread("bullet")
+
+
+class EngageTest(unittest.TestCase):
+    @unittest.skipUnless(find_spec("pydrake"), "needs Drake")
+    def test_a_nut_engages_in_drake(self):
+        self.check_nut("drake")     # Drake fixes a weld's pose when the scene is built
+
+    @unittest.skipUnless(find_spec("pybullet"), "needs PyBullet")
+    def test_a_nut_engages_in_pybullet(self):
+        self.check_nut("bullet")
+
+    @unittest.skipUnless(find_spec("pybullet"), "needs PyBullet")
+    def test_joined_parts_do_not_press_on_each_other_in_pybullet(self):
+        # A real nut ran on by itself after the hand let go: the joint and the touch of the same two parts worked against each other.
+        m = mujoco.MjModel.from_xml_string('''<mujoco><option gravity="0 0 0" timestep=".0005"/><worldbody>
+            <body name="guide"><joint name="turn" axis="0 0 1" frictionloss=".05"/><geom name="g" type="box" size=".01 .01 .01" mass=".1"/></body>
+            <body name="nut" pos="0 0 .0195"><freejoint name="nut"/><geom name="n" type="box" size=".01 .01 .01" mass=".1"/></body>
+            </worldbody><equality><weld name="engage" body1="guide" body2="nut" active="false" relpose="0 0 .0195 1 0 0 0"/></equality></mujoco>''')
+        d = mujoco.MjData(m)
+        mujoco.mj_forward(m, d)
+        sim = make("bullet", m, d)
+        touch = lambda: any({a, b} == {m.geom("g").id, m.geom("n").id} for a, b, _ in sim.contacts())
+        for on in (False, True, False):
+            d.eq_active[0] = on
+            if not on:
+                d.joint("nut").qpos[:] = 0, 0, .0195, 1, 0, 0, 0
+                d.joint("nut").qvel[:] = 0
+            sim.step()      # one step: unjoined, they push each other away at once
+            self.assertEqual(touch(), not on)
+
+    def check_nut(self, kind):
+        # The job joins nut and thread in the middle of a run, at whatever turn they have then (nut.py).
+        m = mujoco.MjModel.from_xml_string('''<mujoco><option gravity="0 0 0" timestep=".0005"/><worldbody><geom type="box" size=".01 .01 .01" pos="1 0 0"/>
+            <body name="guide"><joint name="turn" axis="0 0 1" damping=".002"/><geom type="cylinder" size=".01 .01" mass=".1" contype="0" conaffinity="0"/></body>
+            <body name="nut"><freejoint name="nut"/><geom type="cylinder" size=".02 .01" mass=".1" contype="0" conaffinity="0"/></body>
+            </worldbody><equality><weld name="engage" body1="guide" body2="nut" active="false" relpose="0 0 0 1 0 0 0"/></equality></mujoco>''')
+        for turn in (0, .7, -2.5):
+            with self.subTest(turn=turn):
+                d = mujoco.MjData(m)
+                d.joint("nut").qpos[3:] = np.cos(turn / 2), 0, 0, np.sin(turn / 2)
+                mujoco.mj_forward(m, d)
+                sim = make(kind, m, d)
+                sim.step()
+                m.eq_data[0, 6:10] = np.cos(turn / 2), 0, 0, np.sin(turn / 2)
+                d.eq_active[0] = True
+                for _ in range(400):        # 0.2 s with a twist on the nut alone: the thread has to come along, and the angle between them has to stay
+                    d.xfrc_applied[m.body("nut").id, 5] = .001
+                    sim.step()
+                yaw = 2 * np.arctan2(d.joint("nut").qpos[6], d.joint("nut").qpos[3])
+                # By hand: a twist of 0.001 N m turns both parts (2.5e-5 kg m2) against the thread's damping of 0.002.
+                both, damping = 2.51e-5, .002
+                self.assertAlmostEqual(d.joint("turn").qpos[0], .001 / damping * (.2 - both / damping * (1 - np.exp(-damping * .2 / both))), delta=.002)
+                self.assertAlmostEqual(np.cos(yaw - d.joint("turn").qpos[0]), np.cos(turn), delta=.01)
+                self.assertAlmostEqual(np.sin(yaw - d.joint("turn").qpos[0]), np.sin(turn), delta=.01)
+                d.eq_active[0] = False      # and let go again: now the nut turns alone
+                before = d.joint("turn").qvel[0]
+                for _ in range(400):
+                    sim.step()
+                self.assertGreater(d.joint("nut").qvel[5], before + .5)
+
+

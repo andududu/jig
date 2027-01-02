@@ -45,11 +45,11 @@ class Trained(Learned):
         self.notes = training_notes(task, self.RANGES.get(pair, {})) + self.LEARNED
         with np.load(self.weights) as model:
             # Version 2 learns different reference points, but emits the same eight
-            # numbers per move. Both versions use Learned.act without conversion.
-            if int(model.get("version", 1)) not in (1, 2):
+            # numbers per move. Version 3 has a ninth, the tilt. All use Learned.act without conversion.
+            if int(model.get("version", 1)) not in (1, 2, 3):
                 raise ValueError("Unknown version of the trained brain.")
             self.net = dict(model)
-        self.previous, self.age, self.ticks = np.zeros(6), 0, 0
+        self.fresh()
 
     def act(self, now):
         if not self.done and (self.task.__module__.split(".")[-1] not in self.JOBS or sorted(now.seen) != self.net["names"].tolist()):

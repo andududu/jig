@@ -13,11 +13,14 @@ OVER = 0.028            # m. How far past the board's edge the jaws go; they sli
 READY = 0.6             # rad. How far the spring is wound up already with the jaws closed
 USUAL = 0.3             # rad. How far the clamp is open round the usual board: there the spring's force is the setting
 PADS = 0.5              # the grip of the jaws' pads on the board. An estimate
+TWIST = 0.0006          # m. How firmly a touch resists turning on the spot. MuJoCo lets the curved handle touch a pad in too few points to hold by itself.
+                        # An estimate: evenly pressed along its whole 15.7 mm the handle would get friction 0.4 x 15.7 / 4 = 1.6 mm, and a real gripper reached 39
+                        # percent of such a sum at least (Waltersson and Karayiannidis, arXiv 2410.19660, table 9). With half of it the Panda and the UR5e pass 9 of 20
 WIDEST = 0.75           # rad. Further the handles don't go
 
 
 class Clamp(Task):
-    START = dict(lookat=(0.50, -0.04, 0.05), distance=0.48, azimuth=112, elevation=-34)
+    START = dict(lookat=(0.52, -0.03, 0.14), distance=0.95, azimuth=128, elevation=-28)
     name = "Clip a clamp onto a board"
     about = "Squeeze the clamp's handles, push its open jaws over the board's edge and let go. The board is fixed to the table."
     MOVES, THING = "board", "board"
@@ -47,6 +50,9 @@ class Clamp(Task):
         wing.add_joint(name="hinge", axis=(0, 0, 1), stiffness=stiff, springref=-READY, range=(0, WIDEST), limited=True, damping=0.004, armature=0.00002, solref_limit=(0.002, 1))
         props.fit(self.spec, wing, CLAMP, "far", friction=self.s["grip"])
         props.fit(self.spec, wing.add_body(name="far_jaw"), CLAMP, "far_jaw", friction=PADS)
+        for g in self.spec.geoms:
+            if g.name == "edge" or g.name.startswith(CLAMP):
+                g.friction = [g.friction[0], TWIST, g.friction[2]]
 
     def steps(self):
         up = self.tip + 0.0025 - USE["half_height"]        # the fingers reach down to just above the table: short ones slid over the handles

@@ -3,9 +3,10 @@ import unittest
 from importlib.util import find_spec
 from unittest import mock
 
-from . import job as job_file, job, own, verdict
+from . import job as job_file, job, own, run as running, verdict
 from .brains import KINDS
 from .run import CAME_OFF, TASKS, Ghosts, Pressed, Rest, Tries, clean as run_clean, grade, reason, run
+from .tasks import base
 
 
 class Block:
@@ -16,6 +17,12 @@ class Block:
 BAD = [dict(label="Block in the tray", key="off", passed=False, got=80.0, limit=20, need="at most 20 mm", unit="mm")]
 ROW = dict(t=1.0, touch=1, drops=0)
 LOST, EMPTY = "It lost its grip.", "The gripper closed on nothing."
+
+
+def firmer(test):
+    """Some tests ask what is said about one certain run. Those runs were found while every touch resisted turning by 10 mm. Without it (1 January 2027)
+    they end another way, so the runs keep it: it makes the situation, and the sentence is what is tested."""
+    return mock.patch.object(base, "NO_TWIST", new=0.01)(mock.patch.object(running, "NO_TWIST", new=0.01)(test))
 
 
 class TestCause(unittest.TestCase):
@@ -101,6 +108,7 @@ class TestCause(unittest.TestCase):
         page, line = own.run(press, dict(done=[["depth", ">=", 1.5]]), record=False), verdict._attempt((job.read(file), run_clean(press)))
         self.assertEqual((page["passed"], line["passed"]), (False, False))
 
+    @firmer
     def test_a_second_grip_after_a_miss_is_another_try(self):
         """The small network closes on nothing, opens, and closes again. It keeps no count of its own, so the run counts."""
         r = run(dict(body="panda", brain="learned10", task="tray", seed=0, settings=dict(shift=-60)), record=False)
@@ -136,6 +144,7 @@ class TestCause(unittest.TestCase):
             t.closes(3)
             self.assertEqual(t.count, want, (grips, shut, touched))
 
+    @firmer
     def test_a_hand_that_never_closes_all_the_way_counts_too(self):
         """The same small network, its hand told 0.95 instead of 1, still misses once. And the G1, which grips at 0.75, can
         lose its grip (29 December)."""
@@ -216,8 +225,8 @@ class TestCause(unittest.TestCase):
             self.assertEqual((r["got"], r["passed"]), (want, limit == 13), (op, limit))
 
     def test_a_part_that_falls_off_the_table_says_so(self):
-        """There is no floor: a battery the G1 pushed over the edge fell 469 m, and the page said the gripper had closed on nothing."""
-        r = run(dict(body="g1", brain="watch", task="battery", seed=0), record=False)
+        """There is no floor: a battery the G1 pushed over the edge fell 469 m, and the page said the gripper had closed on nothing. With the real battery the Koch does it."""
+        r = run(dict(body="koch", brain="watch", task="battery", seed=12, settings=dict(shift=-49.8)), record=False)
         self.assertFalse(r["passed"])
         self.assertTrue(r["why"].startswith("The gripper closed on nothing. The cell fell off the table."), r["why"])
         self.assertLess(r["seconds"], 20)
@@ -285,6 +294,7 @@ class TestCause(unittest.TestCase):
             p.look(met)
         self.assertEqual(p.most(), dict(itself=0, table=60))      # 300 N for less than a tenth of a second, and two fingers of one hand, are nothing
 
+    @firmer
     def test_a_brief_touch_is_not_a_grip(self):
         """The fingers come off the block with no slide and no drop read, brush it once more for 0.4 s and leave without
         it: the brush is not a hold, and the failed checks are the reason."""
@@ -349,6 +359,7 @@ class TestCause(unittest.TestCase):
                 self.assertFalse(r["passed"], (body, task))
             self.assertNotIn("in the air", r["why"], (body, task))
 
+    @firmer
     def test_where_the_other_thing_stands_is_no_reason_before_anything_was_carried(self):
         why = lambda body, **s: run(dict(body=body, brain="routine", task="stack", seed=0, settings=dict(shift=60, **s)), record=False)["why"]
         self.assertEqual(why("so101", size=48), "It lost its grip.")       # the orange block stays where it was; the blue one stands 60 mm off, but that comes later
@@ -411,6 +422,7 @@ class TestCause(unittest.TestCase):
                 self.assertEqual(r["drops"], 0)
                 self.assertNotIn("in the air", r["why"])
 
+    @firmer
     def test_a_slip_is_named_only_when_the_readings_show_one(self):
         """A lid not turned far enough stays on its thread when the hand pulls. Nothing dropped, nothing slid, the lid never
         came along: it says first that the hand came away empty, then the failed checks with both numbers."""

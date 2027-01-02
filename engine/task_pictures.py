@@ -44,7 +44,7 @@ MOMENTS = {
     "door": dict(at="Swing the door in+0.5"),
     "sequence": dict(at="Press green+0.5"),
     "bolt": dict(at="Slide the bolt+0.5"),
-    "nut": dict(at="Lower over the pilot+0.43", turn=120, tilt=-34),
+    "nut": dict(at="Turn clockwise#2+0.5", near=0.17, turn=120, tilt=-28),
     "cap": dict(at="Fit it over the neck+0.3"),
     "carry": dict(at="Carry it across+1.5", turn=200, tilt=-45),
     "cups": dict(at="Lower it inside#2+0.3"),

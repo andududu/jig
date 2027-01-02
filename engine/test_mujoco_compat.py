@@ -5,6 +5,7 @@ import mujoco
 import numpy as np
 
 from .run import build, clean
+from .tasks.nut import PITCH
 
 
 def scene(task, body='panda'):
@@ -21,7 +22,7 @@ class TestMuJoCoCompat(unittest.TestCase):
     def test_nut_thread_and_explicit_weld(self):
         task, model = scene('nut')
         screw = model.eq_data[model.equality('screw').id]
-        self.assertAlmostEqual(screw[1] * 2 * np.pi, task.s['pitch'] / 1000)
+        self.assertAlmostEqual(screw[1] * 2 * np.pi, PITCH)
         self.assertFalse(screw[2:].any())
         weld = model.eq_data[model.equality('engage').id]
         self.assertEqual(len(weld), mujoco.mjNEQDATA)

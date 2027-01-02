@@ -54,6 +54,8 @@ FRESH_JOB = dict.fromkeys(("bolt", "cups", "handover", "jar", "knob", "lid", "lo
 for _job, _arms in ANY.items():
     for _arm_ in [b for b, row in _arms.items() if row.get("grippers", 1) != GRIPPERS or row.get("measured", "") < max(FRESH_SINCE, FRESH_JOB.get(_job, ""))]:
         del _arms[_arm_]
+if MEASURED.get("grippers") != GRIPPERS:       # every rule for aim, grip, pull and press was measured with hands that held things differently: then there is no grip check, and the form says so
+    MEASURED["squeeze"] = {}
 G = 9.81
 HELD = 4000     # g: the heaviest block the grips were measured with (measure.py, "heavy")
 CHECKED = ("tray", "stack", "button", "drawer", "peg")      # the jobs these rules cover
@@ -155,12 +157,12 @@ def starts_clear(job):
 
 
 PAYLOADS = json.loads((Path(__file__).parent / "payloads.json").read_text())
-LIFTS = dict(tray=1, stack=1, pour=1, cups=1, handover=1, lid=1, mug=1, rack=1, sort=1, table=1, battery=1, carry=0.5)      # jobs whose `mass` hangs on one arm, and which part of it
+LIFTS = dict(tray=1, stack=1, pour=1, cups=1, handover=1, lid=1, mug=1, rack=1, sort=1, table=1, carry=0.5)      # jobs whose `mass` hangs on one arm, and which part of it
 
 
 def too_heavy(job):
     """More than the arm's maker allows. The simulated motors pull at their peak for as long as it takes, so Jig lifts it all the same, and nothing said so:
-    a visitor stacked 998 g with an SO-101 (30 December 2026). A caution with its source. It says nothing about the run, only about the real arm."""
+    998 g could be stacked with an SO-101 without a word. A caution with its source. It says nothing about the run, only about the real arm."""
     mass = job.settings.get("mass", {f[0]: f[2] for f in fields(job.task)}.get("mass")) if job.task in LIFTS else None
     if not mass:
         return
@@ -183,6 +185,7 @@ COUNTED = "3.8.1"         # the MuJoCo of a record in never.json that names none
 _lists = json.loads((Path(__file__).parent / "never.json").read_text())
 COUNTED_ON = _lists.get("counted_on", {})      # which MuJoCo each pair was counted on: {version: {robot: [jobs]}}
 SOME = {(b, t): (v, n) for v, rows in _lists.get("some", {}).items() for b, jobs in rows.items() for t, n in jobs.items()}      # pairs on neither list, counted with Script, live tracking: {(robot, job): (version, passed of 20)}
+CAMERA = json.loads((Path(__file__).parent / "camera_counts.json").read_text())      # the script with the camera, the same 20 starts
 NAMED = json.loads(_named.read_text()) if (_named := Path(__file__).parent / "named_counts.json").exists() else dict(mujoco="", of=0, cases={})      # the harder cases of a job's menu, counted per robot
 NEVER_PASSED = "This robot has not passed this job from any of 20 starts."
 
@@ -231,6 +234,9 @@ def _chosen(job):
     if job.force or getattr(job, "believed", None) or job.sim != "mujoco":
         return None
     usual = {f[0]: f[2] for f in fields(job.task)}
+    passed = CAMERA["jobs"].get(job.task, {}).get(job.body) if job.brain == "camera" else None
+    if passed is not None and all(v == usual[k] for k, v in job.settings.items() if k in usual and k != "shift") and _between_the_starts(job, CAMERA["of"]) and not any((row["body"], row["brain"], row["task"]) == (job.body, job.brain, job.task) and not row["settings"] for row in NAMED.get("chosen", ())):
+        return dict(passed=passed, of=CAMERA["of"], how="with the camera", beside="One of them had a knock of 40 mm.")
     return next((row for row in NAMED.get("chosen", ()) if (row["body"], row["brain"], row["task"]) == (job.body, job.brain, job.task) and row["shift"][0] <= job.settings.get("shift", usual["shift"]) <= row["shift"][1]
                  and all(v == row["settings"].get(k, usual[k]) for k, v in (usual | job.settings).items() if k in usual and k != "shift")), None)
 
@@ -245,8 +251,10 @@ def _plainly(job):
 
 def _count_of(job):
     """The runs of exactly this job, for this robot, from several starts: (passed, of, MuJoCo), or None. As it comes, or as one of its own harder cases; between the
-    outermost starts, in MuJoCo, with Script, live tracking. Such a count is said, and not a table of single runs in its place ("more starts have not been
-    counted", for the G1's wiping with 15 of 20 on record), nor "Can't say yet" (31 December 2026). A reliable pair counts as 19."""
+    outermost starts, in MuJoCo, with Script, live tracking, or with the camera's script (camera_counts.json). Such a count is said, and not a table of single runs in its place ("more starts have not been
+    counted", for the G1's wiping with 15 of 20 on record), nor "Can't say yet". A reliable pair counts as 19."""
+    if job.brain == "camera" and (row := _chosen(job)):
+        return row["passed"], row["of"], NAMED["mujoco"]
     if job.brain != "watch" or job.sim != "mujoco":
         return None
     if case := _case(job):
@@ -274,14 +282,62 @@ HANGS_ON_MUJOCO = {("aloha", "sequence"): ("; in Drake 0 of 20", " It hangs on M
                                           "With friction that holds it gets 0.7 mm and passes 0 of 20, in MuJoCo as in Drake."),
                    ("aloha", "button"): ("; in Drake 0 of 20", " It hangs on MuJoCo: there the friction in this arm's shoulder and elbow slowly gives way, so the arm sinks on and presses 1.7 mm deep, with 1.5 asked. "
                                          "With friction that holds it gets 0.9 mm and passes 0 of 20, in MuJoCo as in Drake."),
+                   # 500 starts of our own, 1 January 2027: 20 each at 0.6 mm (usual), half of it, a quarter and next to none. Gen3: 20 of 20 even with next to none
+                   ("panda", "clamp"): ("; with half the hold against turning 9 of 20", " This pass hangs on how firmly the fingers hold the handles against turning. That firmness is an estimate of ours, worked out from the handle. With half of it, the clamp goes on tilted by 15 to 16.5 degrees, where 15 are allowed, and 9 of 20 pass. Drake, another simulator, works the hold out from the area that touches, without this number, and passes 20 of 20."),
+                   ("ur5e", "clamp"): ("; with half the hold against turning 9 of 20", " This pass hangs on how firmly the fingers hold the handles against turning. That firmness is an estimate of ours, worked out from the handle. With half of it, the clamp goes on tilted by 15 to 16.5 degrees, where 15 are allowed, and 9 of 20 pass. Drake, another simulator, works the hold out from the area that touches, without this number, and passes 20 of 20."),
+                   ("iiwa", "clamp"): ("", " It still passes 20 of 20 with half the firmness against turning that we assume for the fingers' hold on the handles."),
+                   ("xarm7", "clamp"): ("", " It still passes 20 of 20 with half the firmness against turning that we assume for the fingers' hold on the handles."),
+                   ("piper", "clamp"): ("; its hand is narrower than the handles", " Don't count on this with a real clamp: the hand opens 70 mm and the handles are 77 mm wide. In the simulation the fingers land on them and slip down round the clamp."),
+                   # Our count, 20 starts each, 1 January 2027: 1 of 20 with no resistance to turning at all, 20 with 0.6 mm for the knife alone. On the other main arms it passes without any
+                   ("xarm7", "table"): ("; it hangs on our estimate of how firmly the knife is held", " This pass hangs on how firmly the fingers hold the knife against turning. That firmness is an estimate of ours, and nobody has measured it for this hand. "
+                                        "With none at all the knife turns in the fingers, and it passes 1 of 20."),
+                   # Our count, 20 starts each, 1 January 2027; the UR5e and the KUKA pass 20 of 20 in MuJoCo, Drake and PyBullet, the Panda too except for one start in Drake
+                   ("gen3", "battery"): ("; in PyBullet 14 of 20", " Another simulator gives a different count: in PyBullet it passes 14 of 20. There the battery turns in the fingers and lags behind the hand by about six degrees, "
+                                         "so when the hand lets go its button is still level with the contact's upper edge. It's chance whether the spring then pushes it under or over. We followed this in two starts."),
+                   ("xarm7", "battery"): ("; in PyBullet 11 of 20", " Another simulator gives a different count: in PyBullet it passes 11 of 20. As the battery goes down, a finger touches the holder's plastic housing. "
+                                          "Without that touch the four failed starts we tried again all pass."),
                    ("xarm7", "crank"): ("; with joint friction that holds 10 of 20", " Half of it hangs on how MuJoCo works out joint friction: there the friction in this arm's joints slowly gives way. With friction that holds, also in MuJoCo, "
-                                        "it turns the crank just the same but pushes about 4 N harder to the side, 29 to 30 N where 30 is allowed, and passes 10 of 20.")}
+                                        "it turns the crank just the same but pushes about 4 N harder to the side, 29 to 30 N where 30 is allowed, and passes 10 of 20."),
+                   # Our count, 20 starts, 2 January 2027. With a quarter of the step the time over the limit gets shorter, so it may come from the simulation
+                   # Our count, 2 January 2027, the 20 starts
+                   ("aloha", "pour"): ("; from +60 mm on 1 of 8", " All its misses lie on one side: with the bowl at +60 mm or more on the slider 1 of 8 passed, everywhere else 12 of 12. Some of the beads go past the bowl."),}
+
+# Why a robot fails a harder case, where somebody has looked: (on the line, behind it). The force is read at every step of the simulation. Our count, 20 starts each, 2 January 2027; the peaks at the crank
+# were tried again with a quarter of the step: they stay as long as they were, and on the PiPER they come with each new target of the arm and get shorter with the step
+SIDE = "; too much side load on the shaft"
+CASE_WHY = {("ur5e", "crank", "Long crank"): (SIDE, " While it turns, the arm pushes sideways on the shaft a little too hard, with 30 to 32 N, and 30 are allowed."),
+            ("ur5e_franka", "crank", "Long crank"): (SIDE, " While it turns, the arm pushes sideways on the shaft too hard, with 35 to 37 N, and 30 are allowed."),
+            ("duo", "crank", "Long crank"): (SIDE, " In 12 of its 18 misses the arm pushes sideways on the shaft too hard while it turns, with 31 to 39 N, and 30 are allowed. In the other 6 the hand comes off the handle."),
+            ("panda", "crank", "Long crank"): (SIDE, " In half of the starts the arm pushes sideways on the shaft too hard while it turns, with up to 44 N, and 30 are allowed."),
+            ("piper", "crank", "Long crank"): (SIDE, " It goes over the side load allowed for a few milliseconds, each time the arm gets a new target. With the targets spread evenly it stayed under in the two starts we tried."),
+            ("rby1", "pushturn", "Delicate spring"): ("; it presses too hard", " It presses on the spring with 10 N, and 6 are allowed."),
+            ("rby1", "pushturn", "Stiff closure"): ("; the cap doesn't turn", " The cap's inner disc never turned."),
+            ("aloha", "loosejar", "A lid screwed on tight"): ("; the lid doesn't turn", " The lid turned by 0.3 degrees at most."),
+            ("rby1", "loosejar", "A lid screwed on tight"): ("; the lid doesn't turn", " The lid never turned.")}
+# Harder cases where the walk says "may be out of reach" and the runs say the hand gets there, so the walk's guess is left out. At the crank: the whole turn is made, and the side load or a slipping finger fails it.
+# The others stop at the same step by the same distance in the usual job too, and that one these robots pass from at least 19 of 20 starts.
+GOT_THERE = {*((b, "crank", "Long crank") for b in ("ur5e", "ur5e_franka", "duo", "panda")), *(("rby1", "pushturn", c) for c in ("Delicate spring", "Stiff closure", "Turn without pressing")),
+             ("aloha", "loosejar", "A lid screwed on tight"), ("rby1", "loosejar", "A lid screwed on tight")}
+
+# Hands that passed a job only with the 10 mm of resistance to turning on the spot that every held thing had until 2 January 2027: with how many mm they were tried instead, and how many of 20 passed then.
+# What passes with none is the record's own count. Our count, 20 starts each, 1 January 2027. A reason only where somebody has followed it step by step: so far the TALOS
+HUNG_ON_TWIST = {("leap", "peg"): (4, 20), ("leap", "scoop"): (4, 20), ("allegro", "peg"): (4, 18), ("dg5f", "key"): (4, 0), ("talos", "cups"): (2, 20, "This arm tips its hand by about 20 degrees as it lifts the cup, and the cup turns in the fingers on the way. We followed this in one start.")}
+
+
+def _why_it_fails(job, now):
+    """For a pair that fails: why, in a sentence, where somebody has looked; or what its earlier passes hung on. now: how many of its 20 starts pass today."""
+    if (job.body, job.task) not in HUNG_ON_TWIST:
+        why = getattr(TASKS[job.task], "WHY_FAILS", {}).get(job.body, "") if now < 19 else ""       # a robot that can be picked and fails: the job's own file says why, WHY_FAILS = {"duo": "The knife turns in its hand."}
+        return f" {why}" if why else HANGS_ON_MUJOCO.get((job.body, job.task), ("", ""))[1] if now else ""
+    mm, passed, *why = HUNG_ON_TWIST[job.body, job.task]
+    return (" Its earlier passes hung on how firmly the fingertips hold against turning. Nobody has measured that for this hand. "
+            + (f"With a resistance of {mm} mm it's {passed} of 20, without it {now}." if passed else f"Not even with a resistance of {mm} mm does it pass.") + "".join(f" {x}" for x in why))
 
 
 def _stood_still(job):
     """What the 20 starts did not move, in words, or nothing. On eleven jobs they move the place a thing goes to and never the
     thing the hand takes, so 20 passes there are 20 tries at the placing and one spot for the grasp. Where that thing was moved
-    too, in a count of its own (moved_part.json), that count is said for the robot it was made with. (30 December.)"""
+    too, in a count of its own (moved_part.json), that count is said for the robot it was made with."""
     from .train import PARTLY, TAKES_FROM_ONE_SPOT      # one list for both pages; test_train holds it against the tasks
     if job.task not in TAKES_FROM_ONE_SPOT:
         return f" {PARTLY[job.task]}" if job.task in PARTLY else ""
@@ -293,10 +349,12 @@ def _stood_still(job):
 
 
 def _no_grip_check(job):
-    """Which part of the choice has no measured grip rules, in one short line, or nothing. A visitor saw the same UR5e get a
+    """Which part of the choice has no measured grip rules, in one short line, or nothing. The same UR5e can get a
     calculation with one hand and a count with the other, and nothing said which part made the difference (30 December 2026)."""
     if not TASKS[job.task].GRIPS or job.body in MEASURED["squeeze"] and job.task in CHECKED:
         return ""
+    if not MEASURED["squeeze"]:       # the hands hold differently than when it was measured
+        return " No grip check yet."
     if job.body in MEASURED["squeeze"]:
         return " No grip check for this job yet."
     arm = BODIES[job.body].get("arm")
@@ -334,13 +392,13 @@ def _unmeasured(job, where, why):
     if never and changed and not changed & HANDLED and not job.force and not getattr(job, "believed", None) and job.sim == "mujoco":
         job.short = "Never passed with the usual settings, and other settings hardly ever help."
         job.complain("error", "never", where, f"With the usual settings the {_arm(job)} has not passed this job from any of 20 starts, with any of the three scripts. Changing a setting hardly ever helps such a pair: "
-                     "of 103 runs of pairs like this with something changed, 2 passed. That is from runs, not from a rule.", _who_can(job))
+                     "of 200 runs of pairs like this with something changed, 3 passed. That is from runs, not from a rule.", _who_can(job))
         job.problems[-1].asked = True       # no setting is known to mend it
         return
     if never:       # the LEAP hand with the mug said "the hand gets to every place", though Jig's own record says that pair never passed
         job.short = f"{NEVER_PASSED} Counted on MuJoCo {_counted(job)}." if counted else f"Not checked: these settings. With the usual ones it never passed (MuJoCo {_counted(job)})."
         text = (f"With the usual settings the {_arm(job)} has not passed this job from any of 20 starts, with any of the three scripts. That is from runs, not from a rule."
-                + ("" if counted else f" {why} So these settings were not checked. Run it to find out."))
+                + (_why_it_fails(job, 0) if counted else f" {why} So these settings were not checked. Run it to find out."))
     elif solid and _plainly(job):
         # never.json keeps only a threshold.
         count = "20 of 20" if job.task == "tray" and job.body in ("talos", "rby1") else "at least 19 of 20"
@@ -348,14 +406,14 @@ def _unmeasured(job, where, why):
         text = f"With the usual settings the {_arm(job)} passed this job from {count} starts. That is from runs, not from a rule: nothing else was checked." + _stood_still(job) + _at_the_stop(job) + HANGS_ON_MUJOCO.get((job.body, job.task), ("", ""))[1] + ("" if job.sim == "mujoco" else " Those runs were in MuJoCo, not in the simulator chosen here.")
     elif counted and job.brain == "watch" and (job.body, job.task) in SOME:
         version, count = SOME[job.body, job.task]
-        job.short = f"{PASSED} in MuJoCo {version} · {count} of 20 passed with the usual settings."
-        text = f"With the usual settings the {_arm(job)} passed this job from {count} of 20 starts. That is from runs, not from a rule." + ("" if job.sim == "mujoco" else " Those runs were in MuJoCo, not in the simulator chosen here.")
+        job.short = f"{PASSED} in MuJoCo {version} · {count} of 20 passed with the usual settings{HANGS_ON_MUJOCO.get((job.body, job.task), ('', ''))[0] if count else ''}."
+        text = f"With the usual settings the {_arm(job)} passed this job from {count} of 20 starts. That is from runs, not from a rule." + _why_it_fails(job, count) + ("" if job.sim == "mujoco" else " Those runs were in MuJoCo, not in the simulator chosen here.")
     elif _plainly(job) and not (job.brain == "watch" and (job.body, job.task) in SOME):
-        job.short = "Not checked yet for this robot and job."       # the page knows this line by "Not checked yet" and leaves it out once there are runs with these settings: tell them before rewording it
+        job.short = "Not checked yet for this robot and job."       # the page knows this line by "Not checked yet" and leaves it out once there are runs with these settings (app.js): change both together
         text = f"{why} Run it to find out."
     elif case := _case(job):
-        job.short = f"{PASSED} in MuJoCo {NAMED['mujoco']} · {case[1]} of {_of(job)} passed in this case."
-        text = f"In the case '{case[0]}' the {_arm(job)} passed {case[1]} of {_of(job)} runs, each from another start, one of them with a knock of 40 mm. That is from runs, not from a rule."
+        job.short = f"{PASSED} in MuJoCo {NAMED['mujoco']} · {case[1]} of {_of(job)} passed in this case{CASE_WHY.get((job.body, job.task, case[0]), ('', ''))[0]}."
+        text = f"In the case '{case[0]}' the {_arm(job)} passed {case[1]} of {_of(job)} runs, each from another start, one of them with a knock of 40 mm. That is from runs, not from a rule." + CASE_WHY.get((job.body, job.task, case[0]), ("", ""))[1]
     else:
         version, count = SOME.get((job.body, job.task), ("", None)) if job.brain == "watch" else ("", None)
         job.short = "Not checked: these settings." + (_no_grip_check(job) if count is None else f" With the usual ones {count} of 20 passed (MuJoCo {version}).")
@@ -383,11 +441,13 @@ def _with_the_count(job):
     Only where the two contradict each other the runs decide: "will fail" is not said where at least half of them passed, and no hand is called short of a place
     where all of them did. (TALOS with the wide box: 112 mm short by the sums, 5 of 5 in the runs, 31 December 2026.)"""
     count, case = _count_of(job), _case(job)
-    if not count or not case and job.task in SOLID.get(job.body, ()):
+    if not count or not case and job.brain == "watch" and job.task in SOLID.get(job.body, ()):
         return
     passed, of, version = count
     if passed == of:
         job.problems = [p for p in job.problems if p.level == "note" or p.kind not in ("reach", "aim")]
+    elif case and job.brain == "watch" and (job.body, job.task, case[0]) in GOT_THERE:
+        job.problems = [p for p in job.problems if p.level == "note" or p.kind != "reach"]
     for p in job.problems:
         if p.level == "note" or p.kind not in ("reach", "aim", "squeeze", "press", "pull", "arm", "setting", "place", "opening", "narrow", "way", "edge") or (p.short or "").startswith("Can't start"):
             continue
@@ -400,7 +460,6 @@ def _with_the_count(job):
 
 
 BLUR = 1        # mm. A limit is this wide on both sides. It was 3 until 1 January 2027: 57 fresh runs in such a rim brought 3 failures, and a warning that hardly ever comes true isn't read.
-                # On 270 fresh runs within 4 mm of every limit: will fail 67 of 68 right, the good count 116 of 117, and 85 warnings instead of 220.
 
 
 def past_its_edge(job):
@@ -581,7 +640,7 @@ def mend(job):
         options = []        # (how big a change, the words for it, what is left with it (see rest), the change itself)
         if p.kind == "opening" and {"depth", "height"} <= known.keys() and not now.get("shape") and not late():
             # A box that does not go between the fingers as it lies may do so on another face: the same part, turned. That
-            # comes before any other robot, with the sizes it then has (a visitor's block of 50 by 50 by 40 mm, 29 December:
+            # comes before any other robot, with the sizes it then has (a block of 50 by 50 by 40 mm, 29 December:
             # the check offered another robot, and laying the block on its side was what helped).
             wide, deep, tall = now["size"], now.get("depth") or now["size"], now.get("height") or now["size"]
             turned = [dict(size=w, depth=d, height=h) for w, d, h in ((wide, tall, deep), (tall, deep, wide)) if (w, d, h) != (wide, deep, tall)]
@@ -1065,6 +1124,8 @@ def physical(job, reach=True):
         job.short = "Not checked: a knock at this moment (only 0.6 s was measured)."
         return job.complain("note", "unknown", "knock_high" if s["knock_high"] else "knock_at", f"Whether the arm copes with this knock was not checked: every knock measured so far came at 0.6 s, before the hand goes down, and this one comes {_moment(s)}. The rest (grip, force, reach) was.")
     if job.brain not in LOOKS:
+        if _chosen(job):
+            return _unmeasured(job, "brain", "")
         job.short = ("Jig checks the grip. It" if any(r["what"] == "grip" for r in job.room) else "Jig") + " can't predict this brain's aim."
         job.complain("note", "unknown", "brain", f"How well the brain `{job.brain}` finds things was not checked. The rest (grip, force, reach) was.")
 
@@ -1200,16 +1261,18 @@ def general(job, s, row):
                      + (f" Here {' and '.join(other)} differ too, and that was not tried together. That is too close to call." if other else ""))
         return job.complain("note", "general", "task", f"This job has no rules of its own on the {arm} yet. The answer comes from {_tried(row)} runs that tried each setting on its own.")
     known, changed, close = {f[0]: f for f in fields(job.task)}, [], False
+    several = sum(abs(s[k] - f[2]) >= f[5] / 2 for k, f in known.items() if k != "knock_at") > 1       # then a short line says which setting it means
     for key, marks in row["settings"].items():
         _, label, default, low, high, step, unit = known[key]
         v, u = s[key], f" {known[key][6]}" if known[key][6] else ""
+        named = lambda line: f"{label}: {line[0].lower()}{line[1:]}" if several else line
         if abs(v - default) >= step / 2:
             changed.append(label.lower())
         below = max((m for m in marks if m[0] <= v), default=marks[0])
         above = min((m for m in marks if m[0] >= v), default=marks[-1])
         if not marks[0][0] <= v <= marks[-1][0]:
             close = True
-            job.short = f"Never tried beyond {marks[-1][0] if v > marks[-1][0] else marks[0][0]:g}{u}."
+            job.short = named(f"Never tried beyond {marks[-1][0] if v > marks[-1][0] else marks[0][0]:g}{u}.")
             job.complain("warning", "setting", _at(job, key), f"{label}: {v:g}{u}. The {arm} was only tried from {marks[0][0]:g} to {marks[-1][0]:g}{u} in this job. That is too close to call.")
             continue
         if below[1] and above[1]:
@@ -1217,7 +1280,7 @@ def general(job, s, row):
         nearest = min((m[0] for m in marks if m[1]), key=lambda x: abs(x - v))
         if not below[1] and not above[1]:
             tried = f"{below[0]:g}{u}" if below[0] == above[0] else f"{below[0]:g} and at {above[0]:g}{u}"
-            job.short = f"Failed at {tried} when tried; passed at {nearest:g}{u}."       # the values that were run, not the one asked for: that one often lies between two of them
+            job.short = named(f"Failed at {tried} when tried; passed at {nearest:g}{u}.")       # the values that were run, not the one asked for: that one often lies between two of them
             # One setting's bad value is sometimes rescued by another's, or by where the thing stands. It is only
             # certain when this is the one thing that differs from what was tried.
             others = sum(abs(s[k] - known[k][2]) >= known[k][5] / 2 for k in row["settings"] if k != key)
@@ -1229,15 +1292,20 @@ def general(job, s, row):
         else:
             good, bad = (below, above) if below[1] else (above, below)
             close = True
-            job.short = f"Passed at {good[0]:g}{u} when tried, failed at {bad[0]:g}{u}."
+            job.short = named(f"Passed at {good[0]:g}{u} when tried, failed at {bad[0]:g}{u}.")
             job.complain("warning", "setting", _at(job, key), f"{label}: {v:g}{u}. The {arm} managed this job at {good[0]:g}{u} and failed at {bad[0]:g}{u}, when that was the only thing changed. That is too close to call.",
                          f"Stay on the {good[0]:g}{u} side.")
     if job.brain in LOOKS:
         grey = 10       # the never-looking brain was moved in 10 mm steps, so that is how well the edge is known
         if job.brain in ("watch", "glance"):        # it knows where the thing is, or was; can the arm do the job there?
             if not all(ok for _, ok in near):
-                failed, passed = (" and ".join(f"{x:g}" for x in sorted({abs(x) for x, ok in near if ok == good})) for good in (False, True))       # the spots that were run, not the one asked for
-                job.short = f"Passed with the {task.THING} {passed} mm from its usual spot, failed at {failed} mm." if passed else f"Failed with the {task.THING} {failed} mm from its usual spot."
+                # The spots that were run, not the one asked for, with the slider's own sign. Where the same distance to the other side passed, that is said too.
+                at = lambda xs: " and ".join(f"{x:g}" for x in xs)
+                failed, passed = (sorted({x for x, ok in near if bool(ok) == good}, key=abs) for good in (False, True))
+                other = [-x for x in failed if x and dict(spots).get(-x)]
+                usual = f"the {task.THING} {{}} mm from its usual spot"
+                job.short = (f"Passed with the {task.THING} at its usual spot, failed {at(failed)} mm from it." if passed == [0] else f"Passed with {usual.format(at(passed))}, failed at {at(failed)} mm." if passed else
+                             f"Failed with {usual.format(at(failed))}" + (f", passed at {at(other)} mm." if other else "."))
                 job.complain("warning" if any(ok for _, ok in near) or s["shake"] > 2 else "error", "place", _at(job, "shift", "knock"),
                              f"The {task.THING} ends up {abs(away):g} mm from its usual spot. The {arm} failed this job with it {' and '.join(sorted({f'{x:g}' for x, ok in near if not ok}))} mm away, even though this brain knew where it was."
                              + (" It managed nearby. That is too close to call." if any(ok for _, ok in near) else ""), "Keep it nearer its usual spot, or pick another arm.")
@@ -1272,11 +1340,31 @@ def general(job, s, row):
     at = next((k for k in row["settings"] if known[k][1].lower() in changed), None)
     levels = {p.level for p in job.problems}
     open_ = "error" not in levels and ("warning" in levels or job.brain not in LOOKS)       # too close to call, or nobody knows where this script aims
-    # The trial runs moved the thing sideways and steadily. An error that jumps, or one that points towards or away from the robot, was never run (1 January 2027: 108 and 83 of 204 such answers).
-    this_far = bool(not levels - {"note"} and not changed and not s["knock"] and s["blur"] and not s["shake"] and row["moved"] and abs(beliefs(job, s)[0][task.MOVES][0]) <= 0.5)
-    job.short = (f"{_tried(row)} trial runs don't settle this one." if open_ else "Passed with the hand this far off in the trial runs, one run each." if this_far else f"From {_tried(row)} trial runs, one setting changed at a time." if not plain else "Passed with this value when it was tried, in one run." if any(abs(m[0] - s[at]) < 1e-9 for m in row["settings"][at])
-                 else "Passed with the values tried on both sides of this one, one run each.")
-    job.complain("note", "general", "task", f"For the {arm} this answer comes from {_tried(row)} runs that changed one setting at a time. Settings changed together were not tried.")
+    # What the trial runs never did is said as that, and what they did as how it ended. They moved the thing aside and the hand
+    # off it, sideways and steadily. Nothing was knocked, no error jumped, and none pointed towards the robot or away from it.
+    e, jumps = beliefs(job, s) if job.brain in LOOKS else ({task.MOVES: (0, 0)}, 0)
+    (ex, ey), more = e[task.MOVES][:2], ""
+    if open_:
+        job.short = f"{_tried(row)} trial runs don't settle this one."
+    elif "error" in levels:
+        job.short = f"From {_tried(row)} trial runs, one setting changed at a time."
+    elif s["knock"]:
+        job.short = "Never tried with a knock."
+    elif jumps:
+        job.short = "Never tried with an error that jumps."
+    elif abs(ex) > 0.5:
+        job.short, more = "Never tried with the hand off in this direction.", " They had the hand off to the side only, not towards the robot or away from it."
+    elif plain:
+        job.short = "Passed with this value when it was tried, in one run." if any(abs(m[0] - s[at]) < 1e-9 for m in row["settings"][at]) else "Passed with the values tried on both sides of this one, one run each."
+    elif abs(ey) > 0.5 and row["moved"]:
+        job.short = "Passed with the hand this far off in the trial runs, one run each."
+    elif not changed and abs(ey) <= 0.5:
+        job.short = f"Passed with the {task.THING} in this spot when it was tried, in one run." if any(abs(x - away) < 1e-9 for x, _ in spots) else f"Passed with the {task.THING} on both sides of this spot, one run each."
+    else:
+        job.short = f"From {_tried(row)} trial runs, one setting changed at a time."
+    if job.brain != "watch" and job.short.startswith(("Passed with this value", "Passed with the values", f"Passed with the {task.THING} ")):
+        more = f" Those runs were made with {BRAINS['watch']['name']}."
+    job.complain("note", "general", "task", f"For the {arm} this answer comes from {_tried(row)} runs that changed one setting at a time. Settings changed together were not tried." + more)
 
 
 def _at(job, *keys):
@@ -1362,8 +1450,7 @@ def tall_runs(job, s):
     lie), or None where none were made. Nearest: the measured width, height and weight on either side of the part's own;
     (A lone failure among eight or more is said and is no warning: on 1,129 fresh runs with older tables such parts passed about
     as often as those with none. The table was counted again on 30 December 2026, when the engine had learned to do a run again in
-    which the simulator threw a box over, and to wait until everything stands still. On 553 fresh boxes: all passed, 307 of 308
-    passed; one failed, 74 of 77; two or more, 74 of 88; nothing measured, 59 of 60.)
+    which the simulator threw a box over, and to wait until everything stands still.)
     friction 0.8, and 0.3 as well for a part under 0.8 (measured at 100 g and 1 kg); the usual spot, and 60 mm to
     the part's side as well for one that stands up to 60 mm off (measured 40 mm wide, at 100 g and 1 kg). Square boxes,
     cylinders and, into the tray, boxes two to three times as deep as wide; weight in the middle, not
@@ -1530,7 +1617,7 @@ def no_knob(job, s):
 # What the hand closes on in each job, and how wide it is there in mm: the gap between the Panda's fingers while they held it
 # (30 December 2026). No setting changes it. The third entry: the hands it was tried with, by where their jaws stop. Not in here,
 # because it passes all the same: the drawer's 12 mm handle (hooked). The bolt's knob and the crank's handle have a setting: no_knob.
-THIN = dict(battery=("battery", 13.8, (30, 35)), rack=("plate's rim", 4, (30, 35)), table=("knife", 15.2, (30, 35)),
+THIN = dict(battery=("battery", 14.3, (30, 35)), rack=("plate's rim", 4, (30, 35)), table=("knife", 15.2, (30, 35)),
             key=("key", 21.9, (30,)), peg=("peg", 23.9, (30,)),
             lid=("lid's knob", 30, (35,)), plug=("plug", 31.9, (35,)), pushturn=("cap", 31.3, (35,)), scoop=("scoop's handle", 33.9, (35,)))
 
@@ -1575,8 +1662,8 @@ def too_thin(job, s):
 
 def not_where_it_was(job, s):
     """What the hand takes stands somewhere else than usual (`taken`, 30 December 2026). The script that never looks goes to the
-    usual spot all the same: with everything else usual, 32 pairs of robot and job that pass with it in place passed 27 of 32 at
-    10 mm, 20 at 20, 5 at 30 and none of 96 at 45, 60 and 90 mm. A brain that looks finds it, and a few robots don't
+    usual spot all the same: with everything else usual, 32 pairs of robot and job that pass with it in place passed 23 of 32 at
+    10 mm, 16 at 20, 2 at 30 and none of 96 at 45, 60 and 90 mm (2 January 2027). A brain that looks finds it, and a few robots don't
     get it from everywhere (moved_part.json)."""
     away = abs(s.get("taken") or 0)
     if away < 5 or not TASKS[job.task].TAKES:
@@ -1586,7 +1673,7 @@ def not_where_it_was(job, s):
         sure = away >= 45
         job.short = f"Hand lands {away:g} mm beside the {thing}: this brain never looks." if sure else f"This brain never looks, and the {thing} is {away:g} mm away."
         job.complain("error" if sure else "warning", "blind", _at(job, "taken"), f"This brain never looks, and the {thing} stands {away:g} mm from its usual spot, so the hand closes {away:g} mm beside it. "
-                     + ("In runs with other robots and jobs none of 96 got it from 45 mm or more." if sure else "In runs with other robots and jobs 27 of 32 still got it at 10 mm, 20 at 20 mm and 5 at 30 mm. That is too close to call."),
+                     + ("In runs with other robots and jobs none of 96 got it from 45 mm or more." if sure else "In runs with other robots and jobs 23 of 32 still got it at 10 mm, 16 at 20 mm and 2 at 30 mm. That is too close to call."),
                      f"Put it back in its usual spot, or use {_brain('watch')}.")
         return sure
     where = MOVED_PART["misses"].get(job.task, {}).get(job.body)
@@ -1598,17 +1685,17 @@ def not_where_it_was(job, s):
 
 
 # A box nearly as long as the tray, which is 162 mm wide inside: failed and run, 300 g and three starts for the low ones (30 and
-# 60 mm high, 25 to 65 mm wide), 80 to 220 mm high for the tall ones (65 mm wide). 30 December 2026, live tracking.
+# 60 mm high, 25 to 65 mm wide), 80 to 220 mm high for the tall ones (65 mm wide). 2 January 2027, live tracking.
 # Up to 150 mm long all 270 low ones passed. A tall box that only still swayed is not counted as failed.
 TRAY_INSIDE = 162
-ROOM = dict(gen3={155: (9, 18), 160: (18, 18), "tall": (109, 120)}, iiwa={155: (0, 18), 160: (3, 18), "tall": (107, 120)}, ur5e={155: (0, 18), 160: (0, 18), "tall": (44, 120)},
-            xarm7={155: (0, 18), 160: (0, 18), "tall": (20, 120)}, panda={155: (0, 18), 160: (0, 18), "tall": (0, 120)})
+ROOM = dict(gen3={155: (9, 18), 160: (18, 18), "tall": (119, 120)}, iiwa={155: (0, 18), 160: (0, 18), "tall": (66, 120)}, ur5e={155: (0, 18), 160: (0, 18), "tall": (41, 120)},
+            xarm7={155: (0, 18), 160: (0, 18), "tall": (32, 120)}, panda={155: (0, 18), 160: (0, 18), "tall": (0, 120)})
 
 
 def no_room(job, s):
     """The box fits the hand and barely fits the tray. Whether it drops in or leans on the edge is then a matter of a millimetre."""
     long = max(s.get("size") or 0, s.get("depth") or 0)
-    if job.task != "tray" or s.get("shape") or long <= 150 or getattr(job, "thing", None) and job.thing.get("scan") or job.body not in ROOM:
+    if job.task != "tray" or s.get("shape") or long <= 150 or getattr(job, "thing", None) and job.thing.get("scan") or job.body not in ROOM or GRIPPERS != 3:       # the hands its runs were made with
         return False
     tall = (s.get("height") or s["size"]) >= 80
     at = "tall" if tall else 155 if long <= 155 else 160
@@ -1624,18 +1711,9 @@ def no_room(job, s):
 
 
 def past_edge(job, s):
-    """A pair that passes the usual job 20 times of 20 and stops passing not far from it. Found on runs of
-    30 solid pairs at new places and with other objects, then run here around the edge (30 December 2026, live
-    tracking). The count stands; the check says where it ends.
-    ALOHA, pouring: a bowl far to one side, or a narrow one on that side, and beads go past it. 380 runs: in that
-    corner 23 of 64 passed, elsewhere 312 of 316. On 80 fresh ones 2 of 6 there and 73 of 74 elsewhere."""
-    if job.brain != "watch":
+    """A pair that passes the usual job 20 times of 20 and stops passing not far from it. None of the robots here has such a limit."""
+    if job.brain != "watch" or GRIPPERS != 3:       # the hands these runs were made with. Other hands: run both again, then raise it
         return False
-    if (job.body, job.task) == ("aloha", "pour") and (s["shift"] >= 72 and s["bowl"] < 88 or s["shift"] >= 48 and s["bowl"] < 72):
-        job.short = "Bowl may be missed: far to this side and not wide."
-        job.complain("warning", "edge", _at(job, "shift", "bowl"), f"The bowl is {s['bowl']:g} mm wide and stands {s['shift']:g} mm to the side. With a bowl this narrow this far to that side ALOHA "
-                     "poured beads past it in more than half of the runs. That is too close to call.", "Stand it nearer to the middle, or take a bowl 90 mm wide or wider.")
-        return True
     return False
 
 
@@ -1826,7 +1904,7 @@ def squeeze(job, s):
     # Some hands pressed harder on heavier blocks than on the slippery ones the figure comes from (measure.py, squeeze_up).
     has = f"{have:.0f}" if strong - weak < 1.5 else f"at least {weak:.0f}" if strong == float("inf") else f"{weak:.0f} to {strong:.0f}"
     if need > strong * max(MEASURED.get("squeeze_up", {}).get(job.body, 1), UP_SEEN.get(job.body, 1)) * (1 + slack) * (1 + doubt):
-        job.short = f"Grip too weak: needs {need:.0f} N, has {has} N."       # the same number as in the text (30 December 2026: 44 here, 43 there)
+        job.short = f"Grip too weak: needs {need:.0f} N, has {has} N."       # the same number as in the text (once it was 44 here and 43 there)
         lacks = round(need) - round(have) if strong - weak < 1.5 else round(need) - round(strong)
         job.complain("error", "squeeze", _at(job, "mass", "grip", "size"), f"{text}: {'' if strong - weak < 1.5 else 'at least '}{lacks} N short.", fix)
     else:
@@ -1941,7 +2019,7 @@ def pressed(job, s):
     if (job.task != "button" or not rows or PRESSED["grippers"] != GRIPPERS or PRESSED["product"] != button.PRODUCT or PRESSED["aim"] != [button.RESERVE, button.PAST] or job.brain not in ("watch", "glance")
             or job.sim != "mujoco" or job.force or getattr(job, "believed", None) or abs(s["shift"]) > 60 or any(v != usual[k] for k, v in s.items() if k in usual and k not in ("shift", "spring", "travel", "most", "look"))):
         return False
-    if _count_of(job):       # as it comes it was counted from 20 starts: that says more
+    if (count := _count_of(job)) and (count[0] or not _case(job)):       # as it comes it was counted from 20 starts: that says more. Where a harder case passed none, the reason comes first and the count behind it
         return False
     travel, spring, most = s["travel"], s["spring"], s["most"]
     if not any(d for row in rows["depth"] for places in row for d in places):
@@ -2650,6 +2728,10 @@ def _off(off, room, about=False):
     return f"Hand lands {'about ' if about else ''}{off:.0f} mm off; " + (f"at most {room} mm." if float(room) else "here it has to be exact.")
 
 
+# Pairs that did their job with the script that never looks and the thing 60 mm away: 10 of 529, one run each, 2 January 2027. TALOS at the switch was the tenth.
+LUCKY = {("xarm7", "drawer"), ("piper", "drawer"), ("gen3_franka", "drawer")}
+
+
 def blind(job, s):
     """No table says how far off this robot may be in this job. A brain that does not look still sends the hand to where the
     thing usually is, so a thing that is moved is missed by that much. How much of that is forgiven here nobody measured,
@@ -2663,13 +2745,14 @@ def blind(job, s):
     why = (f"This brain never looks, and the {thing} is {off:g} mm from its usual spot" if job.brain == "routine"
            else f"This brain looks once at the start, and the {thing} is knocked {off:g} mm after that")
     job.short = f"Knocked {off:.0f} mm {_moment(s)}; this brain won't see it." if late and abs(s["shift"]) < 0.5 else f"Hand lands {off:.0f} mm off; how much works is unmeasured."
-    # Run for it on 29 December, the blind script on every robot and one-handed job that gets this warning (truth/blind):
+    # Run for it on 29 December, the blind script on every robot and one-handed job that gets this warning:
     # of 261 pairs that pass with the thing in its usual spot, 101 still passed with it 25 mm away and 5 with it 60 mm away.
-    seen = " In runs of this brain on the robots here, about four in ten still did their job with the thing 25 mm away, and hardly any at 60 mm." if job.brain == "routine" else ""
-    # The independent count of 30 December 2026: from 60 mm on none of 93 passed (no late knock, TALOS left out). In the 271 runs above five did, all on TALOS.
-    if job.brain == "routine" and off >= 60 and not late and job.body != "talos":
+    # Again on 2 January 2027, 529 pairs that pass with live tracking: 144 passed with it 25 mm away, 10 with it 60 mm away.
+    seen = " In runs of this brain on the robots here, about one in four still did their job with the thing 25 mm away, and hardly any at 60 mm." if job.brain == "routine" else ""
+    # From 60 mm on none of 93 passed in an independent count (30 December 2026, no late knock, TALOS left out). The ten that did on 2 January 2027 are in LUCKY.
+    if job.brain == "routine" and off >= 60 and not late and job.body != "talos" and (job.body, job.task) not in LUCKY:
         job.short = f"Hand lands {off:.0f} mm off, and this brain never looks."
-        return job.complain("error", "blind", _at(job, "shift", "knock"), f"{why}, so the hand goes {off:g} mm beside where it is. In runs with the thing 60 mm away or more, no robot here but TALOS did its job with this brain.", f"Use {_brain('watch')}.")
+        return job.complain("error", "blind", _at(job, "shift", "knock"), f"{why}, so the hand goes {off:g} mm beside where it is. In runs with the thing 60 mm away, 519 of 529 pairs of robot and job failed with this brain.", f"Use {_brain('watch')}.")
     job.complain("warning", "blind", _at(job, "shift", "knock"), f"{why}, so the hand goes {off:g} mm beside where it is. How far off the {_arm(job)} can be in this job "
                  f"has not been measured.{seen}{late} That is too close to call.", f"Use {_brain('watch')}.")
 

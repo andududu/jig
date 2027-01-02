@@ -10,7 +10,7 @@ Readings count the names in `now.seen` at the default settings. The destination 
 
 | Task | What to do | Readings | Destination |
 | --- | --- | ---: | --- |
-| [Fit a battery into its spring holder](battery.md) (`battery`) | Push the flat end against the spring, lower the button past the green contact and let the spring hold both ends. | 2 | `holder` |
+| [Fit a battery into its holder](battery.md) (`battery`) | Push the flat end against the spring, lower the button end, let go and press the battery home. | 2 | `holder` |
 | [Slide the bolt](bolt.md) (`bolt`) | Grip the orange knob and slide the door bolt into the loop on the other plate. | 1 | No |
 | [Press the button](button.md) (`button`) | Push the button in, hold it, and don't press too hard. | 1 | No |
 | [Put the cap on the bottle](cap.md) (`cap`) | Fit the cap over the loose bottle’s neck. Press the seal down without tipping the bottle or pressing too hard. | 2 | `bottle` |
@@ -18,7 +18,7 @@ Readings count the names in `now.seen` at the default settings. The destination 
 | [Clip a clamp onto a board](clamp.md) (`clamp`) | Squeeze the clamp's handles, push its open jaws over the board's edge and let go. The board is fixed to the table. | 2 | `board` |
 | [Wind the crank one full turn](crank.md) (`crank`) | Keep hold of the orange handle all the way round. Stop at the green mark and lift clear. | 1 | No |
 | [Stack the cups](cups.md) (`cups`) | Nest the orange cup inside the blue one, then put the green cup inside the orange one. | 3 | `blue` |
-| [Close the cupboard door](door.md) (`door`) | Push the orange knob until the door clicks shut, then back away. | 1 | No |
+| [Close the cupboard door](door.md) (`door`) | Push the orange knob until the door clicks shut, then lift the hand off and back away. | 1 | No |
 | [Open the drawer](drawer.md) (`drawer`) | Pull on the handle. The runners stop at 150 mm. | 3 | No |
 | [Pass the block from one hand to the other](handover.md) (`handover`) | Take one end, let the other hand grip the free end in midair, then set the block on the green mark. Needs two arms. | 2 | `mark` |
 | [Unscrew the jar lid](jar.md) (`jar`) | The jar is clamped to the table. Unscrew the orange lid and set it down beside the jar. | 1 | `self.task.SPOT` |
@@ -28,7 +28,7 @@ Readings count the names in `now.seen` at the default settings. The destination 
 | [Put the lid on the pot](lid.md) (`lid`) | Pick up the lid by its orange knob and fit the lip inside the rim of the pot. | 2 | `pot` |
 | [Hold the jar and unscrew the lid](loosejar.md) (`loosejar`) | The jar stands loose on the table. Hold it steady with one hand while the other takes off the lid. | 1 | `self.task.SPOT` |
 | [Hang the mug](mug.md) (`mug`) | Slide the handle over the peg and let go. The mug has to stay hanging. | 2 | `rack` |
-| [Thread a nut onto a bolt](nut.md) (`nut`) | Lower the orange nut onto the upright bolt. Turn it clockwise once and leave it seated. | 2 | `bolt` |
+| [Thread a nut onto a bolt](nut.md) (`nut`) | Set the nut on the end of the bolt, turn it clockwise once and let go. Each turn takes it 2.5 mm further down. | 2 | `bolt` |
 | [Put the peg in the hole](peg.md) (`peg`) | Pick up the square peg and slide it into a slightly bigger hole. | 2 | `hole` |
 | [Plug it in](plug.md) (`plug`) | Lift the plug from its stand, turn it to match the socket and push both pins home. | 3 | `socket` |
 | [Pour from the jug](pour.md) (`pour`) | Pick up the jug by its handle, pour the blue beads into the green bowl and put the jug back. The beads stand in for liquid. | 2 | `bowl` |

@@ -23,7 +23,7 @@ TRIED = ("tray", "stack", "button", "drawer", "peg", "push", "switch", "door", "
 # Jobs that came later and were tried in fewer simulators: the Panda, 20 starts each.
 # A job is listed when it runs to a verdict, not when the verdict is the same as MuJoCo's.
 # PyBullet's copy can't build the clamp (a loose object with a hinge).
-LATER = dict(drake=("battery", "pushturn", "clamp"), bullet=("battery", "pushturn"))
+LATER = dict(drake=("battery", "pushturn", "clamp", "nut"), bullet=("battery", "pushturn", "nut"))
 # Not in PyBullet. (It keeps at most 127 parts of a body and drops the rest without a word. Scanned things have more, so bullet.py
 # hands their shapes over as one part, and refuses to run if any part goes missing.)
 NOT_BULLET = ("loosejar",)
@@ -40,7 +40,7 @@ EVERY = {
     "mujoco": dict(name="MuJoCo", about="What the jobs were built in."),
     "drake": dict(name="Drake", about="A second opinion on the same run. Works out contact and friction its own way. Slower.",
                   jobs=TRIED + LATER["drake"]),
-    "bullet": dict(name="PyBullet", about="A third opinion. Works out the push at each contact in turn.",
+    "bullet": dict(name="PyBullet", about="A third opinion. Works out the push at each contact in turn. Limits on a force are checked on the mean over 3 ms here, so a knock that MuJoCo counts can pass.",
                    arms=("panda", "ur5e", "gen3", "iiwa", "xarm7"), jobs=tuple(j for j in TRIED if j not in NOT_BULLET) + LATER["bullet"]),
     "genesis": dict(name="Genesis", about="A fourth opinion, on the processor. Franka Panda and UR5e. Its makers now call it Genesis World.",
                     arms=("panda", "ur5e"), jobs=TRIED),
@@ -80,6 +80,8 @@ class Sim:
     # A job in which something hits hard for a moment: finer.short_steps() says before each step into how many short ones it is split,
     # finer.law() is the job's own force law, for the short steps after the first. MuJoCo only.
     finer = None
+    # Seconds over which a check on the highest force takes the mean (engine/tasks/_peak.py). 0: the highest at any one step.
+    knock = 0
 
     def __init__(self, m, d):
         self.m, self.d = m, d

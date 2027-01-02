@@ -1,5 +1,4 @@
-# Fit a battery into its spring holder. Franka Panda, brain: script, live tracking.
-job: battery
+# Fit a battery into its holder. Franka Panda, brain: Script, live tracking.
 
 body: panda
 force: 50 N   # Grip force per side on a 40 mm block. Usual 50 N. Franka Hand manual, p. 12: 30 to 70 N
@@ -9,30 +8,28 @@ simulator: mujoco
 seed: 0
 
 settings:
-  diameter: 14.5 mm   # Cell diameter
-  length: 50.5 mm     # Cell length
-  mass: 23 g          # Cell weight
-  early: 0 %          # Descent skipped before release
-  spring: 0.8 N/mm    # Assumed linear spring stiffness
-  grip: 0.3           # Cell sleeve friction
-  most: 12 N          # Assumed test ceiling per terminal, not a maker rating
-  shift: 60 mm        # Moved from its usual spot
-  knock: 0 mm         # Knocked while the arm is on its way
-  knock_at: 0.6 s     # Time of the knock
-  look: 0             # Vary the light, colours and cameras
-  blur: 0 mm          # Camera error, the same on every look
-  shake: 0 mm         # Camera error, new on every look
+  spring: 0.8 N/mm   # Contact spring stiffness
+  grip: 0.3          # Battery sleeve friction
+  early: 0 %         # Let go too early
+  taken: 0 mm        # What the hand takes, moved too
+  shift: 60 mm       # Moved from its usual spot
+  knock: 0 mm        # Knocked while the arm is on its way
+  knock_at: 0.6 s    # Time of the knock
+  knock_high: 0 mm   # Or knocked when the hand is this far above
+  knock_push: 0      # Knocked by a push
+  look: 0            # Vary the light, colours and cameras
+  blur: 0 mm         # Position error, steady
+  shake: 0 mm        # Position error, jumping
 
 done:
   # the job's usual checks. Write your own lines here to replace them.
   # error <= 2 mm            Both ends in position
-  # compression >= 3 mm      Spring compressed
+  # compression >= 7 mm      Spring compressed
   # contact >= 0.2 N         Pressure at both terminals
-  # seated >= 1 cell         Cell stays still with the hand clear
+  # seated >= 1 cell         Battery stays still with the hand clear
 
 never:
-  # outward > 15 mm      Outward travel past the seat after pressing
-  # peak > 12 N          Peak load on either terminal
+  # nothing listed. For example:   drop    (dropping the thing and picking it up again then counts as failed)
 
 survive:
   shift: -100 to 100 mm   # Moved from its usual spot

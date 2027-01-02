@@ -240,6 +240,10 @@ class _Joints:
 
 
 class Sim(Base):
+    # Bullet stops a knock within one step, whatever the step's length. So the force at one step says how long the step is, not how hard
+    # the knock was: with half the step it stayed within 20 % in 2 of 24 runs, the mean over 3 ms in 22 (MuJoCo: 29 and 27 of 30).
+    knock = 0.003
+
     def __init__(self, m, d):
         super().__init__(m, d)
         p = self.p = BulletClient(connection_mode=pb.DIRECT)
@@ -292,6 +296,8 @@ class Sim(Base):
         for ((a, i), g), ((b, j), h) in combinations(self.geom.items(), 2):
             if _apart(m, g, h) or skip((a, i), g, h) or skip((b, j), h, g):
                 p.setCollisionFilterPair(a, b, i, j, 0)
+        # Two parts that the job joins in the middle of a run, a nut on its thread: made then, at the pose the job writes down (_constraints).
+        self.welds, self.joined = [e for e in range(m.neq) if m.eq_type[e] == mujoco.mjtEq.mjEQ_WELD and not d.eq_active[e]], {}
         for e in range(m.neq):
             if not d.eq_active[e]:
                 continue
@@ -330,9 +336,31 @@ class Sim(Base):
         for e, (body, link) in self.locks.items():
             if self.active[e]:
                 p.setJointMotorControl2(body, link, pb.POSITION_CONTROL, targetPosition=m.eq_data[e, 0], force=1e6)
+        for e in self.welds:
+            if self.active[e] and e not in self.joined:
+                one, two = m.eq_obj1id[e], m.eq_obj2id[e]
+                frames = []
+                for i, pos, quat in ((one, m.eq_data[e, 3:6], m.eq_data[e, 6:10]), (two, m.eq_data[e, :3], np.array([1., 0, 0, 0]))):
+                    back, turn = m.body_iquat[i] * [1, -1, -1, -1], np.empty(4)     # Bullet measures from the centre of mass in its principal axes
+                    mujoco.mju_mulQuat(turn, back, quat)
+                    frames.append((_rotate(back, pos - m.body_ipos[i]).tolist(), turn[[1, 2, 3, 0]].tolist()))
+                self.joined[e] = p.createConstraint(*self.bodies[one], *self.bodies[two], pb.JOINT_FIXED, [0] * 3, frames[0][0], frames[1][0], frames[0][1], frames[1][1])
+                p.changeConstraint(self.joined[e], maxForce=1e6)
+                self._touching(one, two, 0)     # joined parts are one part: their touch and the joint pushed against each other, and a let-go nut ran on by itself
+            elif not self.active[e] and e in self.joined:
+                p.removeConstraint(self.joined.pop(e))
+                self._touching(m.eq_obj1id[e], m.eq_obj2id[e], 1)
         for e, gear in self.gears.items():
             p.changeConstraint(gear, gearRatio=-m.eq_data[e, 1], relativePositionTarget=m.eq_data[e, 0],
                                maxForce=1e6 if self.active[e] else 0, erp=0.2)
+
+    def _touching(self, one, two, on):
+        """Whether the shapes of these two parts may touch each other. Pairs the scene keeps apart stay apart."""
+        mine = {i: [(key, g) for key, g in self.geom.items() if self.m.geom_bodyid[g] == i] for i in (one, two)}
+        for (a, i), g in mine[one]:
+            for (b, j), h in mine[two]:
+                if not _apart(self.m, g, h):
+                    self.p.setCollisionFilterPair(a, b, i, j, on)
 
     def _tree(self, root, children, shapes, weights):
         m, p = self.m, self.p

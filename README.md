@@ -45,10 +45,19 @@ They belong to their makers and aren't in this repository. `python -m engine.get
 ## What it can't do
 
 - Everything is simulated. A pass says nothing yet about a real robot. Many frictions are our guesses.
-- Flat fingers hold things a bit too firmly against turning at the moment. We found out by measuring, and the next version corrects it.
+- Flat fingers still hold things against turning about one and a half to two and a half times as firmly as even pressure would. That comes from how MuJoCo handles contacts.
 - No walking and no driving: the humanoids stand still and work with their arms.
 - The page has no login. It listens on your own computer only; don't put it on the internet.
 - The larger models trained on camera pictures aren't included. Their code is.
 - Tested on Macs. On Linux it hasn't been tried as a whole.
+
+## What changed
+
+**2 January 2027**
+
+- Fingers no longer get extra help against turning. That was a number we had made up. Only the clamp, the table knife and uploaded shapes keep a small one, which is an estimate. Some robots fail at things they used to manage, and every pair of robot and job was counted again.
+- The battery, its holder, the nut and the bolt are built from their makers' data sheets.
+- Forces are read at every step of the simulation and not 50 times a second, so a short hard push counts. Some robots now fail at the long crank because of it. The light switch is pressed more gently, and the cupboard door is let go of differently.
+- The form says how often the script with the camera passed each of its jobs, robot by robot.
 
 More about how it works is in [engine/README.md](engine/README.md). Our code is under the [MIT licence](LICENSE); what comes from others is listed in [THIRD-PARTY.md](THIRD-PARTY.md). Makers' names are used only to say what is simulated.

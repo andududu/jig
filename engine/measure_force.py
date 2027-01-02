@@ -1,8 +1,8 @@
 """How much does a gripper hold when its force is set away from the usual? Measured in the simulator.
 
-    python -m engine.measure_force truth/force/panda.jsonl --arm panda     the runs, a few minutes, one process
-    python -m engine.measure_force truth/force/*.jsonl                     what came of it, against a straight line
-    python -m engine.measure_force truth/force/*.jsonl --collect           the same, and kept in measured_force.json for the check
+    python -m engine.measure_force runs/force/panda.jsonl --arm panda     the runs, a few minutes, one process
+    python -m engine.measure_force runs/force/*.jsonl                     what came of it, against a straight line
+    python -m engine.measure_force runs/force/*.jsonl --collect           the same, and kept in measured_force.json for the check
 
 For the grippers whose maker gives a range (bodies.grip_force), at the low end, the high end and halfway between the
 usual and each: the heaviest block of friction 0.1 the hand still carries to the tray, for blocks 20, 40 and 65 mm wide.

@@ -244,7 +244,7 @@ class Buttons(unittest.TestCase):
         """30 December 2026: 36 of 2,317 known setups had an answer of the check's that the page doesn't show, and it said "No check yet for this task on this arm"."""
         from .run import BODIES
         note = lambda body, task, **s: (lambda r: (r["problems"], r["known"], r["note"]))(self.fine("/api/check", dict(body=body, brain="watch", task=task, seed=0, settings=s)))
-        self.assertEqual(note("so100", "plug"), ([], False, "Past runs in MuJoCo 4.2.0 · 2 of 20 passed with the usual settings."))       # was "failed this job in one run"
+        self.assertEqual(note("so100", "plug"), ([], False, "Past runs in MuJoCo 4.2.0 · 6 of 20 passed with the usual settings."))       # was "failed this job in one run"
 
 class Share(unittest.TestCase):
     def test_a_copy_keeps_to_the_workers_it_was_given(self):

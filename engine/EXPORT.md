@@ -36,10 +36,10 @@ LeRobot writes one episode per attempt, including failures. Each row pairs a rea
 
 **Keep frames where the arm barely moves.** The fingers can close in just a few frames as the arm slows down. Dropping those frames can hide the grasp.
 
-- `observation.state` holds hand x, y and z in metres, hand turn in radians, gripper closure from 0 open to 1 shut, then the measured joint angles in radians. On the Panda those are `r_joint1` through `r_joint7`. The actual joint names are in the feature metadata for each arm.
+- `observation.state` holds hand x, y and z in metres, hand turn in radians, gripper closure from 0 open to 1 shut, then the measured joint angles in radians. On the Panda those are `r_joint1` through `r_joint7`. The actual joint names are in the feature metadata for each arm. In a job for two hands the position is that of the hand that moved last. The turn, the closure and the joint angles are always the first arm's; the second arm's aren't in the dataset yet.
 - `observation.environment_state` holds the position sensor readings, including the selected sensor error, in metres. The tray job lists the block and then the tray, each in x, y, z order.
 - `observation.images.top` and `observation.images.front` are simulated colour video. The sensor error changes the reported positions, not the pictures.
-- `action` follows `engine.record.COMMAND`. It gives the target x, y and z in metres, turn in radians, requested gripper closure and speed limit in metres per second.
+- `action` follows `engine.record.COMMAND`. It gives the target x, y and z in metres, turn in radians, requested gripper closure and speed limit in metres per second. Jobs that lean the hand, such as pouring and scooping, have a seventh number: the tilt away from straight down, in radians. Jobs for two hands end with the hand the command is for, 0 or 1. The names are in the feature metadata.
 - `task` names the job. `success` repeats the attempt's final pass (1) or fail (0) on each row. Keep it out of the policy inputs.
 
 ## Keep test starts separate

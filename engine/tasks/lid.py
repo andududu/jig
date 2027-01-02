@@ -1,7 +1,7 @@
 import numpy as np
 
 from ._finish import left
-from .base import BLUE, CYL, DARK, GREY, ORANGE, Step, Task, box, fixed, loose
+from .base import BLUE, CYL, DARK, GREY, NO_TWIST, ORANGE, Step, Task, box, fixed, loose
 
 
 class Lid(Task):
@@ -30,7 +30,7 @@ class Lid(Task):
         lip = 0.074 - self.s["play"] / 1000
         for radius, half, z, color, share in ((lip, 0.005, -0.039, DARK, 0.3), (0.085, 0.004, -0.03, GREY, 0.6)):
             lid.add_geom(type=CYL, size=(radius, half, 0), pos=(0, 0, z), mass=mass * share, rgba=color,
-                         solref=(0.004, 1), friction=(0.35, 0.001, 0.0001))
+                         solref=(0.004, 1), friction=(0.35, NO_TWIST, 0.0001))
         box(lid, (0.017, 0.015, 0.02), (0, 0, -0.006), ORANGE, mass * 0.1, friction=self.s["grip"])
 
     def steps(self):

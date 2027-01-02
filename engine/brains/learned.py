@@ -85,7 +85,11 @@ class Learned(Brain):
         self.notes = training_notes(task, self.RANGES.get(pair, {})) + NOTES
         with np.load(self.folder / f"{self.key}.npz") as model:
             self.net = dict(model)
-        self.previous, self.age, self.ticks = np.zeros(6), 0, 0
+        self.fresh()
+
+    def fresh(self):
+        self.previous, self.age, self.ticks = np.zeros(self.net["actions"].shape[1] - 2), 0, 0       # the last command: six numbers, or seven with the tilt
+        self.most = 0.0       # the largest tilt asked for so far, which only such a job is told
 
     def act(self, now):
         if self.done:
@@ -99,13 +103,16 @@ class Learned(Brain):
         self.belief = now.seen
         points = np.array([now.hand, *(now.seen[k] for k in m["names"])])
         x = features(points[None], self.previous[None], [self.age])[0]
+        if len(self.previous) == 7:
+            self.most = max(self.most, abs(self.previous[6]))
+            x = np.append(x, self.most)
         x = ((x - m["mean"]) / m["scale"]).astype(np.float32)
         x = np.maximum(0, np.einsum("i,ij->j", x, m["w0"]) + m["b0"])
         x = np.maximum(0, np.einsum("i,ij->j", x, m["w1"]) + m["b1"])
         choice = np.argmax(np.einsum("i,ij->j", x, m["w2"]) + m["b2"])
-        anchor, dx, dy, z, yaw, grip, speed, stop = m["actions"][choice]
+        anchor, dx, dy, z, yaw, grip, speed, *tilt, stop = m["actions"][choice]
         xy = points[int(anchor), :2] + [dx, dy]
-        command = np.array([*xy, z, yaw, grip, speed])
+        command = np.array([*xy, z, yaw, grip, speed, *tilt])
         if not self.ticks:
             self.log.append((now.t, self.name))
         elif grip != self.previous[4]:
@@ -117,7 +124,7 @@ class Learned(Brain):
         if not self.done and self.ticks >= m["limit"]:
             self.log.append((now.t, "Stopped after exceeding the training duration"))
             self.done = True
-        self.last = Move(command[:3], yaw, grip, speed)
+        self.last = Move(command[:3], yaw, grip, speed, *tilt)
         return self.last
 
 

@@ -1,5 +1,5 @@
 // Two runs next to each other, playing in step.
-import { download, keep, sheet, api, el, forceOf, hasPart, PART, part, trouble, fields, GONE, gone, got, grip, happened, idle, known, named, robotBeside, OLD, old, setTo, unknocked, word } from "./ui.js";
+import { download, keep, sheet, api, el, forceOf, hasPart, PART, part, trouble, fields, GONE, gone, got, happened, idle, known, named, robotBeside, old, older, setTo, unknocked, word } from "./ui.js";
 import { filmButton, Player } from "./player.js";
 import { chart, lines } from "./chart.js";
 
@@ -18,7 +18,7 @@ export async function show(place, a, b) {
     const two = await Promise.all([a, b].map((id) => api("/api/runs/" + id)));
     if (two.some(gone)) throw new Error(GONE);
     player.root.hidden = facts.hidden = false;
-    heads.replaceChildren(...two.map((r, i) => el("div", {}, el("span", { className: "tag", textContent: "AB"[i] }), " ", word(r), " ", el("a", { href: "#" + r.id, textContent: named(r.config, "task") }), el("div", { className: "dim", textContent: (r.why && !r.passed ? happened(r).say : r.why) || trouble(r) || `${robotBeside(r.config, two[1 - i].config)}, ${named(r.config, "brain").toLowerCase()}` }), grip(two[0]) !== grip(two[1]) && old(r) ? el("div", { className: "dim", textContent: OLD }) : null)));
+    heads.replaceChildren(...two.map((r, i) => el("div", {}, el("span", { className: "tag", textContent: "AB"[i] }), " ", word(r), " ", el("a", { href: "#" + r.id, textContent: named(r.config, "task") }), el("div", { className: "dim", textContent: (r.why && !r.passed ? happened(r).say : r.why) || trouble(r) || `${robotBeside(r.config, two[1 - i].config)}, ${named(r.config, "brain").toLowerCase()}` }), older(two[0]) !== older(two[1]) && old(r) ? el("div", { className: "dim", textContent: older(r).short }) : null)));
     facts.replaceChildren(el("p", { className: "files" }, el("a", { className: "btn", href: `#/film/${a}/${b}`, textContent: "Show big", title: "The two films alone, to send to somebody" }), " ", filmButton(player, two, `${named(two[0].config, "task")}, two runs`, two.map((r, i) => { const [x, y] = [r, two[1 - i]].map((q) => named(q.config, "brain")); return x !== y ? x : r.title ?? x; })),
       download("CSV", () => keep("comparison.csv", sheet(two), "text/csv"), "One row per run"),
       download("JSON", () => keep("comparison.json", JSON.stringify(two), "application/json"), "Whole runs, with every reading")), table(two));

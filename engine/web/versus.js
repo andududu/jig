@@ -1,5 +1,5 @@
 // Two batches of one job. With the same starts (two brains, two hands) one column is one start; otherwise each side keeps its own.
-import { batchFiles, api, beside, catalog, changed, download, el, fields, gone, inSim, keep, named, neatly, OLD, old, rules, saying, trouble, varying } from "./ui.js";
+import { batchFiles, api, beside, catalog, changed, download, el, fields, gone, inSim, keep, named, neatly, old, olds, rules, saying, trouble, varying } from "./ui.js";
 import { identify, loadingBatch, playDot, portraits, replayPanel } from "./chart.js";
 import { outcome } from "./dots.js";
 import { info } from "./info.js";
@@ -74,7 +74,7 @@ function draw(host, two, watch) {
         el("b", { textContent: all.length ? `${good}/${all.length}` : going(two[i]) ? "" : "No results" })),
       going(two[i]) ? el("div", { className: "dim", role: "status", textContent: two[i].state === "waiting" ? "Waiting for another batch to finish" : `Running, ${all.length} of ${rows.length} done` })
         : left ? el("div", { className: "silent", textContent: `${left} not run and not counted. ${{ late: "It ran out of time, the computer was busy.", stopped: "It was stopped.", broken: "It broke off." }[two[i].state] ?? ""} ` }, two[i].state === "done" ? null : redo(two, i)) : null,
-      all.some(old) ? el("div", { className: "dim", textContent: OLD }) : null,
+      ...olds(all).map((o) => el("div", { className: "dim", textContent: o.short })),
       ...beside(all).map((textContent) => el("div", { className: "dim", textContent })),
       el("div", { className: "brain-strip" }, ...rows.map((pair, n) => {
         const r = pair[i], settings = vary.map((f) => f.label + " " + saying(f, r.config.settings[f.key])).join(" · ");

@@ -2,7 +2,7 @@ import mujoco
 import numpy as np
 
 from ._finish import left
-from .base import CYL, DARK, FIRM, GREY, ORANGE, SLIDE, WOOD, Step, Task, box, fixed
+from .base import CYL, DARK, FIRM, GREY, NO_TWIST, ORANGE, SLIDE, WOOD, Step, Task, box, fixed
 
 BALL = mujoco.mjtGeom.mjGEOM_SPHERE
 
@@ -10,7 +10,7 @@ BALL = mujoco.mjtGeom.mjGEOM_SPHERE
 class Door(Task):
     UNITS = dict(angular_speed="degrees/s", depth="mm")
     ORDER = 80
-    name, about = "Close the cupboard door", "Push the orange knob until the door clicks shut, then back away."
+    name, about = "Close the cupboard door", "Push the orange knob until the door clicks shut, then lift the hand off and back away."
     FIELDS = [("open", "Starts open by", 45, 15, 100, 5, "degrees"), ("drag", "Hinge friction", 0.08, 0, 4, 0.02, "N m"),
               ("latch", "Catch spring stiffness", 1, 0.2, 6, 0.2, "N/mm")]
     PRESETS = [("Stiff hinge", dict(drag=4))]
@@ -44,7 +44,7 @@ class Door(Task):
         catch.add_joint(type=SLIDE, name="plunger", axis=(0, 0, -1), stiffness=1000 * self.s["latch"], damping=10)
         for body, pos in ((catch, (0, 0, 0)), (door, (0, -0.19, 0.029))):
             body.add_geom(type=BALL, size=(0.009, 0, 0), pos=pos, mass=0.05, rgba=DARK,
-                          friction=(0.05, 0.001, 0.001), solref=(0.004, 1), solimp=(0.98, 0.999, 0.0005, 0.5, 2))
+                          friction=(0.05, NO_TWIST, 0.001), solref=(0.004, 1), solimp=(0.98, 0.999, 0.0005, 0.5, 2))
 
     def steps(self):
         def arc(v, angle, reach):
@@ -61,8 +61,9 @@ class Door(Task):
             Step("Lower the fingers", start, grip=1, speed=0.18, limit=limit),
             Step("Swing the door in", lambda v: arc(v, self.s["open"] / 2, 0.071), grip=1, speed=0.14, limit=2),
             Step("Press past the catch", lambda v: arc(v, 0, 0.074), grip=1, speed=0.1, wait=0.15, limit=1.25),
-            Step("Back off", lambda v: arc(v, 0, 0.13), grip=1, speed=0.15),
-            Step("Lift clear", lambda v: arc(v, 0, 0.13) + [0, 0, 0.12], grip=1),
+            # Up first: a finger beside the knob would pull the door open again on the way back.
+            Step("Lift off the knob", lambda v: arc(v, 0, 0.074) + [0, 0, 0.12], grip=1, speed=0.15),
+            Step("Back off", lambda v: arc(v, 0, 0.13) + [0, 0, 0.12], grip=1),
         ])
 
     def measure(self, m, d):

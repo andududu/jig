@@ -1,12 +1,12 @@
 {
  "about": "Holds at grip forces other than the usual, measured in the simulator by engine/measure_force.py. Not measurements of real grippers.",
- "grippers": 2,
+ "grippers": 3,
  "squeeze_at": {
   "gen3": [
    [
     20,
     20,
-    17.2,
+    16.2,
     false
    ],
    [
@@ -36,7 +36,7 @@
    [
     73.8,
     65,
-    75.0,
+    73.1,
     false
    ],
    [
@@ -48,7 +48,7 @@
    [
     181.2,
     40,
-    158.4,
+    156.5,
     false
    ],
    [
@@ -80,13 +80,13 @@
    [
     20,
     20,
-    18.1,
+    15.2,
     false
    ],
    [
     20,
     40,
-    18.1,
+    16.2,
     false
    ],
    [
@@ -98,25 +98,25 @@
    [
     73.8,
     20,
-    59.4,
+    61.3,
     false
    ],
    [
     73.8,
     40,
-    63.3,
+    67.2,
     false
    ],
    [
     73.8,
     65,
-    74.1,
+    75.0,
     false
    ],
    [
     181.2,
     20,
-    111.3,
+    110.4,
     false
    ],
    [
@@ -128,13 +128,13 @@
    [
     181.2,
     65,
-    164.3,
+    179.0,
     false
    ],
    [
     235,
     20,
-    111.3,
+    110.4,
     false
    ],
    [
@@ -220,7 +220,7 @@
    [
     70,
     65,
-    53.5,
+    54.4,
     false
    ]
   ],

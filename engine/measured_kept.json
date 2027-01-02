@@ -1,11 +1,11 @@
 {
- "grippers": 2,
+ "grippers": 3,
  "narrow": [25, 65],
  "arms": {
-  "panda": {"ratio": [0.937, 1.033], "boxes": 6},
+  "panda": {"ratio": [0.937, 1.01], "boxes": 6},
   "ur5e": {"ratio": [0.975, 1.047], "boxes": 6},
-  "xarm7": {"ratio": [0.687, 0.968], "boxes": 6},
-  "gen3": {"ratio": [0.962, 1.035], "boxes": 6},
-  "iiwa": {"ratio": [0.93, 1.024], "boxes": 6}
+  "xarm7": {"ratio": [0.666, 1.137], "boxes": 6},
+  "gen3": {"ratio": [0.945, 1.042], "boxes": 6},
+  "iiwa": {"ratio": [0.913, 1.024], "boxes": 6}
  }
 }

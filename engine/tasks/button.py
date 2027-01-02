@@ -1,6 +1,7 @@
 import numpy as np
 
 from .. import props
+from ._peak import peak
 from .base import GREY, SLIDE, Step, Task, box, fixed
 
 PRODUCT = "button_adafruit_471"       # everything about it is read from its file
@@ -55,7 +56,7 @@ class Button(Task):
         # Cap and box together: a finger that also leans on the box presses on the button too.
         if not hasattr(self, "_own"):
             self._own = {g for g in range(m.ngeom) if m.body(m.geom_bodyid[g]).name in ("cap", "button")}
-        return dict(depth=float(d.joint("cap").qpos[0] * 1000), force=sum((n for a, b, n in self.sim.contacts() if (a in self._own) != (b in self._own)), 0.0))
+        return dict(depth=float(d.joint("cap").qpos[0] * 1000), force=peak(self, lambda: sum((n for a, b, n in self.sim.contacts() if (a in self._own) != (b in self._own)), 0.0)))
 
     def checks(self):
         return [("Button is held in", "depth", ">=", self.s["travel"], "mm"),

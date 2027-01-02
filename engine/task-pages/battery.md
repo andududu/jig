@@ -1,6 +1,6 @@
-# Fit a battery into its spring holder (`battery`)
+# Fit a battery into its holder (`battery`)
 
-Push the flat end against the spring, lower the button past the green contact and let the spring hold both ends.
+Push the flat end against the spring, lower the button end, let go and press the battery home.
 
 ## What the controller sees
 
@@ -8,12 +8,12 @@ In `act(now)`, positions are (x, y, z) in metres. The table is at z = 0. The las
 
 | Reading | Point on the object | Usual position (m) |
 | --- | --- | --- |
-| `now.seen["cell"]` | Midpoint between the ends, including the button | `(0.46, -0.12, 0.045)` |
-| `now.seen["holder"]` | Desired midpoint of the seated cell | `(0.46, 0.09, 0.045)` |
+| `now.seen["cell"]` | Midpoint between the ends, including the button | `(0.43, -0.18, 0.00725)` |
+| `now.seen["holder"]` | Desired midpoint of the seated cell | `(0.46, 0, 0.02195)` |
 
 `shift` moves `holder` along y by 60 mm by default. `blur` and `shake` affect the reported x and y.
 
-**Where to aim.** Line up `cell` with `holder`, button towards +x. Compress the spring at the −x end before lowering the button.
+**Where to aim.** Line up `cell` with `holder`, button towards −x. The spring is at the +x end: push the flat end against it with the button end up, then lower the button, let go and press the cell home from above.
 
 ## What passes
 
@@ -22,11 +22,9 @@ Every check must hold at every reading in the stated time, 50 readings per secon
 | Check | Required at the defaults | When |
 | --- | --- | --- |
 | Both ends in position (`error`) | At most 2 mm | Last 0.5 s |
-| Spring compressed (`compression`) | At least 3 mm | Last 0.5 s |
+| Spring compressed (`compression`) | At least 7 mm | Last 0.5 s |
 | Pressure at both terminals (`contact`) | At least 0.2 N | Last 0.5 s |
-| Cell stays still with the hand clear (`seated`) | At least 1 cell | Last 0.5 s |
-| Outward travel past the seat after pressing (`outward`) | At most 15 mm | Whole run |
-| Peak load on either terminal (`peak`) | At most 12 N (depends on `most`) | Whole run |
+| Battery stays still with the hand clear (`seated`) | At least 1 cell | Last 0.5 s |
 
 ## Copy this job
 
@@ -38,9 +36,9 @@ body: ur5e
 brain: watch
 task: battery
 settings:
-  diameter: 14.5 mm
-  length: 50.5 mm
-  mass: 23 g
+  spring: 0.8 N/mm
+  grip: 0.3
+  early: 0 %
 ```
 
 ## Settings
@@ -49,13 +47,9 @@ Limits include both ends. The step is for the slider. A dash means no unit. A Py
 
 | Setting | Meaning | Unit | Default | Limits | Step | Between steps? |
 | --- | --- | --- | ---: | --- | ---: | --- |
-| `diameter` | Cell diameter | mm | 14.5 | 13.5 to 34.2 | 0.1 | Yes |
-| `length` | Cell length | mm | 50.5 | 48.5 to 61.5 | 0.1 | Yes |
-| `mass` | Cell weight | g | 23 | 23 to 139 | 1 | Yes |
-| `early` | Descent skipped before release | % | 0 | 0 to 100 | 5 | Yes |
-| `spring` | Contact spring stiffness | N/mm | 0.8 | 0.1 to 3 | 0.1 | Yes |
-| `grip` | Cell sleeve friction | — | 0.3 | 0.05 to 1.5 | 0.01 | Yes |
-| `most` | Most force per terminal | N | 12 | 1 to 30 | 1 | Yes |
+| `spring` | Contact spring stiffness | N/mm | 0.8 | 0.1 to 2.5 | 0.1 | Yes |
+| `grip` | Battery sleeve friction | — | 0.3 | 0.05 to 1.5 | 0.01 | Yes |
+| `early` | Let go too early | % | 0 | 0 to 100 | 5 | Yes |
 | `taken` | What the hand takes, moved too | mm | 0 | -100 to 100 | 5 | Yes |
 
 ### Shared settings

@@ -1,0 +1,45 @@
+# Origin in the middle of the nut, z along its axis, the round end that goes on first down. SI units.
+thing = "M20 hex nut"
+maker = "Otto Ganter"
+product = "Hex nut DIN 6330, one round seat, steel"
+part_number = "DIN 6330-M20-B"
+page = "https://www.ganternorm.com/en/products/Nuts/Nuts/DIN-6330-Hex-Nuts-Steel-with-Spherical-Seating?artikelnr=6330-M20-B"
+mass_g = 113.084
+built = "built from the maker's catalogue"
+source = "Ganter data sheet DIN 6330, row M 20, type B"
+source_url = "https://live-katalog.ganternorm.com/pdf/ganter/en/6330.pdf"
+date = "2027-01-01"
+licence = "our own model"
+credit = ""
+may_be_shared = true
+terms = "Ganter reserves its rights in the drawing and the CAD file. Only the sizes are used. Nothing of a file of theirs is in here."
+terms_url = "https://www.ganternorm.com/en/footer/information/general-terms-and-conditions-business-customer"
+
+[basis]
+here = ["The faces of the two threads don't touch here. Once the nut stands straight on the bolt's end it is led down 2.5 mm per turn, so the thread can't jam or cross."]
+maker = ["30 mm across the flats, 30 mm high, opening 22 mm, round seat with a radius of 27 mm.", "Steel, property class 10, blackened."]
+measured = []
+standard = ["M20 without a pitch means the coarse thread of ISO 261, 2.5 mm per turn. The thread's two diameters are those of ISO 724."]
+derived = ["It weighs 113 g here, worked out from the shape with 7.85 g/cm³ for steel. Ganter's page gives 110 g."]
+guess = ["how hard the nut turns", "how much grip blackened steel gives", "the chamfer on the flat end"]
+friction = "not known"
+
+[use]
+flats = 0.030
+height = 0.030
+mouth = 0.011         # radius of the opening
+bore = 0.008647       # radius inside the thread
+pitch = 0.0025
+
+[whole]
+com = [7.83958e-06, 1.26684e-05, 0.000473858]
+inertia = [1.71329e-05, 1.71332e-05, 1.89363e-05, 1.67483e-10, -8.18401e-09, -1.03539e-08]
+
+[[part]]
+name = "nut"
+mass = 0.113083853
+com = [7.83958e-06, 1.26684e-05, 0.000473858]
+inertia = [1.71329e-05, 1.71332e-05, 1.89363e-05, 1.67483e-10, -8.18401e-09, -1.03539e-08]
+colour = [0.20, 0.21, 0.23]
+shine = 0.45
+touch = ["bore", "mouth"]
